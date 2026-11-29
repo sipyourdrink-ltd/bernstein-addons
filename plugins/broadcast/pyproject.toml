@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bernstein-broadcast"
+version = "0.1.0"
+description = "Reproducible, hash-chained broadcast schedules with an as-run log and a disclosure gate for Bernstein"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["bernstein>=3.24,<5"]
+
+[project.entry-points."bernstein.plugins"]
+broadcast = "bernstein_broadcast.plugin:BroadcastPlugin"
+
+[project.entry-points."bernstein.gates"]
+broadcast_schedule_verified = "bernstein_broadcast.gate:BroadcastScheduleGate"
+
+[project.scripts]
+bernstein-broadcast = "bernstein_broadcast.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

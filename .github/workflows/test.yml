@@ -128,6 +128,25 @@ jobs:
           pip wheel --no-deps ./plugins/merge-queue-stall-guard --wheel-dir /tmp/mqsg-wheel
           merge-queue-stall-guard --help
 
+  broadcast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install "bernstein==4.0.0" ./plugins/broadcast
+      - name: Unit tests
+        working-directory: plugins/broadcast
+        run: python -m unittest discover -s tests -v
+      - name: Demo
+        run: bernstein-broadcast demo
+      - name: Package and CLI
+        run: |
+          pip wheel --no-deps ./plugins/broadcast --wheel-dir /tmp/broadcast-wheel
+          bernstein-broadcast --help
+
   git-url-install:
     runs-on: ubuntu-latest
     strategy:
