@@ -13,6 +13,7 @@ Each package uses an annotated git tag named `<plugin-dir>-v<version>`, where `<
 | `plugins/brand-gate` | `bernstein-brand-gate` | `0.1.0` | `brand-gate-v0.1.0` |
 | `plugins/sandcastle` | `bernstein-sandcastle` | `0.1.0` | `sandcastle-v0.1.0` |
 | `plugins/merge-queue-stall-guard` | `bernstein-merge-queue-stall-guard` | `0.1.0` | `merge-queue-stall-guard-v0.1.0` |
+| `plugins/broadcast` | `bernstein-broadcast` | `0.1.0` | `broadcast-v0.1.0` |
 
 ## Rules
 

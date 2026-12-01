@@ -1,0 +1,125 @@
+{
+  "items": {
+    "a01": {
+      "title": "Harbor Lights",
+      "duration_s": 95,
+      "creator": "Quartet North",
+      "collection": "Coast",
+      "origin": "archival"
+    },
+    "a02": {
+      "title": "Salt Wind",
+      "duration_s": 120,
+      "creator": "Quartet North",
+      "collection": "Coast",
+      "origin": "archival"
+    },
+    "a03": {
+      "title": "Low Tide Waltz",
+      "duration_s": 140,
+      "creator": "Maple Duo",
+      "collection": "Coast",
+      "origin": "archival"
+    },
+    "a04": {
+      "title": "Station Clock",
+      "duration_s": 80,
+      "creator": "Maple Duo",
+      "collection": "Rail",
+      "origin": "archival"
+    },
+    "a05": {
+      "title": "Night Freight",
+      "duration_s": 160,
+      "creator": "Ivy Trio",
+      "collection": "Rail",
+      "origin": "archival"
+    },
+    "a06": {
+      "title": "Signal Green",
+      "duration_s": 110,
+      "creator": "Ivy Trio",
+      "collection": "Rail",
+      "origin": "archival"
+    },
+    "b01": {
+      "title": "Paper Boats",
+      "duration_s": 100,
+      "creator": "Orchard Band",
+      "collection": "Garden",
+      "origin": "archival"
+    },
+    "b02": {
+      "title": "Late Frost",
+      "duration_s": 130,
+      "creator": "Orchard Band",
+      "collection": "Garden",
+      "origin": "archival"
+    },
+    "b03": {
+      "title": "Thread and Needle",
+      "duration_s": 90,
+      "creator": "Lark Ensemble",
+      "collection": "Garden",
+      "origin": "archival"
+    },
+    "b04": {
+      "title": "Empty Square",
+      "duration_s": 150,
+      "creator": "Lark Ensemble",
+      "collection": "Town",
+      "origin": "archival"
+    },
+    "b05": {
+      "title": "Window Light",
+      "duration_s": 105,
+      "creator": "Quartet North",
+      "collection": "Town",
+      "origin": "archival"
+    },
+    "s01": {
+      "title": "Generated Interlude One",
+      "duration_s": 75,
+      "creator": "synthetic-engine",
+      "collection": "Interludes",
+      "origin": "synthetic"
+    },
+    "s02": {
+      "title": "Generated Interlude Two",
+      "duration_s": 85,
+      "creator": "synthetic-engine",
+      "collection": "Interludes",
+      "origin": "synthetic"
+    },
+    "g01": {
+      "title": "Voice Memo Reading",
+      "duration_s": 115,
+      "creator": "voice-model",
+      "collection": "Readings",
+      "origin": "ai_generated",
+      "disclosure": "Read aloud by a synthetic voice; text by the station"
+    }
+  },
+  "pools": {
+    "coast_rail": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06"
+    ],
+    "garden_town": [
+      "b01",
+      "b02",
+      "b03",
+      "b04",
+      "b05"
+    ],
+    "interludes": [
+      "s01",
+      "s02",
+      "g01"
+    ]
+  }
+}

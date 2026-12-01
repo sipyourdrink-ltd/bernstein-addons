@@ -18,6 +18,7 @@ These packages are not currently published on PyPI.
 | [Sandcastle](plugins/sandcastle/README.md) | `bernstein-sandcastle` | `sandcastle-v0.1.0` | Records run evidence and leaves merges to Bernstein's gates | No Python Bernstein dependency declared; task-attempt CLI integration |
 | [brand-gate](plugins/brand-gate/README.md) | `bernstein-brand-gate` | `brand-gate-v0.1.0` | Opt-in configured-domain check using `brand-impersonation-detector`; requires explicit tool mapping and host enforcement; records checked verdicts if the journal is writable | `>=3.24.1,<5`; pre-tool hook or explicit CLI |
 | [merge-queue-stall-guard](plugins/merge-queue-stall-guard/README.md) | `bernstein-merge-queue-stall-guard` | `merge-queue-stall-guard-v0.1.0` | Read-only watcher for GitHub's native merge queue: detects stalls, names pending checks, and censuses hosted-runner pools by label | No Python Bernstein dependency declared; standalone CLI (`merge-queue-stall-guard`) using `gh` |
+| [broadcast](plugins/broadcast/README.md) | `bernstein-broadcast` | `broadcast-v0.1.0` | Reproducible broadcast schedules (weighted daypart rotation, `1/16 s` crossfades, `:00`/`:30` time marks, nocturnal LRA/LUFS guards, EU/World rights split), hash-chained as-run reconciliation, Ed25519-signed Bernstein `run-receipt/v1` day attestation (`attest` / `verify-receipt`), required `origin` and `disclosure` on every item, and the quality gate `broadcast_schedule_verified` | `>=3.24,<5`; plugin and gate entry points |
 
 Brand-gate invokes the classifier only for a valid destination in a supported environment after enablement and tool selection. It allows only a validated `legit` verdict with `signals.domain_is_legit = true` and a successful journal append. Unrelated domains can block; an allow result does not establish website safety. See [brand-gate installation and configuration](plugins/brand-gate/README.md#install) for source installation and host wiring.
 
@@ -42,11 +43,14 @@ pip install "bernstein-sandcastle @ git+https://github.com/sipyourdrink-ltd/bern
 
 # bernstein-merge-queue-stall-guard
 pip install "bernstein-merge-queue-stall-guard @ git+https://github.com/sipyourdrink-ltd/bernstein-addons@merge-queue-stall-guard-v0.1.0#subdirectory=plugins/merge-queue-stall-guard"
+
+# bernstein-broadcast
+pip install "bernstein-broadcast @ git+https://github.com/sipyourdrink-ltd/bernstein-addons@broadcast-v0.1.0#subdirectory=plugins/broadcast"
 ```
 
 ## Per-package tag scheme
 
-All five plugins live in this repository and version independently using `<plugin-dir>-v<version>` git tags matching `[project].version` in `plugins/<plugin-dir>/pyproject.toml` (`role-pack-v0.1.0`, `org-kit-v0.2.0`, `brand-gate-v0.1.0`, `sandcastle-v0.1.0`, `merge-queue-stall-guard-v0.1.0`). No umbrella `bernstein-addons` Python package exists. Tags are cut on `main` after review and green CI, and are never moved once pushed; see [docs/tag-scheme.md](docs/tag-scheme.md).
+All six plugins live in this repository and version independently using `<plugin-dir>-v<version>` git tags matching `[project].version` in `plugins/<plugin-dir>/pyproject.toml` (`role-pack-v0.1.0`, `org-kit-v0.2.0`, `brand-gate-v0.1.0`, `sandcastle-v0.1.0`, `merge-queue-stall-guard-v0.1.0`, `broadcast-v0.1.0`). No umbrella `bernstein-addons` Python package exists. Tags are cut on `main` after review and green CI, and are never moved once pushed; see [docs/tag-scheme.md](docs/tag-scheme.md).
 
 ## Quickstart: role-pack and org-kit demos
 
@@ -77,7 +81,7 @@ bernstein-org-kit demo
 
 ## Tests
 
-The workflow in `.github/workflows/test.yml` runs on Python 3.12. The `role-pack`, `org-kit`, `brand-gate`, and `git-url-install` jobs each run twice, once with Bernstein 3.24.1 and once with 4.0.0. The `role-pack` job installs that plugin, runs its unittest suite and runs its demo. The `org-kit` job installs `role-pack` and `org-kit`, runs its unittest suite and zero-config demo, builds its wheel, and checks CLI help. The `git-url-install` job verifies README tag pins against each `pyproject.toml`, stages those tags locally on the checked-out commit, redirects the repository URL to that checkout, and runs each documented `git+https://...#subdirectory=` requirement in a clean Python 3.12 virtual environment followed by `--help`. The plugins are installed from that checkout, not from GitHub, and the pushed tags are not tested. The `contract-tests` job runs Sandcastle's stubbed contract tests with Node 22, then checks the installed Python package, CLI help, packaged runtime files and npm dependency import. It does not run a Sandcastle agent or provider.
+The workflow in `.github/workflows/test.yml` runs on Python 3.12. The `broadcast` job installs that plugin with Bernstein 4.0.0, runs its unittest suite and demo, builds its wheel and checks CLI help. The `role-pack`, `org-kit`, `brand-gate`, and `git-url-install` jobs each run twice, once with Bernstein 3.24.1 and once with 4.0.0. The `role-pack` job installs that plugin, runs its unittest suite and runs its demo. The `org-kit` job installs `role-pack` and `org-kit`, runs its unittest suite and zero-config demo, builds its wheel, and checks CLI help. The `git-url-install` job verifies README tag pins against each `pyproject.toml`, stages those tags locally on the checked-out commit, redirects the repository URL to that checkout, and runs each documented `git+https://...#subdirectory=` requirement in a clean Python 3.12 virtual environment followed by `--help`. The plugins are installed from that checkout, not from GitHub, and the pushed tags are not tested. The `contract-tests` job runs Sandcastle's stubbed contract tests with Node 22, then checks the installed Python package, CLI help, packaged runtime files and npm dependency import. It does not run a Sandcastle agent or provider.
 
 The `brand-gate` job pins the matrix Bernstein version and `brand-impersonation-detector` 0.1.1 on Python 3.12, runs its tests, builds its wheel, and checks CLI help. During each test, Python socket connection methods and DNS lookup are patched to fail; this is not OS network isolation. These pins are tested versions, distinct from the declared dependency ranges above.
 

@@ -1,0 +1,88 @@
+{
+  "station": "example-station",
+  "tz": "UTC",
+  "epoch": "2026-01-05",
+  "catalog": "catalog.json",
+  "jingles": "jingles.json",
+  "rules": {
+    "item_rest_min": 30,
+    "collection_rest_slots": 1,
+    "creator_rest_slots": 1,
+    "jingle_rest_min": 10,
+    "min_item_s": 30,
+    "max_item_s": 600,
+    "top_of_hour": true
+  },
+  "clocks": {
+    "standard": [
+      "station_id",
+      "item",
+      "item",
+      "sweeper",
+      "item",
+      "item",
+      "liner",
+      "item"
+    ],
+    "quiet": [
+      "station_id",
+      "item",
+      "item",
+      "item",
+      "sweeper",
+      "item"
+    ]
+  },
+  "programs": {
+    "morning": {
+      "pools": [
+        "coast_rail"
+      ],
+      "clock": "standard"
+    },
+    "day": {
+      "pools": [
+        "coast_rail",
+        "garden_town",
+        "interludes"
+      ],
+      "clock": "standard"
+    },
+    "night": {
+      "pools": [
+        "garden_town",
+        "interludes"
+      ],
+      "clock": "quiet"
+    }
+  },
+  "grid": [
+    {
+      "days": "*",
+      "from": "00:00",
+      "to": "06:00",
+      "program": "night"
+    },
+    {
+      "days": "*",
+      "from": "06:00",
+      "to": "12:00",
+      "program": "morning"
+    },
+    {
+      "days": "*",
+      "from": "12:00",
+      "to": "24:00",
+      "program": "day"
+    },
+    {
+      "days": [
+        "sat",
+        "sun"
+      ],
+      "from": "06:00",
+      "to": "12:00",
+      "program": "day"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "jingles": [
+    {
+      "id": "id-a",
+      "kind": "station_id",
+      "duration_s": 5,
+      "origin": "archival"
+    },
+    {
+      "id": "id-b",
+      "kind": "station_id",
+      "duration_s": 6,
+      "origin": "ai_generated",
+      "disclosure": "Announcer voice is synthetic"
+    },
+    {
+      "id": "sw-a",
+      "kind": "sweeper",
+      "duration_s": 4,
+      "origin": "synthetic"
+    },
+    {
+      "id": "intro-night",
+      "kind": "program_intro",
+      "duration_s": 8,
+      "origin": "synthetic",
+      "program": "night"
+    }
+  ]
+}
