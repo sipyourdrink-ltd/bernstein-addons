@@ -1,8 +1,9 @@
 """Quality gate ``broadcast_schedule_verified`` (entry-point group ``bernstein.gates``).
 
-The gate looks at the schedule files among a task's changed files. A schedule directory is
-one that holds an ``index.json`` of the schedule schema. The station file comes from
-``broadcast.json`` in the run directory: ``{"station": "path/to/station.json"}``.
+The gate looks at the schedule and receipt files among a task's changed files. A schedule
+directory is one that holds an ``index.json`` of the schedule schema. The station file
+comes from ``broadcast.json`` in the run directory:
+``{"station": "path/to/station.json", "public_key": "optional/path/to/keys.json"}``.
 """
 
 from __future__ import annotations
@@ -15,10 +16,11 @@ from bernstein.core.quality.gate_plugins import GatePlugin
 from bernstein.core.quality.gate_runner import GateResult
 
 from bernstein_broadcast.asrun import chain_status, read_entries
+from bernstein_broadcast.attest import AttestError, verify_day_receipt
 from bernstein_broadcast.schedule import (
     INDEX_SCHEMA,
     ScheduleError,
-    disclosure_problems,
+    _contained_subpath,
     load_inputs,
     read_day,
     verify_schedule,
@@ -42,9 +44,17 @@ def _result(status: str, details: str, metadata: dict[str, Any] | None = None) -
     )
 
 
+def _is_day_json(name: str) -> bool:
+    return len(name) == 15 and name.endswith(".json") and name[:4].isdigit() and name[4] == "-"
+
+
+def _is_receipt_json(name: str) -> bool:
+    return name.endswith(".receipt.json") or name == "run-receipt.json"
+
+
 def _is_schedule_file(rel: str) -> bool:
     name = Path(rel).name
-    return name in SCHEDULE_FILE or (len(name) == 15 and name.endswith(".json") and name[:4].isdigit() and name[4] == "-")
+    return name in SCHEDULE_FILE or _is_day_json(name)
 
 
 def schedule_dirs(changed_files: list[str], root: Path) -> list[Path]:
@@ -65,10 +75,15 @@ def schedule_dirs(changed_files: list[str], root: Path) -> list[Path]:
     return sorted(dirs)
 
 
-def check_directory(station: Path, directory: Path) -> list[str]:
+def receipt_files(changed_files: list[str]) -> list[Path]:
+    """Changed `*.receipt.json` files (relative to root)."""
+    return sorted({Path(rel) for rel in changed_files if _is_receipt_json(Path(rel).name)})
+
+
+def check_directory(station: Path, directory: Path, *, rights_scope: str = "all") -> list[str]:
     """Problems for one schedule directory: verification, disclosure of scheduled items, as-run chain."""
     problems: list[str] = []
-    inp = load_inputs(station)  # raises ScheduleError, including for an undisclosed ai_generated entry
+    inp = load_inputs(station, rights_scope=rights_scope)  # raises ScheduleError, including undisclosed ai_generated
     found, _ = verify_schedule(inp, directory)
     problems.extend(found)
     index_path = directory / "index.json"
@@ -78,9 +93,11 @@ def check_directory(station: Path, directory: Path) -> list[str]:
                 for it in read_day(directory, d["date"])["items"]:
                     if it.get("origin") == "ai_generated" and not str(it.get("disclosure", "")).strip():
                         problems.append(f"{d['date']}: item {it['i']} ({it['ref']}) is ai_generated without disclosure")
-            asrun = directory / "asrun.jsonl"
-            if asrun.is_file():
-                status = chain_status(read_entries(asrun), json.loads(index_path.read_text(encoding="utf-8"))["genesis"])
+            asrun_file = directory / "asrun.jsonl"
+            if asrun_file.is_file():
+                status = chain_status(
+                    read_entries(asrun_file), json.loads(index_path.read_text(encoding="utf-8"))["genesis"]
+                )
                 if not status["ok"]:
                     problems.append(f"asrun.jsonl: {status['detail']}")
         except (ValueError, KeyError, TypeError, ScheduleError) as exc:
@@ -98,23 +115,70 @@ class BroadcastScheduleGate(GatePlugin):
         return True
 
     def run(self, changed_files: list[str], run_dir: Path, task_title: str, task_description: str) -> GateResult:
-        dirs = schedule_dirs(sorted({Path(p).as_posix() for p in changed_files}), run_dir)
-        if not dirs:
-            return _result("pass", "no schedule files among the changed files (0 directories)", {"checked": []})
+        norm = sorted({Path(p).as_posix() for p in changed_files})
+        dirs = schedule_dirs(norm, run_dir)
+        receipts = receipt_files(norm)
+        if not dirs and not receipts:
+            return _result(
+                "pass",
+                "no schedule or receipt files among the changed files (0 checked)",
+                {"checked": [], "receipts": []},
+            )
         config = run_dir / CONFIG_NAME
         try:
-            station_rel = json.loads(config.read_text(encoding="utf-8"))["station"]
+            cfg_data = json.loads(config.read_text(encoding="utf-8"))
+            station_rel = cfg_data["station"]
         except (OSError, ValueError, KeyError, TypeError):
-            return _result("fail", f"schedule files changed but {CONFIG_NAME} with a 'station' path was not found in the run directory")
-        station = run_dir / station_rel
+            return _result(
+                "fail",
+                f"schedule/receipt files changed but {CONFIG_NAME} with 'station' was not found in the run directory",
+            )
+        try:
+            station = _contained_subpath(run_dir, station_rel, f"{CONFIG_NAME}.station")
+            rights_scope = str(cfg_data.get("rights_scope", "all"))
+            pub_key_rel = cfg_data.get("public_key")
+            pub_key = (
+                _contained_subpath(run_dir, pub_key_rel, f"{CONFIG_NAME}.public_key")
+                if isinstance(pub_key_rel, str) and pub_key_rel.strip()
+                else None
+            )
+        except ScheduleError as exc:
+            return _result("fail", f"invalid {CONFIG_NAME}: {exc}")
+
         problems: list[str] = []
         for d in dirs:
             try:
-                found = check_directory(station, run_dir / d)
+                target_dir = _contained_subpath(run_dir, d.as_posix(), "schedule directory")
+                found = check_directory(station, target_dir, rights_scope=rights_scope)
             except ScheduleError as exc:
                 found = [f"inputs refused: {exc}"]
             problems.extend(f"{d.as_posix()}: {p}" for p in found)
-        meta = {"checked": [d.as_posix() for d in dirs], "station": station_rel}
+
+        for r_rel in receipts:
+            try:
+                r_path = _contained_subpath(run_dir, r_rel.as_posix(), "receipt file")
+                sched_dir_guess = r_path.parent.parent if r_path.parent.name == "receipts" else r_path.parent
+                has_sched = (sched_dir_guess / "index.json").is_file()
+                v = verify_day_receipt(
+                    r_path,
+                    public_key_path=pub_key,
+                    schedule_dir=sched_dir_guess if has_sched else None,
+                    station_path=station if station.is_file() else None,
+                )
+                if not v.ok:
+                    problems.append(f"{r_rel.as_posix()}: {v.status}: {'; '.join(v.errors)}")
+            except (AttestError, ScheduleError) as exc:
+                problems.append(f"{r_rel.as_posix()}: {exc}")
+
+        meta = {
+            "checked": [d.as_posix() for d in dirs],
+            "receipts": [r.as_posix() for r in receipts],
+            "station": station_rel,
+        }
         if problems:
-            return _result("fail", "schedule not verified: " + " | ".join(problems), meta)
-        return _result("pass", f"{len(dirs)} schedule directory(ies) verified, all ai_generated items disclosed", meta)
+            return _result("fail", "schedule/receipt not verified: " + " | ".join(problems), meta)
+        return _result(
+            "pass",
+            f"{len(dirs)} schedule dir(s) and {len(receipts)} receipt(s) verified, all ai_generated items disclosed",
+            meta,
+        )

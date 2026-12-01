@@ -5,7 +5,6 @@ import json
 import unittest
 
 from _support import WorkspaceCase, run_cli
-
 from bernstein_broadcast.gate import GATE_NAME, BroadcastScheduleGate
 
 
@@ -57,8 +56,19 @@ class GateTests(WorkspaceCase):
 
     def test_fails_on_broken_asrun_chain(self) -> None:
         code, _, err = run_cli(
-            "asrun", "append", "--out", str(self.out), "--unscheduled", "--label", "spot", "--date", "2026-01-05",
-            "--start", "1", "--end", "2",
+            "asrun",
+            "append",
+            "--out",
+            str(self.out),
+            "--unscheduled",
+            "--label",
+            "spot",
+            "--date",
+            "2026-01-05",
+            "--start",
+            "1",
+            "--end",
+            "2",
         )
         self.assertEqual(code, 0, err)
         log = self.out / "asrun.jsonl"

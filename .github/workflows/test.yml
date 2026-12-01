@@ -130,13 +130,17 @@ jobs:
 
   broadcast:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        bernstein: ["3.24.1", "4.0.0", "4.0.1"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install "bernstein==4.0.0" ./plugins/broadcast
+        run: pip install "bernstein==${{ matrix.bernstein }}" ./plugins/broadcast
       - name: Unit tests
         working-directory: plugins/broadcast
         run: python -m unittest discover -s tests -v
@@ -173,7 +177,7 @@ jobs:
           assert "not currently published on PyPI" in root_readme, "root README missing PyPI notice"
 
           tags: dict[str, str] = {}
-          for slug in ("role-pack", "org-kit", "brand-gate", "sandcastle", "merge-queue-stall-guard"):
+          for slug in ("role-pack", "org-kit", "brand-gate", "sandcastle", "merge-queue-stall-guard", "broadcast"):
               pyproject = pathlib.Path("plugins") / slug / "pyproject.toml"
               data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
               pkg_name = data["project"]["name"]
@@ -203,6 +207,7 @@ jobs:
           BRAND_TAG="brand-gate-v$(python -c "import pathlib, tomllib; print(tomllib.loads(pathlib.Path('plugins/brand-gate/pyproject.toml').read_text())['project']['version'])")"
           SAND_TAG="sandcastle-v$(python -c "import pathlib, tomllib; print(tomllib.loads(pathlib.Path('plugins/sandcastle/pyproject.toml').read_text())['project']['version'])")"
           MQSG_TAG="merge-queue-stall-guard-v$(python -c "import pathlib, tomllib; print(tomllib.loads(pathlib.Path('plugins/merge-queue-stall-guard/pyproject.toml').read_text())['project']['version'])")"
+          BCAST_TAG="broadcast-v$(python -c "import pathlib, tomllib; print(tomllib.loads(pathlib.Path('plugins/broadcast/pyproject.toml').read_text())['project']['version'])")"
 
           mkdir -p /tmp/git-url-smoke
           cd /tmp/git-url-smoke
@@ -237,3 +242,6 @@ jobs:
           python -m venv "$vdir"
           "$vdir/bin/pip" install "bernstein-merge-queue-stall-guard @ git+https://github.com/sipyourdrink-ltd/bernstein-addons@${MQSG_TAG}#subdirectory=plugins/merge-queue-stall-guard"
           "$vdir/bin/merge-queue-stall-guard" --help
+
+          check_venv broadcast \
+            "bernstein-broadcast @ git+https://github.com/sipyourdrink-ltd/bernstein-addons@${BCAST_TAG}#subdirectory=plugins/broadcast"

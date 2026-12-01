@@ -5,7 +5,6 @@ import unittest
 from datetime import date, datetime
 
 from _support import WorkspaceCase, run_cli
-
 from bernstein_broadcast.demo import EXAMPLE_FILES, example_text, write_example
 from bernstein_broadcast.schedule import (
     ScheduleError,
@@ -42,7 +41,7 @@ class DeterminismTests(WorkspaceCase):
         inp = load_inputs(self.station)
         days = list(replay(inp, date(2026, 1, 7)))
         self.assertEqual(days[0]["prev_head"], genesis(inp))
-        for a, b in zip(days, days[1:]):
+        for a, b in zip(days, days[1:], strict=False):
             self.assertEqual(b["prev_head"], a["head"])
             self.assertEqual(b["start"], a["end"])
         for d in days:
@@ -114,20 +113,20 @@ class BoundaryTests(WorkspaceCase):
     def test_items_are_contiguous_and_never_cut(self) -> None:
         inp = load_inputs(self.station)
         for d in replay(inp, date(2026, 1, 7)):
-            for a, b in zip(d["items"], d["items"][1:]):
+            for a, b in zip(d["items"], d["items"][1:], strict=False):
                 self.assertEqual(a["t"] + a["d"], b["t"])
             for it in d["items"]:
                 if it["k"] == "item":
                     self.assertEqual(it["d"], inp.items[it["ref"]]["duration_s"])
         days = list(replay(inp, date(2026, 1, 7)))
-        for a, b in zip(days, days[1:]):
+        for a, b in zip(days, days[1:], strict=False):
             self.assertEqual(a["items"][-1]["t"] + a["items"][-1]["d"], b["items"][0]["t"])
 
     def test_boundaries_are_soft(self) -> None:
         inp = load_inputs(self.station)
         days = list(replay(inp, date(2026, 1, 6)))
         items = [it for d in days for it in d["items"]]
-        for prev, it in zip(items, items[1:]):
+        for prev, it in zip(items, items[1:], strict=False):
             if it["k"] == "jingle" and it["jk"] == "program_intro":
                 # the program changed only after the running item ended
                 self.assertNotEqual(program_at(inp, datetime.fromtimestamp(prev["t"], inp.tz)), it["p"])

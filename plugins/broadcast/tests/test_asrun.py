@@ -4,7 +4,6 @@ import json
 import unittest
 
 from _support import WorkspaceCase, run_cli
-
 from bernstein_broadcast import asrun
 from bernstein_broadcast.schedule import ScheduleError, read_day, read_index
 
@@ -98,8 +97,16 @@ class AsRunTests(WorkspaceCase):
     def test_append_cli(self) -> None:
         it = self.day["items"][0]
         code, out, err = run_cli(
-            "asrun", "append", "--out", str(self.out), "--item", it["h"],
-            "--start", str(it["t"] + 1), "--end", str(it["t"] + 1 + it["d"]),
+            "asrun",
+            "append",
+            "--out",
+            str(self.out),
+            "--item",
+            it["h"],
+            "--start",
+            str(it["t"] + 1),
+            "--end",
+            str(it["t"] + 1 + it["d"]),
         )
         self.assertEqual(code, 0, err)
         self.assertIn("deviation 1s", out)
