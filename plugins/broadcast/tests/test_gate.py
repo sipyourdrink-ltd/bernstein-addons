@@ -5,14 +5,23 @@ import json
 import unittest
 
 from _support import WorkspaceCase, run_cli
+
+from bernstein_broadcast import asrun, attest
 from bernstein_broadcast.gate import GATE_NAME, BroadcastScheduleGate
+from bernstein_broadcast.schedule import read_day
 
 
 class GateTests(WorkspaceCase):
     def setUp(self) -> None:
         super().setUp()
-        # the run directory is self.root: station/ and schedule/ live under it
-        (self.root / "broadcast.json").write_text(json.dumps({"station": "station/station.json"}), encoding="utf-8")
+        # the run directory is self.root: station/, keys/, and schedule/ live under it
+        self.priv_key = self.root / "keys" / "station.pem"
+        self.jwks = self.root / "keys" / "bernstein-keys.json"
+        self.signer = attest.generate_keypair_files(self.priv_key, jwks_out=self.jwks, kid="gate-test-key")
+        (self.root / "broadcast.json").write_text(
+            json.dumps({"station": "station/station.json", "public_key": "keys/bernstein-keys.json"}),
+            encoding="utf-8",
+        )
         self.compile(1)
         self.files = ["schedule/index.json", "schedule/2026-01-05.json"]
 
@@ -82,6 +91,43 @@ class GateTests(WorkspaceCase):
         result = self.gate()
         self.assertEqual(result.status, "fail")
         self.assertIn("broadcast.json", result.details)
+
+    def test_fails_when_public_key_omitted_without_opt_in(self) -> None:
+        (self.root / "broadcast.json").write_text(json.dumps({"station": "station/station.json"}), encoding="utf-8")
+        result = self.gate()
+        self.assertEqual(result.status, "fail")
+        self.assertTrue(result.blocked)
+        self.assertIn("public_key", result.details)
+
+    def test_allows_unpinned_key_with_explicit_opt_in_and_warning(self) -> None:
+        (self.root / "broadcast.json").write_text(
+            json.dumps({"station": "station/station.json", "allow_unpinned_key": True}),
+            encoding="utf-8",
+        )
+        day = read_day(self.out, "2026-01-05")
+        it0 = day["items"][0]
+        asrun.append_entry(self.out, self.out / "asrun.jsonl", it0["h"], it0["t"], it0["t"] + it0["d"])
+        receipt_rel = "schedule/receipts/2026-01-05.receipt.json"
+        attest.attest_day(
+            station_path=self.station,
+            schedule_dir=self.out,
+            day_date="2026-01-05",
+            signer=self.signer,
+            output_path=self.root / receipt_rel,
+        )
+        result = self.gate([*self.files, "schedule/asrun.jsonl", receipt_rel])
+        self.assertEqual(result.status, "pass", result.details)
+        self.assertIn("allow_unpinned_key=true", result.details)
+        self.assertTrue(result.metadata["allow_unpinned_key"])
+
+    def test_fails_on_far_future_replay_range(self) -> None:
+        self.edit_json(
+            self.out / "index.json",
+            lambda idx: idx["days"].append({"date": "2099-12-31", "start": 0, "end": 1, "head": "0" * 64}),
+        )
+        result = self.gate()
+        self.assertEqual(result.status, "fail")
+        self.assertIn("exceeds maximum", result.details)
 
     def test_entry_points_are_registered(self) -> None:
         gates = {e.name: e.value for e in importlib.metadata.entry_points(group="bernstein.gates")}

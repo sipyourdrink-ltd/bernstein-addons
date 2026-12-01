@@ -5,8 +5,10 @@ import unittest
 from datetime import date, datetime
 
 from _support import WorkspaceCase, run_cli
+
 from bernstein_broadcast.demo import EXAMPLE_FILES, example_text, write_example
 from bernstein_broadcast.schedule import (
+    MAX_REPLAY_DAYS,
     ScheduleError,
     build_day,
     canon,
@@ -263,6 +265,24 @@ class CliTests(WorkspaceCase):
     def test_demo_exits_zero(self) -> None:
         code, _, err = run_cli("demo")
         self.assertEqual(code, 0, err)
+
+    def test_replay_cap_refuses_unbounded_future_dates(self) -> None:
+        inp = load_inputs(self.station)
+        with self.assertRaises(ScheduleError) as ctx:
+            list(replay(inp, date(2028, 6, 1)))
+        self.assertIn(str(MAX_REPLAY_DAYS), str(ctx.exception))
+
+        code, _, err = run_cli(
+            "compile",
+            "--station",
+            str(self.station),
+            "--out",
+            str(self.out),
+            "--days",
+            str(MAX_REPLAY_DAYS + 1),
+        )
+        self.assertEqual(code, 2)
+        self.assertIn("exceeds maximum", err)
 
 
 if __name__ == "__main__":

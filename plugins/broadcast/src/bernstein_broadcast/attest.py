@@ -42,6 +42,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 from bernstein_broadcast import __version__, asrun
 from bernstein_broadcast.schedule import (
     ScheduleError,
+    _contained_subpath,
     atomic_write_text,
     load_inputs,
     read_day,
@@ -62,6 +63,8 @@ SIGNING_KEY_ENV_VAR = "BERNSTEIN_BROADCAST_SIGNING_KEY_ENV"
 SIGNING_KID_ENV = "BERNSTEIN_BROADCAST_SIGNING_KID"
 
 _RUN_ID_SAFE_RE = re.compile(r"[^A-Za-z0-9_.-]+")
+_ASCII_DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_HEX64_RE = re.compile(r"[0-9a-f]{64}")
 _NON_DETERMINISTIC_JOURNAL_FIELDS = frozenset({"ts", "elapsed_s", "index", "prev_hash", "payload_hash", "event_hash"})
 
 
@@ -190,6 +193,8 @@ def load_signer_from_file(
     allow_insecure_permissions: bool = False,
 ) -> BroadcastSigner:
     path = Path(key_path)
+    if path.is_symlink():
+        raise AttestError(f"refusing symlinked signing key file: {path}")
     if not path.is_file():
         raise AttestError(f"signing key file not found: {path}")
     if not allow_insecure_permissions:
@@ -210,26 +215,28 @@ def load_signer_from_env(
     scrub_env: bool = True,
 ) -> BroadcastSigner:
     raw = os.environ.get(env_var)
-    if raw is None or not raw.strip():
-        raise AttestError(f"signing key env var {env_var!r} is unset or empty")
-    stripped = raw.strip()
-    if stripped.startswith("raw:"):
-        try:
-            data = bytes.fromhex(stripped[4:])
-        except ValueError as exc:
-            raise AttestError(f"env var {env_var!r}: 'raw:' payload is not valid hex") from exc
-    elif stripped.startswith("rawb64:"):
-        try:
-            data = base64.b64decode(stripped[7:], validate=True)
-        except (ValueError, binascii.Error) as exc:
-            raise AttestError(f"env var {env_var!r}: 'rawb64:' payload is not valid base64") from exc
-    else:
-        if "\\n" in stripped and "\n" not in stripped:
-            stripped = stripped.replace("\\n", "\n")
-        data = stripped.encode("utf-8")
-    priv, header_kid = _parse_ed25519_private_bytes(data, f"<env:{env_var}>")
-    if scrub_env:
-        os.environ.pop(env_var, None)
+    try:
+        if raw is None or not raw.strip():
+            raise AttestError(f"signing key env var {env_var!r} is unset or empty")
+        stripped = raw.strip()
+        if stripped.startswith("raw:"):
+            try:
+                data = bytes.fromhex(stripped[4:])
+            except ValueError as exc:
+                raise AttestError(f"env var {env_var!r}: 'raw:' payload is not valid hex") from exc
+        elif stripped.startswith("rawb64:"):
+            try:
+                data = base64.b64decode(stripped[7:], validate=True)
+            except (ValueError, binascii.Error) as exc:
+                raise AttestError(f"env var {env_var!r}: 'rawb64:' payload is not valid base64") from exc
+        else:
+            if "\\n" in stripped and "\n" not in stripped:
+                stripped = stripped.replace("\\n", "\n")
+            data = stripped.encode("utf-8")
+        priv, header_kid = _parse_ed25519_private_bytes(data, f"<env:{env_var}>")
+    finally:
+        if scrub_env:
+            os.environ.pop(env_var, None)
     resolved_kid = (kid or "").strip() or header_kid or default_kid_for_public_key(priv.public_key())
     return BroadcastSigner(priv, resolved_kid)
 
@@ -273,8 +280,13 @@ def generate_keypair_files(
     """Generate a local Ed25519 keypair (0600 private PEM + optional public PEM and `.well-known` JWKS)."""
     priv_path = Path(private_key_out)
     for target in (priv_path, public_pem_out, jwks_out):
-        if target is not None and Path(target).exists() and not force:
-            raise AttestError(f"refusing to overwrite existing key file {target} without --force")
+        if target is None:
+            continue
+        t_path = Path(target)
+        if t_path.is_symlink():
+            raise AttestError(f"refusing to write key file through symlink: {t_path}")
+        if t_path.exists() and not force:
+            raise AttestError(f"refusing to overwrite existing key file {t_path} without --force")
     priv = Ed25519PrivateKey.generate()
     resolved_kid = (kid or "").strip() or default_kid_for_public_key(priv.public_key())
     signer = BroadcastSigner(priv, resolved_kid)
@@ -284,7 +296,11 @@ def generate_keypair_files(
         encryption_algorithm=serialization.NoEncryption(),
     )
     priv_path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(priv_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    open_flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(priv_path, open_flags, 0o600)
+    except OSError as exc:
+        raise AttestError(f"cannot open private key output {priv_path}: {exc}") from exc
     try:
         os.write(fd, pem_priv)
     finally:
@@ -368,8 +384,8 @@ def _dsse_pae(payload_type: str, payload: bytes) -> bytes:
 
 
 def _to_ms(seconds: int | float) -> int:
-    """Convert binary-exact schedule/playout seconds to integer milliseconds for lossless JSON hashing."""
-    return int(round(float(seconds) * 1000))
+    """Convert schedule/playout seconds to a deterministic nearest-millisecond integer."""
+    return int(round(float(seconds) * 1000.0))
 
 
 def _append_journal_row(rows: list[dict[str, Any]], event_type: str, payload: dict[str, Any]) -> None:
@@ -454,9 +470,10 @@ def _extension_entry_for_plugin() -> tuple[list[dict[str, Any]], str]:
 
 
 def _read_silences_strict(silences_path: Path, day_start: float, day_end: float) -> list[dict[str, Any]]:
-    """Strictly parse `silences.jsonl` (fail-closed on any corrupt line) and filter to `[day_start, day_end)`."""
+    """Strictly parse `silences.jsonl` (fail-closed on missing/corrupt input) and filter `[day_start, day_end)`."""
+    silences_path = Path(silences_path)
     if not silences_path.is_file():
-        return []
+        raise AttestError(f"silences file not found: {silences_path}")
     matched: list[dict[str, Any]] = []
     for line_no, raw in enumerate(silences_path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
@@ -504,6 +521,8 @@ def attest_day(
     output_path: Path | None = None,
 ) -> AttestedDayReceipt:
     """Compile-verify, reconcile, and sign one broadcast day into a Bernstein `run-receipt/v1`."""
+    if not isinstance(day_date, str) or not _ASCII_DATE_RE.fullmatch(day_date):
+        raise AttestError(f"invalid broadcast date {day_date!r}; expected YYYY-MM-DD")
     try:
         date.fromisoformat(day_date)
     except ValueError as exc:
@@ -511,6 +530,7 @@ def attest_day(
 
     station_path = Path(station_path)
     schedule_dir = Path(schedule_dir)
+    day_file_path = _contained_subpath(schedule_dir, f"{day_date}.json", "schedule day")
     inp = load_inputs(station_path, rights_scope=rights_scope)
     sched_problems, _ = verify_schedule(inp, schedule_dir)
     if sched_problems:
@@ -532,6 +552,8 @@ def attest_day(
     day_entries = [e for e in all_entries if e.get("date") == day_date]
     if not day_entries:
         raise AttestError(f"refusing to attest {day_date}: as-run log has 0 entries for {day_date}")
+    asrun_end_seq = max(int(e["seq"]) for e in day_entries)
+    prefix_entries = [e for e in all_entries if int(e["seq"]) <= asrun_end_seq]
     if require_complete_asrun and (rec["counts"]["missed"] > 0 or rec["counts"]["extra"] > 0):
         raise AttestError(
             f"refusing to attest {day_date} with --require-complete: "
@@ -548,9 +570,16 @@ def attest_day(
     scope_suffix = "" if rights_scope == "all" else f"-{rights_scope}"
     resolved_run_id = _sanitize_run_id(run_id or f"{station_slug}{scope_suffix}-{day_date}")
     index_doc = read_index(schedule_dir)
+    index_days = index_doc.get("days") if isinstance(index_doc.get("days"), list) else []
+    index_day_entry = next(
+        (d for d in index_days if isinstance(d, dict) and d.get("date") == day_date),
+        None,
+    )
+    if index_day_entry is None:
+        raise AttestError(f"refusing to attest {day_date}: date entry missing from {schedule_dir / 'index.json'}")
     scheduled_by_hash = {it["h"]: it for it in day_doc["items"]}
 
-    # 1. Build Merkle-chained journal events (integers/strings/booleans only -> lossless across JS/Python).
+    # 1. Build Merkle-chained journal events (integers/strings/booleans only -> deterministic across JS/Python).
     journal_rows: list[dict[str, Any]] = []
     ext_entries, ext_digest = _extension_entry_for_plugin()
     _append_journal_row(
@@ -640,8 +669,9 @@ def attest_day(
         journal_rows,
         "broadcast_day_reconciled",
         {
+            "asrun_end_seq": asrun_end_seq,
             "asrun_entries_for_date": int(rec["asrun"]["entries_for_date"]),
-            "asrun_head": all_entries[-1]["h"],
+            "asrun_head": prefix_entries[-1]["h"],
             "early": int(counts["early"]),
             "extra": int(counts["extra"]),
             "late": int(counts["late"]),
@@ -656,7 +686,7 @@ def attest_day(
     if len(journal_rows) > 2000:
         raise AttestError(f"broadcast day {day_date} produced {len(journal_rows)} journal rows (> 2,000 verifier cap)")
 
-    # 2. Build v2 LineageSpine entries over the station inputs, schedule day, as-run log, and aircheck files.
+    # 2. Build v2 LineageSpine entries over station inputs, per-day schedule/index slice, as-run prefix, and aircheck.
     seal_ts = int(round(float(day_doc["end"])))
     actor = f"station:{station_slug}"
     model = f"{PRODUCER_NAME}/{__version__}"
@@ -664,8 +694,10 @@ def attest_day(
 
     station_bytes = station_path.read_bytes()
     catalog_path = (station_path.parent / inp.station["catalog"]).resolve()
-    day_file_path = schedule_dir / f"{day_date}.json"
-    index_file_path = schedule_dir / "index.json"
+    index_slice_bytes = (
+        _py_json({"date": day_date, "day": index_day_entry, "genesis": index_doc["genesis"]}) + "\n"
+    ).encode("utf-8")
+    asrun_prefix_bytes = "".join(_py_json(e) + "\n" for e in prefix_entries).encode("utf-8")
 
     artifacts: list[tuple[str, bytes, str]] = [
         ("station/station.json", station_bytes, "input:station"),
@@ -679,13 +711,16 @@ def attest_day(
         artifacts.append(("station/time_marks.json", tm_path.read_bytes(), "input:time_marks"))
     artifacts.extend(
         [
-            ("schedule/index.json", index_file_path.read_bytes(), "compile:index"),
+            (f"schedule/index/{day_date}.json", index_slice_bytes, f"compile:index:{day_date}"),
             (f"schedule/{day_date}.json", day_file_path.read_bytes(), f"compile:{day_date}"),
-            ("schedule/asrun.jsonl", log_path.read_bytes(), f"playout:asrun:{day_date}"),
+            (f"schedule/asrun/{day_date}.jsonl", asrun_prefix_bytes, f"playout:asrun:{day_date}"),
         ]
     )
-    if silences_path is not None and Path(silences_path).is_file():
-        artifacts.append(("aircheck/silences.jsonl", Path(silences_path).read_bytes(), f"aircheck:silences:{day_date}"))
+    if silences_path is not None:
+        silences_slice_bytes = "".join(_py_json(s) + "\n" for s in silence_rows).encode("utf-8")
+        artifacts.append(
+            (f"aircheck/silences/{day_date}.jsonl", silences_slice_bytes, f"aircheck:silences:{day_date}")
+        )
     for ac_file in sorted(aircheck_files or (), key=lambda p: Path(p).name):
         ac_p = Path(ac_file)
         if not ac_p.is_file():
@@ -796,6 +831,9 @@ def verify_day_receipt(
             raise AttestError(f"receipt file not found: {p}")
         receipt_bytes = p.read_bytes()
 
+    if silences_path is not None and not Path(silences_path).is_file():
+        raise AttestError(f"silences file not found: {silences_path}")
+
     try:
         parsed = json.loads(receipt_bytes.decode("utf-8"))
     except (UnicodeDecodeError, ValueError) as exc:
@@ -852,25 +890,38 @@ def verify_day_receipt(
     }
     workspace_errors: list[str] = []
 
-    def check_disk(art_key: str, disk_path: Path) -> None:
+    def check_bytes(art_key: str, actual_bytes: bytes) -> None:
         expected = spine_map.get(art_key)
         if expected is None:
             workspace_errors.append(f"receipt spine omits expected artifact {art_key!r}")
             return
-        if not disk_path.is_file():
-            workspace_errors.append(f"artifact {art_key!r} missing on disk at {disk_path}")
-            return
-        actual = "sha256:" + _sha256_hex(disk_path.read_bytes())
+        actual = "sha256:" + _sha256_hex(actual_bytes)
         if actual != expected:
             workspace_errors.append(
                 f"artifact {art_key!r} on disk ({actual[:23]}...) differs from signed receipt ({expected[:23]}...)"
             )
 
+    def check_disk(art_key: str, disk_path: Path) -> None:
+        if art_key not in spine_map:
+            workspace_errors.append(f"receipt spine omits expected artifact {art_key!r}")
+            return
+        if not disk_path.is_file():
+            workspace_errors.append(f"artifact {art_key!r} missing on disk at {disk_path}")
+            return
+        check_bytes(art_key, disk_path.read_bytes())
+
     opened = next(
         (e for e in parsed["journal"]["events"] if isinstance(e, dict) and e.get("event") == "broadcast_day_opened"),
         None,
     )
-    day_date = str(opened.get("date", "")) if isinstance(opened, dict) else ""
+    reconciled = next(
+        (
+            e
+            for e in parsed["journal"]["events"]
+            if isinstance(e, dict) and e.get("event") == "broadcast_day_reconciled"
+        ),
+        None,
+    )
 
     if station_path is not None:
         st_p = Path(station_path)
@@ -879,36 +930,148 @@ def verify_day_receipt(
             try:
                 st_doc = json.loads(st_p.read_text(encoding="utf-8"))
                 if isinstance(st_doc, dict) and isinstance(st_doc.get("catalog"), str):
-                    check_disk("station/catalog.json", (st_p.parent / st_doc["catalog"]).resolve())
+                    check_disk("station/catalog.json", _contained_subpath(st_p.parent, st_doc["catalog"], "catalog"))
                 if isinstance(st_doc, dict) and isinstance(st_doc.get("jingles"), str):
-                    check_disk("station/jingles.json", (st_p.parent / st_doc["jingles"]).resolve())
+                    check_disk("station/jingles.json", _contained_subpath(st_p.parent, st_doc["jingles"], "jingles"))
                 if isinstance(st_doc, dict) and isinstance(st_doc.get("time_marks"), dict):
                     tm_rel = st_doc["time_marks"].get("manifest")
                     if isinstance(tm_rel, str):
-                        check_disk("station/time_marks.json", (st_p.parent / tm_rel).resolve())
-            except ValueError as exc:
-                workspace_errors.append(f"station.json unreadable on disk: {exc}")
+                        check_disk(
+                            "station/time_marks.json", _contained_subpath(st_p.parent, tm_rel, "time_marks.manifest")
+                        )
+            except (ValueError, ScheduleError) as exc:
+                workspace_errors.append(f"station.json unreadable or invalid on disk: {exc}")
 
-    if schedule_dir is not None:
-        sc_dir = Path(schedule_dir)
-        check_disk("schedule/index.json", sc_dir / "index.json")
-        if day_date:
-            check_disk(f"schedule/{day_date}.json", sc_dir / f"{day_date}.json")
-        log_p = Path(asrun_path) if asrun_path is not None else (sc_dir / "asrun.jsonl")
-        check_disk("schedule/asrun.jsonl", log_p)
-        if log_p.is_file() and (sc_dir / "index.json").is_file():
+    if schedule_dir is not None or asrun_path is not None or silences_path is not None:
+        raw_day_date = opened.get("date") if isinstance(opened, dict) else None
+        valid_day_date: str | None = None
+        if isinstance(raw_day_date, str) and _ASCII_DATE_RE.fullmatch(raw_day_date):
             try:
-                gen = read_index(sc_dir)["genesis"]
-                st_chain = asrun.chain_status(asrun.read_entries(log_p), gen)
-                if not st_chain["ok"]:
-                    workspace_errors.append(f"asrun.jsonl chain broken on disk: {st_chain['detail']}")
-            except ScheduleError as exc:
-                workspace_errors.append(f"asrun.jsonl invalid on disk: {exc}")
-    elif asrun_path is not None:
-        check_disk("schedule/asrun.jsonl", Path(asrun_path))
+                date.fromisoformat(raw_day_date)
+                valid_day_date = raw_day_date
+            except ValueError:
+                valid_day_date = None
 
-    if silences_path is not None:
-        check_disk("aircheck/silences.jsonl", Path(silences_path))
+        if valid_day_date is None:
+            workspace_errors.append(f"receipt broadcast_day_opened carries invalid date {raw_day_date!r}")
+        else:
+            idx_doc: dict[str, Any] | None = None
+            day_doc_disk: dict[str, Any] | None = None
+
+            if schedule_dir is not None:
+                sc_dir = Path(schedule_dir)
+                try:
+                    day_p = _contained_subpath(sc_dir, f"{valid_day_date}.json", "schedule day")
+                except ScheduleError as exc:
+                    workspace_errors.append(f"invalid schedule day path: {exc}")
+                    day_p = None
+
+                try:
+                    idx_doc = read_index(sc_dir)
+                except ScheduleError as exc:
+                    workspace_errors.append(f"index.json invalid on disk: {exc}")
+
+                if isinstance(idx_doc, dict):
+                    idx_days = idx_doc.get("days") if isinstance(idx_doc.get("days"), list) else []
+                    idx_day_entry = next(
+                        (d for d in idx_days if isinstance(d, dict) and d.get("date") == valid_day_date),
+                        None,
+                    )
+                    if idx_day_entry is None or "genesis" not in idx_doc:
+                        workspace_errors.append(f"index.json on disk omits entry or genesis for {valid_day_date}")
+                    else:
+                        idx_slice_bytes = (
+                            _py_json({"date": valid_day_date, "day": idx_day_entry, "genesis": idx_doc["genesis"]})
+                            + "\n"
+                        ).encode("utf-8")
+                        check_bytes(f"schedule/index/{valid_day_date}.json", idx_slice_bytes)
+
+                if day_p is not None:
+                    check_disk(f"schedule/{valid_day_date}.json", day_p)
+                    if day_p.is_file():
+                        try:
+                            day_doc_disk = read_day(sc_dir, valid_day_date)
+                        except ScheduleError:
+                            day_doc_disk = None
+
+            if schedule_dir is not None or asrun_path is not None:
+                log_p = Path(asrun_path) if asrun_path is not None else (Path(schedule_dir) / "asrun.jsonl")  # type: ignore[arg-type]
+                end_seq = reconciled.get("asrun_end_seq") if isinstance(reconciled, dict) else None
+                expected_head = reconciled.get("asrun_head") if isinstance(reconciled, dict) else None
+                valid_seq = isinstance(end_seq, int) and not isinstance(end_seq, bool) and end_seq >= 0
+                valid_head = isinstance(expected_head, str) and bool(_HEX64_RE.fullmatch(expected_head))
+
+                if not valid_seq or not valid_head:
+                    workspace_errors.append(
+                        f"receipt broadcast_day_reconciled missing valid asrun_end_seq/asrun_head "
+                        f"({end_seq!r}, {expected_head!r})"
+                    )
+                elif not log_p.is_file():
+                    workspace_errors.append(
+                        f"artifact 'schedule/asrun/{valid_day_date}.jsonl' missing on disk at {log_p}"
+                    )
+                else:
+                    try:
+                        entries = asrun.read_entries(log_p)
+                    except ScheduleError as exc:
+                        workspace_errors.append(f"asrun.jsonl invalid on disk: {exc}")
+                        entries = None
+
+                    if entries is not None:
+                        gen: str | None = None
+                        if isinstance(idx_doc, dict) and isinstance(idx_doc.get("genesis"), str):
+                            gen = idx_doc["genesis"]
+                        elif isinstance(opened, dict) and isinstance(opened.get("schedule_genesis"), str):
+                            cand_gen = opened["schedule_genesis"]
+                            if _HEX64_RE.fullmatch(cand_gen):
+                                gen = cand_gen
+                        if gen is not None:
+                            st_chain = asrun.chain_status(entries, gen)
+                            if not st_chain["ok"]:
+                                workspace_errors.append(f"asrun.jsonl chain broken on disk: {st_chain['detail']}")
+
+                        assert isinstance(end_seq, int)
+                        if len(entries) <= end_seq:
+                            workspace_errors.append(
+                                f"asrun.jsonl has {len(entries)} entries on disk; receipt requires seq 0..{end_seq}"
+                            )
+                        else:
+                            prefix = entries[: end_seq + 1]
+                            if prefix[-1].get("h") != expected_head:
+                                workspace_errors.append(
+                                    f"asrun.jsonl head at seq {end_seq} ({prefix[-1].get('h')!r}) "
+                                    f"differs from receipt asrun_head ({expected_head!r})"
+                                )
+                            prefix_bytes = "".join(_py_json(e) + "\n" for e in prefix).encode("utf-8")
+                            check_bytes(f"schedule/asrun/{valid_day_date}.jsonl", prefix_bytes)
+
+            if silences_path is not None:
+                start_ms = opened.get("day_start_ms") if isinstance(opened, dict) else None
+                end_ms = opened.get("day_end_ms") if isinstance(opened, dict) else None
+                if isinstance(day_doc_disk, dict) and "start" in day_doc_disk and "end" in day_doc_disk:
+                    day_start_s = float(day_doc_disk["start"])
+                    day_end_s = float(day_doc_disk["end"])
+                elif (
+                    isinstance(start_ms, int)
+                    and not isinstance(start_ms, bool)
+                    and isinstance(end_ms, int)
+                    and not isinstance(end_ms, bool)
+                ):
+                    day_start_s = float(start_ms) / 1000.0
+                    day_end_s = float(end_ms) / 1000.0
+                else:
+                    day_start_s = None
+                    day_end_s = None
+
+                if day_start_s is None or day_end_s is None:
+                    workspace_errors.append("receipt broadcast_day_opened missing valid day_start_ms/day_end_ms")
+                else:
+                    try:
+                        s_rows = _read_silences_strict(Path(silences_path), day_start_s, day_end_s)
+                        s_bytes = "".join(_py_json(s) + "\n" for s in s_rows).encode("utf-8")
+                        check_bytes(f"aircheck/silences/{valid_day_date}.jsonl", s_bytes)
+                    except AttestError as exc:
+                        workspace_errors.append(str(exc))
 
     if workspace_errors:
         return DayReceiptVerifyResult(

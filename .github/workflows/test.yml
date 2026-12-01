@@ -140,7 +140,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install "bernstein==${{ matrix.bernstein }}" ./plugins/broadcast
+        run: pip install "bernstein==${{ matrix.bernstein }}" ruff ./plugins/broadcast
+      - name: Lint
+        run: ruff check plugins/broadcast
       - name: Unit tests
         working-directory: plugins/broadcast
         run: python -m unittest discover -s tests -v

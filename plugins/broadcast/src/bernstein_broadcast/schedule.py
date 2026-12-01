@@ -29,6 +29,7 @@ import json
 import math
 import os
 import re
+import secrets
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
@@ -155,12 +156,19 @@ def sha(s: str | bytes) -> str:
 
 
 def atomic_write_text(path: Path, text: str) -> None:
-    """Write a sibling temp file then atomically replace `path`."""
+    """Write a randomized sibling temp file (without following symlinks) then atomically replace `path`."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
-    tmp.write_text(text, encoding="utf-8")
-    tmp.replace(path)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.{secrets.token_hex(8)}.tmp")
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(tmp, flags, 0o644)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        tmp.replace(path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def _contained_subpath(base_dir: Path, raw_rel: str, label: str) -> Path:
@@ -1094,9 +1102,19 @@ def build_day(inp: Inputs, d: date, st: dict[str, Any], prev_head: str, t: int |
     }
 
 
-def replay(inp: Inputs, until: date):
-    """Yield day dicts from the epoch through `until`, inclusive."""
+MAX_REPLAY_DAYS = 400
+
+
+def replay(inp: Inputs, until: date, *, max_days: int = MAX_REPLAY_DAYS):
+    """Yield day dicts from the epoch through `until`, inclusive (capped at `max_days`)."""
     d = date.fromisoformat(inp.station["epoch"])
+    if until < d:
+        raise ScheduleError(f"target date {until} is before the epoch {d}")
+    span_days = (until - d).days + 1
+    if span_days > max_days:
+        raise ScheduleError(
+            f"replay span of {span_days} days ({d}..{until}) exceeds maximum ({max_days} days)"
+        )
     st, head = fresh_state(advanced=inp.advanced_mode), genesis(inp)
     t: int | float
     t, _ = day_bounds(inp, d)
@@ -1127,10 +1145,16 @@ def compile_days(inp: Inputs, out: Path, start: date, count: int) -> list[dict[s
     """Write `count` day files from `start` (replaying from the epoch) and the index atomically."""
     if count < 1:
         raise ScheduleError("--days must be at least 1")
+    if count > MAX_REPLAY_DAYS:
+        raise ScheduleError(f"--days {count} exceeds maximum ({MAX_REPLAY_DAYS})")
     epoch = date.fromisoformat(inp.station["epoch"])
     if start < epoch:
         raise ScheduleError(f"--from {start} is before the epoch {epoch}")
     last = start + timedelta(days=count - 1)
+    if (last - epoch).days + 1 > MAX_REPLAY_DAYS:
+        raise ScheduleError(
+            f"replay span of {(last - epoch).days + 1} days ({epoch}..{last}) exceeds maximum ({MAX_REPLAY_DAYS} days)"
+        )
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     kept = []
@@ -1326,9 +1350,13 @@ def read_index(out: Path) -> dict[str, Any]:
 
 
 def read_day(out: Path, day: str) -> dict[str, Any]:
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(day)):
+    if not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day):
         raise ScheduleError(f"invalid schedule date {day!r}; expected YYYY-MM-DD")
-    p = Path(out) / f"{day}.json"
+    try:
+        date.fromisoformat(day)
+    except ValueError as exc:
+        raise ScheduleError(f"invalid schedule date {day!r}: {exc}") from exc
+    p = _contained_subpath(Path(out), f"{day}.json", "schedule day")
     if not p.is_file():
         raise ScheduleError(f"{p}: not found")
     try:

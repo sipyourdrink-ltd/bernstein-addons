@@ -9,8 +9,8 @@ It adds five capabilities:
 1. **Deterministic schedule compiler & habitual-listener auditor.** Identical station, catalog, jingle, and optional time-mark manifests produce byte-identical `YYYY-MM-DD.json` files chained item by item and day by day from a genesis hash. Supports legacy LRU ordering or Patefona-style weighted daypart draws (`key = -ln(u)/w` from `sha256(seed|id)`), era-matched `wide` tiers, `1/16 s` binary-exact crossfades (`xfade`), exact `:00` / `:30` `time_marks` with fitted clock ticks, `nocturne` / `anti_jolt` LRA/LUFS guards, and `rights_scope` (`all` vs `world`).
 2. **Hash-chained as-run log & reconciliation.** `asrun append` records what actually aired (`item` hash, `actual_start`, `actual_end`, `deviation_s`) chained from the schedule's genesis hash; `reconcile DATE` reports `on_time`, `late`, `early`, `missed`, and `extra` slots.
 3. **Origin & AI-disclosure gate.** Every catalog item, jingle, and time mark declares `origin` (`archival`, `synthetic`, or `ai_generated`). Any `ai_generated` entry without a non-empty `disclosure` label is refused before compilation or attestation.
-4. **Ed25519 `run-receipt/v1` day attestation (`attest` / `verify-receipt`).** Projects a reconciled broadcast day (`slot_aired`, `broadcast_day_reconciled`, optional `aircheck_silence`) into a Merkle-chained Bernstein `EventJournal` and binds `station.json`, `catalog.json`, `YYYY-MM-DD.json`, `asrun.jsonl`, and optional Opus aircheck segments into a v2 `LineageSpine`, signed over DSSE PAE with an `OKP/Ed25519` key (`0600` PEM file or scrubbed env var). Verifies offline via `bernstein.core.replay.run_receipt.verify_run_receipt` and `mcp.bernstein.run` (`verify_receipt`).
-5. **Quality gate `broadcast_schedule_verified`.** Blocks unverified schedule edits, undisclosed `ai_generated` items, broken `asrun.jsonl` chains, and tampered `*.receipt.json` files.
+4. **Ed25519 `run-receipt/v1` day attestation (`attest` / `verify-receipt`).** Projects a reconciled broadcast day (`slot_aired`, `broadcast_day_reconciled`, optional `aircheck_silence`) into a Merkle-chained Bernstein `EventJournal` and binds `station.json`, `catalog.json`, `YYYY-MM-DD.json`, per-day `schedule/index/YYYY-MM-DD.json`, cumulative `schedule/asrun/YYYY-MM-DD.jsonl` prefix, and optional Opus aircheck segments into a v2 `LineageSpine`, signed over DSSE PAE with an `OKP/Ed25519` key (`0600` PEM file or scrubbed env var). Verifies offline via `bernstein.core.replay.run_receipt.verify_run_receipt` and `mcp.bernstein.run` (`verify_receipt`), remaining append-only stable as future broadcast days are compiled and logged.
+5. **Quality gate `broadcast_schedule_verified`.** Blocks unverified schedule edits, undisclosed `ai_generated` items, broken `asrun.jsonl` chains, unpinned gate keys (requiring `public_key` by default unless `"allow_unpinned_key": true` is explicitly configured), and tampered `*.receipt.json` files.
 
 The demo needs no model, no network access, and no configuration.
 
@@ -62,7 +62,7 @@ Exit codes: `0` success, `1` verification / receipt mismatch or broken chain, `2
 | `bernstein.plugins` | `broadcast` | `bernstein_broadcast.plugin:BroadcastPlugin` |
 | `bernstein.gates` | `broadcast_schedule_verified` | `bernstein_broadcast.gate:BroadcastScheduleGate` |
 
-Configure `broadcast.json` in the run directory:
+Configure `broadcast.json` in the run directory (`public_key` is required by default; set `"allow_unpinned_key": true` only to opt into trust-on-first-use receipt checks):
 
 ```json
 {"station": "station/station.json", "schedule": "schedule", "public_key": "keys/bernstein-keys.json"}

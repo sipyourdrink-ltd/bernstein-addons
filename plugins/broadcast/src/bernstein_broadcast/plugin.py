@@ -21,14 +21,22 @@ class BroadcastPlugin:
             config = Path.cwd() / "broadcast.json"
             if not config.is_file():
                 return
-            from bernstein_broadcast.schedule import ScheduleError, load_inputs, verify_schedule
+            from bernstein_broadcast.schedule import (
+                ScheduleError,
+                _contained_subpath,
+                load_inputs,
+                verify_schedule,
+            )
 
+            cwd = Path.cwd()
             data = json.loads(config.read_text(encoding="utf-8"))
-            out = Path.cwd() / data.get("schedule", "schedule")
+            out = _contained_subpath(cwd, str(data.get("schedule", "schedule")), "broadcast.json.schedule")
             if not (out / "index.json").is_file():
                 return
             try:
-                problems, _ = verify_schedule(load_inputs(Path.cwd() / data["station"]), out)
+                station = _contained_subpath(cwd, str(data["station"]), "broadcast.json.station")
+                rights_scope = str(data.get("rights_scope", "all"))
+                problems, _ = verify_schedule(load_inputs(station, rights_scope=rights_scope), out)
             except ScheduleError as exc:
                 problems = [f"inputs refused: {exc}"]
             if problems:

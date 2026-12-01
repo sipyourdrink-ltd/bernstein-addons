@@ -1,9 +1,10 @@
 """Quality gate ``broadcast_schedule_verified`` (entry-point group ``bernstein.gates``).
 
 The gate looks at the schedule and receipt files among a task's changed files. A schedule
-directory is one that holds an ``index.json`` of the schedule schema. The station file
-comes from ``broadcast.json`` in the run directory:
-``{"station": "path/to/station.json", "public_key": "optional/path/to/keys.json"}``.
+directory is one that holds an ``index.json`` of the schedule schema. The station file and
+pinned operator public key come from ``broadcast.json`` in the run directory:
+``{"station": "path/to/station.json", "public_key": "path/to/bernstein-keys.json"}``
+(pass explicit ``"allow_unpinned_key": true`` only to opt into trust-on-first-use verification).
 """
 
 from __future__ import annotations
@@ -127,12 +128,15 @@ class BroadcastScheduleGate(GatePlugin):
         config = run_dir / CONFIG_NAME
         try:
             cfg_data = json.loads(config.read_text(encoding="utf-8"))
+            if not isinstance(cfg_data, dict):
+                raise TypeError("config must be a JSON object")
             station_rel = cfg_data["station"]
         except (OSError, ValueError, KeyError, TypeError):
             return _result(
                 "fail",
                 f"schedule/receipt files changed but {CONFIG_NAME} with 'station' was not found in the run directory",
             )
+        allow_unpinned = cfg_data.get("allow_unpinned_key") is True
         try:
             station = _contained_subpath(run_dir, station_rel, f"{CONFIG_NAME}.station")
             rights_scope = str(cfg_data.get("rights_scope", "all"))
@@ -144,6 +148,15 @@ class BroadcastScheduleGate(GatePlugin):
             )
         except ScheduleError as exc:
             return _result("fail", f"invalid {CONFIG_NAME}: {exc}")
+
+        if pub_key is None and not allow_unpinned:
+            return _result(
+                "fail",
+                f"{CONFIG_NAME} omits required 'public_key' "
+                "(set 'public_key' or explicit '\"allow_unpinned_key\": true')",
+            )
+        if pub_key is not None and not pub_key.is_file():
+            return _result("fail", f"invalid {CONFIG_NAME}: public_key file not found at {pub_key_rel}")
 
         problems: list[str] = []
         for d in dirs:
@@ -170,7 +183,13 @@ class BroadcastScheduleGate(GatePlugin):
             except (AttestError, ScheduleError) as exc:
                 problems.append(f"{r_rel.as_posix()}: {exc}")
 
+        unpinned_note = (
+            " [warning: allow_unpinned_key=true; receipts verified without pinned public_key]"
+            if pub_key is None and allow_unpinned
+            else ""
+        )
         meta = {
+            "allow_unpinned_key": bool(pub_key is None and allow_unpinned),
             "checked": [d.as_posix() for d in dirs],
             "receipts": [r.as_posix() for r in receipts],
             "station": station_rel,
@@ -179,6 +198,7 @@ class BroadcastScheduleGate(GatePlugin):
             return _result("fail", "schedule/receipt not verified: " + " | ".join(problems), meta)
         return _result(
             "pass",
-            f"{len(dirs)} schedule dir(s) and {len(receipts)} receipt(s) verified, all ai_generated items disclosed",
+            f"{len(dirs)} schedule dir(s) and {len(receipts)} receipt(s) verified, all ai_generated items disclosed"
+            f"{unpinned_note}",
             meta,
         )

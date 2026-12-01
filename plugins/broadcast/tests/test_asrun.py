@@ -4,6 +4,7 @@ import json
 import unittest
 
 from _support import WorkspaceCase, run_cli
+
 from bernstein_broadcast import asrun
 from bernstein_broadcast.schedule import ScheduleError, read_day, read_index
 
