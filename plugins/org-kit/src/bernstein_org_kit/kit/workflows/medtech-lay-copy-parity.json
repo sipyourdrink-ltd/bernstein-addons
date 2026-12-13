@@ -1,0 +1,52 @@
+{
+  "name": "medtech-lay-copy-parity",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic nonpatient documents only. No clinical records, device access or operational instructions. Fictional approved source excerpts, proposed plain-language text, controlled glossary, locked limitation IDs and revision history. Exclude usage steps.",
+    "deliverable": "lay-copy-diff.md for human clinical and plain-language reviewers with a matched source clause or recorded omission for every statement.",
+    "blocked_if": "simplification changes a limitation, creates a new benefit claim or omits a mandatory uncertainty statement."
+  },
+  "completion_nodes": [
+    "review-parity"
+  ],
+  "nodes": {
+    "freeze-source-clauses": {
+      "role": "medtech-evidence-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Assign stable clause IDs to fictional scope labels, uncertainty statements and required limitations. Mark controlled terms that require human review."
+    },
+    "align-simplifications": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "freeze-source-clauses"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map simplified sentences to their source clauses in both directions. Record merged, omitted and newly introduced assertions without drafting medical wording."
+    },
+    "check-polarity": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "align-simplifications"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare qualifiers, negation, units and conditional terms across each pair. Flag absolute language replacing a conditional statement."
+    },
+    "inspect-readability": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "align-simplifications"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check sentence order, headings and proximity of qualifications to the related statement. Identify where a reader could miss an exception."
+    },
+    "review-parity": {
+      "role": "communications-controller",
+      "depends_on": [
+        "check-polarity",
+        "inspect-readability"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile every locked limitation ID with the source and both checks. Reserve disputed wording for a qualified human clinician and language specialist."
+    }
+  }
+}

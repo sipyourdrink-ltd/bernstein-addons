@@ -4,7 +4,7 @@
 
 Role charters, standard operating procedures, domain-scoped organisation presets, a deterministic workflow DAG compiler, and a fail-closed stage runner built on [Bernstein](https://pypi.org/project/bernstein/) and [`bernstein-role-pack`](https://github.com/sipyourdrink-ltd/bernstein-addons/blob/main/plugins/role-pack/README.md).
 
-`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 45 roles, 16 SOPs, 131 workflows, 143 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
+`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 46 roles, 16 SOPs, 137 workflows, 149 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
 
 ## Start with an outcome
 
@@ -39,6 +39,7 @@ First write down what the evidence supports, the missing check and the human own
 ### Research and simulation guides
 
 - [Brain-computer interface research administration](guides/bci.md)
+- [Medical technology documentation review](guides/medical-technology.md)
 
 ## Proof in one command
 
@@ -90,7 +91,7 @@ Choose a preset sized to your team so you do not load unused departments into `r
 | `secops` | 12 | 3 | 5 | Vulnerability/CVE hotfixes, MCP & plugin supply-chain vetting, OWASP Agentic & ISO 42001 review |
 | `product` | 14 | 2 | 6 | Spec-to-release PRD/UX/a11y gates, deprecations, incident follow-through |
 | `compliance` | 19 | 5 | 6 | AI governance, SOC2 audit packs, FinOps cloud + token spend, 3-way P2P, legal review, enterprise RFPs |
-| `full` | 45 | 16 | 131 | Complete multi-department organisation (+ 143 scenarios, 9 authoring templates, 6 starter tasks) |
+| `full` | 46 | 16 | 137 | Complete multi-department organisation (+ 149 scenarios, 9 authoring templates, 6 starter tasks) |
 
 ```sh
 # Minimal developer workspace (default)
@@ -178,9 +179,9 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 ## Starter kit catalog
 
 <details>
-<summary>Full catalog: 45 roles, 16 SOPs, 131 workflows, and 143 scenarios (<code>--preset full</code>)</summary>
+<summary>Full catalog: 46 roles, 16 SOPs, 137 workflows, and 149 scenarios (<code>--preset full</code>)</summary>
 
-### All 45 roles (`--preset full`, every manager ≤ 7 direct reports)
+### All 46 roles (`--preset full`, every manager ≤ 7 direct reports)
 
 | Role | Reports to | Tier | Human approval gates |
 |---|---|---|---|
@@ -209,6 +210,7 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 | `legal-counsel` | `legal-director` | `tier-1-reasoning` | `legal-commitment`, `external-send`, `personal-data` |
 | `legal-director` | `owner` | `tier-1-reasoning` | `legal-commitment`, `external-send`, `personal-data`, `public-post` |
 | `localization-editor` | `communications-controller` | `tier-1-reasoning` | `personal-data`, `external-send`, `public-post` |
+| `medtech-evidence-editor` | `vp-product` | `tier-1-reasoning` | `personal-data`, `legal-commitment`, `external-send`, `public-post`, `production-change` |
 | `model-evaluation-scientist` | `ai-governance-officer` | `tier-1-reasoning` | `personal-data`, `money`, `production-change` |
 | `newsroom-editor` | `communications-controller` | `tier-1-reasoning` | `public-post`, `external-send`, `personal-data` |
 | `procurement-analyst` | `cfo-finance` | `tier-1-reasoning` | `money`, `legal-commitment`, `personal-data`, `external-send` |

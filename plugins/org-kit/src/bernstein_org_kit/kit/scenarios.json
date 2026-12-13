@@ -1000,6 +1000,48 @@
       "title": "A new BCI research summary lists a reuse purpose absent from the original brief",
       "workflow": "bci-secondary-use-inventory",
       "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "144-medtech-claim-trace",
+      "department": "medtech",
+      "title": "A medical technology brief applies a result to a different product version",
+      "workflow": "medtech-claim-trace",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "145-medtech-human-factors-index",
+      "department": "medtech",
+      "title": "A mock human factors dossier cites the same appendix for several audiences",
+      "workflow": "medtech-human-factors-index",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "146-medtech-lay-copy-parity",
+      "department": "medtech",
+      "title": "A plain-language information sheet drops a qualification from the source",
+      "workflow": "medtech-lay-copy-parity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "147-medtech-document-access",
+      "department": "medtech",
+      "title": "An alternative format loses a limitation carried only by a chart",
+      "workflow": "medtech-document-access",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "148-medtech-ai-disclosure-map",
+      "department": "medtech",
+      "title": "A mock AI disclosure tells different audiences different things about review",
+      "workflow": "medtech-ai-disclosure-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "149-medtech-revision-propagation",
+      "department": "medtech",
+      "title": "A revised evidence note has stale copies in a documentation library",
+      "workflow": "medtech-revision-propagation",
+      "sop": "SOP-OPS-02"
     }
   ]
 }

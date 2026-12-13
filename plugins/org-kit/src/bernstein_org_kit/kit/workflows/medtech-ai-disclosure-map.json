@@ -1,0 +1,50 @@
+{
+  "name": "medtech-ai-disclosure-map",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic nonpatient documents only. No clinical records, device access or operational instructions. Fictional audience matrix, intended-purpose statement, version notes, stated model limitations, draft FAQs, editorial policy and human oversight descriptions.",
+    "deliverable": "disclosure-map.md for human clinical and governance leads with documented limitations, responsible roles and unresolved discrepancies by audience.",
+    "blocked_if": "copy implies autonomous authority, an intended audience is missing or a limitation appears only in an obsolete version."
+  },
+  "completion_nodes": [
+    "review-disclosure-gaps"
+  ],
+  "nodes": {
+    "index-audience-needs": {
+      "role": "medtech-evidence-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List the information the fictional brief assigns to each audience. Separate scope, known limitations, version identity and availability of human review."
+    },
+    "define-review-boundaries": {
+      "role": "ai-governance-officer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract the supplied boundaries of automated assistance and human responsibility. Record unclear ownership or inconsistent descriptions without making a clinical judgment."
+    },
+    "trace-disclosures": {
+      "role": "communications-controller",
+      "depends_on": [
+        "index-audience-needs",
+        "define-review-boundaries"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each audience and question to the relevant current passage. Identify obsolete links, missing disclosures and claims of independent automated authority."
+    },
+    "probe-conflicting-copy": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "trace-disclosures"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare every mention of the decision owner and every limitation across the supplied mock documents. Preserve both passages for each contradiction."
+    },
+    "review-disclosure-gaps": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "probe-conflicting-copy"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check unresolved entries against the fictional editorial policy. Reserve interpretation and signoff for human clinical, governance and regulatory reviewers."
+    }
+  }
+}
