@@ -1,0 +1,5 @@
+{
+  "case": "The reference ends at dimensionless time 1. A four-step row uses step size 0.25 while an eight-step row uses 0.10.",
+  "gap": "The finer row stops at 0.8, so the reported differences mix time evolution with approximation error.",
+  "check": "Fix the eight-step size at 0.125 and request a matched local replay with the same observable and factor order."
+}

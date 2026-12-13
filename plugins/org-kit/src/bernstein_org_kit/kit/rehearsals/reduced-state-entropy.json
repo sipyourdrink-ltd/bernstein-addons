@@ -1,0 +1,5 @@
+{
+  "case": "A normalized Bell pair has joint purity 1. A draft assigns zero entropy in bits to its first qubit solely from that number.",
+  "gap": "The reduced eigenvalues are 1/2 and 1/2. Joint purity does not determine the subsystem entropy.",
+  "check": "Trace out the second qubit, recover reduced purity 1/2 and check that the base-two entropy equals one bit."
+}

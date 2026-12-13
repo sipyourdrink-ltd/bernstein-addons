@@ -1,0 +1,5 @@
+{
+  "case": "A single batch for target Z uses three shots. IDs 1, 2 and 3 have bases X, Z and Y and bits 0, 1 and 0 respectively, with bit 1 mapped to minus one. The outcome file was reordered independently.",
+  "gap": "A positional join puts the wrong sign on the only matching shot. The estimate depends on how rows were arranged.",
+  "check": "Join by shot ID and confirm the three contributions are 0, -3 and 0. Divide their sum by all three shots to recover -1."
+}

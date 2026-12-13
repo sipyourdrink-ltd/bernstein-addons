@@ -1,0 +1,52 @@
+{
+  "name": "product-formula-convergence",
+  "brief": {
+    "inputs": "Local classical simulation only. Use synthetic or published records within the supplied compute budget. No equipment, remote jobs or operational recommendations. Tiny Hermitian matrices, initial state, target duration, units, evolution sign, observable, ordered product formula, step counts and error tolerance.",
+    "deliverable": "evolution-convergence.csv for the numerical methods lead, comparing observable errors at equal physical time to a dense reference.",
+    "blocked_if": "any run changes duration or sign, a reference fails its norm check or the claimed accuracy is unsupported at the specified step count."
+  },
+  "completion_nodes": [
+    "check-reference-comparison"
+  ],
+  "nodes": {
+    "lock-evolution-definition": {
+      "role": "quantum-simulation-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record Hamiltonian terms, sign convention, units, initial vector and observable. Fix total time and derive step size from each step count."
+    },
+    "build-dense-reference": {
+      "role": "rnd",
+      "depends_on": [
+        "lock-evolution-definition"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Use a local eigendecomposition of the summed matrix to obtain reference evolution. Verify zero-time identity and state norm."
+    },
+    "simulate-product-sequence": {
+      "role": "tech-automations",
+      "depends_on": [
+        "lock-evolution-definition"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the supplied ordered factors on a copy of the state for each count. Record factor order, elapsed simulated time and expectation value."
+    },
+    "compute-matched-errors": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "build-dense-reference",
+        "simulate-product-sequence"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Pair rows only at the fixed duration. Report absolute observable error by step count and flag nonmonotone behavior without fitting a universal rate."
+    },
+    "check-reference-comparison": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "compute-matched-errors"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Independently recompute one small step sequence and its comparison time. Keep empirical observable error separate from an operator-norm guarantee."
+    }
+  }
+}

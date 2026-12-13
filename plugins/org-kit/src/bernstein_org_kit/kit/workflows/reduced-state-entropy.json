@@ -1,0 +1,52 @@
+{
+  "name": "reduced-state-entropy",
+  "brief": {
+    "inputs": "Local classical simulation only. Use synthetic or published records within the supplied compute budget. No equipment, remote jobs or operational recommendations. Small pure-state fixtures, subsystem dimensions and index order, retained subsystem, logarithm base, Bell and product controls and numerical tolerances.",
+    "deliverable": "subsystem-entropy.json for the physics reviewer, with reduced spectra, purity, entropy and independent control results at the specified log base.",
+    "blocked_if": "the input is not normalized, the reduced spectrum violates positivity beyond tolerance or a reported result uses the wrong subsystem or log base."
+  },
+  "completion_nodes": [
+    "reproduce-entanglement-controls"
+  ],
+  "nodes": {
+    "freeze-partition-convention": {
+      "role": "quantum-simulation-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Label the retained and discarded tensor factors and verify vector length, normalization and logarithm base. Preserve the original index order."
+    },
+    "compute-partial-trace": {
+      "role": "rnd",
+      "depends_on": [
+        "freeze-partition-convention"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Build the synthetic pure-state density matrix and trace out only the discarded factors. Record trace, Hermiticity residual and eigenvalues."
+    },
+    "derive-schmidt-spectrum": {
+      "role": "tech-automations",
+      "depends_on": [
+        "freeze-partition-convention"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reshape the same amplitudes into a bipartite coefficient matrix and square its singular values. Preserve ordering and effective rank."
+    },
+    "cross-check-reduced-spectrum": {
+      "role": "quantum-simulation-researcher",
+      "depends_on": [
+        "compute-partial-trace",
+        "derive-schmidt-spectrum"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare nonzero spectra from both methods. Compute purity and entropy, treating zero times log zero by continuity and documenting rounding."
+    },
+    "reproduce-entanglement-controls": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "cross-check-reduced-spectrum"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify both product and Bell controls independently. Distinguish a pure joint state from a mixed marginal and check the entropy units."
+    }
+  }
+}

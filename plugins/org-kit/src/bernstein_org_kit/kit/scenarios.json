@@ -1168,6 +1168,48 @@
       "title": "Several proof fragments pass separately but fail when assembled into one argument",
       "workflow": "lemma-dependency-replay",
       "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "168-quantum-basis-order",
+      "department": "physics",
+      "title": "Two simulator outputs disagree on which logical qubit carries an excitation",
+      "workflow": "quantum-basis-order",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "169-reduced-state-entropy",
+      "department": "physics",
+      "title": "A simulation report confuses whole-system purity with the entropy of one subsystem",
+      "workflow": "reduced-state-entropy",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "170-product-formula-convergence",
+      "department": "physics",
+      "title": "A simulated time evolution appears more accurate only because the comparison time changed",
+      "workflow": "product-formula-convergence",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "171-tensor-network-convergence",
+      "department": "physics",
+      "title": "Energy looks stable across tensor-network runs while the target correlation still changes",
+      "workflow": "tensor-network-convergence",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "172-classical-shadow-reanalysis",
+      "department": "physics",
+      "title": "A classical-shadow estimate changes after measurement records are reshuffled",
+      "workflow": "classical-shadow-reanalysis",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "173-variational-energy-baseline",
+      "department": "physics",
+      "title": "A variational calculation claims an energy below the exact finite-model minimum",
+      "workflow": "variational-energy-baseline",
+      "sop": "SOP-OPS-02"
     }
   ]
 }

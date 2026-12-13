@@ -1,0 +1,52 @@
+{
+  "name": "variational-energy-baseline",
+  "brief": {
+    "inputs": "Local classical simulation only. Use synthetic or published records within the supplied compute budget. No equipment, remote jobs or operational recommendations. A small Hermitian matrix, symmetry sector and projector, trial vectors with fixed seed labels, reference energy offsets, reported deterministic energies and numerical tolerance.",
+    "deliverable": "variational-gap.csv for the research lead, reconciling each normalized expectation to an exact-sector baseline and an explicit energy offset.",
+    "blocked_if": "the stated sector is not invariant, a trial lies outside it, a shift is undocumented or a deterministic expectation falls below its matched minimum beyond tolerance."
+  },
+  "completion_nodes": [
+    "test-variational-bound"
+  ],
+  "nodes": {
+    "freeze-hamiltonian-sector": {
+      "role": "quantum-simulation-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Verify Hermiticity, projector rank and invariance of the stated sector. Record basis ordering, units and additive constants."
+    },
+    "diagonalize-reference-block": {
+      "role": "rnd",
+      "depends_on": [
+        "freeze-hamiltonian-sector"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Construct an orthonormal basis for the projector range and diagonalize the restricted matrix. Record its smallest eigenvalue and eigenpair residual."
+    },
+    "reconstruct-trial-energies": {
+      "role": "tech-automations",
+      "depends_on": [
+        "freeze-hamiltonian-sector"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check each trial norm and out-of-sector weight. Compute normalized expectations on the same unshifted matrix and preserve every seed."
+    },
+    "reconcile-energy-conventions": {
+      "role": "data-steward",
+      "depends_on": [
+        "diagonalize-reference-block",
+        "reconstruct-trial-energies"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Align all offsets to the same zero of energy. Match each reported row to its trial and baseline and flag unmatched or duplicate seeds."
+    },
+    "test-variational-bound": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "reconcile-energy-conventions"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Independently calculate a trial expectation and signed gap. Check the recorded tolerance and rule out rounding before accepting any claimed violation."
+    }
+  }
+}

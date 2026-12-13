@@ -1,0 +1,52 @@
+{
+  "name": "tensor-network-convergence",
+  "brief": {
+    "inputs": "Local classical simulation only. Use synthetic or published records within the supplied compute budget. No equipment, remote jobs or operational recommendations. Synthetic spin-chain sweep logs with size, sector, boundary condition, bond limits, truncation cutoffs, energy, correlator, independent start IDs and stability thresholds.",
+    "deliverable": "sweep-stability.md for the many-body group, showing which observables stabilize across matched bond dimensions and initializations.",
+    "blocked_if": "runs compare different sectors, the requested precision is unsupported for any claimed observable or a required independent start is absent."
+  },
+  "completion_nodes": [
+    "verify-correlation-plateau"
+  ],
+  "nodes": {
+    "group-compatible-sweeps": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Group logs by model, size, sector, boundary condition and starting state. Identify absent or duplicated sweep records."
+    },
+    "inspect-truncation-pressure": {
+      "role": "quantum-simulation-researcher",
+      "depends_on": [
+        "group-compatible-sweeps"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare reached and allowed bond dimensions and discarded weights by sweep. Mark repeated saturation without treating it as proof of failure."
+    },
+    "compare-observable-stability": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "group-compatible-sweeps"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Measure paired changes in energy and the requested correlation as limits increase. Separately compare independent starts under the same settings."
+    },
+    "scope-convergence-claim": {
+      "role": "rnd",
+      "depends_on": [
+        "inspect-truncation-pressure",
+        "compare-observable-stability"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each quantity to its own tolerance, note sensitivity to the starting state and list unresolved discrepancies confined to the tested sizes."
+    },
+    "verify-correlation-plateau": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "scope-convergence-claim"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recalculate the largest matched correlation shift and the nearby energy change. Reject conclusions that use energy stability alone to validate other observables."
+    }
+  }
+}

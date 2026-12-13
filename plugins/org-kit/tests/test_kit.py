@@ -47,10 +47,10 @@ class KitCatalogTests(unittest.TestCase):
         sops = sop_rows()
         workflows = workflow_rows()
         scenarios = scenario_rows()
-        self.assertEqual(len(roles), 49)
+        self.assertEqual(len(roles), 50)
         self.assertEqual(len(sops), 16)
-        self.assertEqual(len(workflows), 155)
-        self.assertEqual(len(scenarios), 167)
+        self.assertEqual(len(workflows), 161)
+        self.assertEqual(len(scenarios), 173)
 
         ceo = show_role("ceo")
         self.assertEqual(ceo.role, "ceo")
@@ -184,7 +184,7 @@ class KitCatalogTests(unittest.TestCase):
                 self.assertEqual(res.preset, preset_name)
                 self.assertEqual(res.role_count, len(spec.roles))
                 self.assertEqual(res.workflow_count, len(spec.workflows))
-                self.assertLess(res.role_count, 49)
+                self.assertLess(res.role_count, 50)
                 self.assertEqual(len(sop_rows(root)), len(spec.sops))
 
                 cfg = load_config(root / ".sdd" / "role-pack")
@@ -245,8 +245,8 @@ class KitCatalogTests(unittest.TestCase):
             root = Path(td)
             res = init_workspace(root, preset="full")
             self.assertEqual(res.preset, "full")
-            self.assertEqual(res.role_count, 49)
-            self.assertEqual(res.workflow_count, 155)
+            self.assertEqual(res.role_count, 50)
+            self.assertEqual(res.workflow_count, 161)
             self.assertEqual(len(sop_rows(root)), 16)
             self.assertEqual(len(list((root / "templates").iterdir())), 9)
             self.assertEqual(len(list((root / "tasks").glob("*.json"))), 6)
@@ -255,8 +255,8 @@ class KitCatalogTests(unittest.TestCase):
             cfg = load_config(root / ".sdd" / "role-pack")
             self.assertIsNotNone(cfg)
             assert cfg is not None
-            self.assertEqual(len(cfg.roles), 50)  # 49 kit roles + owner
-            self.assertEqual(len(cfg.principals), 50)
+            self.assertEqual(len(cfg.roles), 51)  # 50 kit roles + owner
+            self.assertEqual(len(cfg.principals), 51)
             for name in cfg.roles:
                 self.assertFalse(cfg.may_review(name, name))
                 if name != "owner":
