@@ -9,6 +9,7 @@ from pathlib import Path
 
 from bernstein_org_kit import OrgKitError, __version__
 from bernstein_org_kit import rehearse
+from bernstein_org_kit import discover
 from bernstein_org_kit import next_stage
 from bernstein_org_kit.compiler import compile_workflow
 from bernstein_org_kit.kit import (
@@ -57,6 +58,7 @@ def _parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True, metavar="COMMAND", help="Subcommand to run.")
 
     rehearse.register(sub)
+    discover.register(sub)
     next_stage.register(sub)
 
     # init
