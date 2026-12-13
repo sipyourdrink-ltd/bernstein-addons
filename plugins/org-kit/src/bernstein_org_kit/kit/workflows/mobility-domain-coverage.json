@@ -1,0 +1,50 @@
+{
+  "name": "mobility-domain-coverage",
+  "brief": {
+    "inputs": "Offline civilian passenger simulation only. No live data, vehicle control, road testing or operational recommendations. Fictional operational design domain, frozen inclusion and exclusion rules, required condition combinations, run manifest and validity criteria.",
+    "deliverable": "domain-coverage.csv for the study lead with one row per required combination, unique valid runs, excluded rows and uncovered conditions.",
+    "blocked_if": "a required combination lacks a valid run, a case cannot be classified or an exclusion changes after results are known."
+  },
+  "completion_nodes": [
+    "test-coverage-claim"
+  ],
+  "nodes": {
+    "freeze-domain": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Identify the scenario taxonomy and applicable version. Enumerate required intersections such as lighting and weather. Record justified exclusions before counting runs."
+    },
+    "inventory-runs": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index fixture IDs, run IDs, seeds, scenario versions and result states. Isolate duplicate exports and incomplete runs with their original references."
+    },
+    "assign-conditions": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "freeze-domain",
+        "inventory-runs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each run to the supplied combination rules. Flag ambiguous matches, unknown values and rejected runs instead of forcing a category."
+    },
+    "calculate-domain-gaps": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [
+        "assign-conditions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Divide distinct covered combinations by required combinations. List repeats, excluded cells and gaps separately. Keep a zero denominator undefined."
+    },
+    "test-coverage-claim": {
+      "role": "rnd",
+      "depends_on": [
+        "calculate-domain-gaps"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Remove duplicate run records and recompute the ratio from the frozen list. Show how a missing combination limits the study claim regardless of total runs."
+    }
+  }
+}

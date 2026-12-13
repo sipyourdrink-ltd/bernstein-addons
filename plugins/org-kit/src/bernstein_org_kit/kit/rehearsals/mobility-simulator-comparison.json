@@ -1,0 +1,5 @@
+{
+  "case": "Reference mock wait times for seeds A and B are 4 and 8 seconds. Candidate exports list A twice at 6 seconds and omit B.",
+  "gap": "Equal six-second averages hide an ambiguous A and a missing B. No unambiguous pair remains.",
+  "check": "Have the simulator maintainer verify iteration IDs and recover the matching synthetic B export before comparing releases."
+}

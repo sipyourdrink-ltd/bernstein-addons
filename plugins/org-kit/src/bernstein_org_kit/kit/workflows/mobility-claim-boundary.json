@@ -1,0 +1,52 @@
+{
+  "name": "mobility-claim-boundary",
+  "brief": {
+    "inputs": "Offline civilian passenger simulation only. No live data, vehicle control, road testing or operational recommendations. Draft internal summary, synthetic evaluation matrix, known simulator limitations, failed-case index, accessibility exclusions and approved reporting rubric.",
+    "deliverable": "claim-bounds.md for the study editor with a disposition, source location and replacement wording for each empirical assertion.",
+    "blocked_if": "a statement implies real-world readiness, omits a material exclusion or treats a simulated interaction as a participant's testimony."
+  },
+  "completion_nodes": [
+    "verify-disclosures"
+  ],
+  "nodes": {
+    "split-study-claims": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract every numerical, comparative, accessibility and generalization claim into an ID list. Preserve its original qualifier and claimed population."
+    },
+    "check-sample-scope": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [
+        "split-study-claims"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each claim to its fixture population, denominator and exclusions. Identify repeated journeys and scenarios never tested."
+    },
+    "challenge-inference": {
+      "role": "rnd",
+      "depends_on": [
+        "split-study-claims"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Identify alternative explanations from the declared simulator limits. Find a contrary result where supplied and distinguish unmeasured claims from negative results."
+    },
+    "draft-bounded-copy": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "check-sample-scope",
+        "challenge-inference"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Replace unsupported generalizations with specific simulated observations. Cite the run matrix and exclusions, and remove fabricated user testimony."
+    },
+    "verify-disclosures": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "draft-bounded-copy"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace every retained claim and caveat to a study record. Flag any implication of safety certification, real passenger validation or deployment authorization for human review."
+    }
+  }
+}

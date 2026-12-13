@@ -157,6 +157,17 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | A mock AI disclosure tells different audiences different things about review | [`medtech-ai-disclosure-map`](src/bernstein_org_kit/kit/workflows/medtech-ai-disclosure-map.json) | `disclosure-map.md` |
 | A revised evidence note has stale copies in a documentation library | [`medtech-revision-propagation`](src/bernstein_org_kit/kit/workflows/medtech-revision-propagation.json) | `revision-impact.csv` |
 
+## Mobility
+
+| Situation | Workflow | Draft file |
+|---|---|---|
+| A synthetic shuttle study reports complete coverage after repeated runs | [`mobility-domain-coverage`](src/bernstein_org_kit/kit/workflows/mobility-domain-coverage.json) | `domain-coverage.csv` |
+| Two simulator releases produce different summaries for the same invented journeys | [`mobility-simulator-comparison`](src/bernstein_org_kit/kit/workflows/mobility-simulator-comparison.json) | `release-pairs.json` |
+| A mock autonomous shuttle booking loses an accessibility option after editing a trip | [`mobility-booking-access`](src/bernstein_org_kit/kit/workflows/mobility-booking-access.json) | `booking-parity.csv` |
+| A simulated shuttle announces a changed stop differently across passenger channels | [`mobility-announcement-parity`](src/bernstein_org_kit/kit/workflows/mobility-announcement-parity.json) | `notice-timeline.csv` |
+| A simulated passenger support conversation loses context when switching to text | [`mobility-help-continuity`](src/bernstein_org_kit/kit/workflows/mobility-help-continuity.json) | `help-continuity.md` |
+| A summary turns a synthetic passenger study into an unsupported deployment claim | [`mobility-claim-boundary`](src/bernstein_org_kit/kit/workflows/mobility-claim-boundary.json) | `claim-bounds.md` |
+
 ## Model evaluation
 
 | Situation | Workflow | Draft file |

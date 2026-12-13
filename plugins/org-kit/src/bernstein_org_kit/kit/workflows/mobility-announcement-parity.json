@@ -1,0 +1,51 @@
+{
+  "name": "mobility-announcement-parity",
+  "brief": {
+    "inputs": "Offline civilian passenger simulation only. No live data, vehicle control, road testing or operational recommendations. Fictional service timeline, versioned captions and spoken messages, display and assistive traces, clock offsets, language variants and an allowed lag.",
+    "deliverable": "notice-timeline.csv for the passenger information lead linking event IDs, corrected wording, channel lag and missed alternatives.",
+    "blocked_if": "a channel communicates a superseded instruction, a required cue is missing or measured delay exceeds the supplied simulation budget."
+  },
+  "completion_nodes": [
+    "check-message-reach"
+  ],
+  "nodes": {
+    "index-announcements": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List event IDs, active revision intervals, corrected or withdrawn messages and the required information in each fictional language version."
+    },
+    "align-clocks": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Convert channel timestamps to the reference clock using declared offsets. Preserve missing offsets, original times and ordering ties as unresolved."
+    },
+    "compare-content": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "index-announcements"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare location labels, negation, changed times and fallback text in each rendered channel. Check the message remains understandable without sound or color."
+    },
+    "evaluate-latency": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "index-announcements",
+        "align-clocks"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match the first correct cue per channel and revision to each event. Measure lag, show stale cues separately and retain absent channels in the denominator."
+    },
+    "check-message-reach": {
+      "role": "communications-controller",
+      "depends_on": [
+        "compare-content",
+        "evaluate-latency"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconstruct the change from one channel at a time and challenge any claim that every passenger received equivalent information. Prepare fictional copy corrections only."
+    }
+  }
+}

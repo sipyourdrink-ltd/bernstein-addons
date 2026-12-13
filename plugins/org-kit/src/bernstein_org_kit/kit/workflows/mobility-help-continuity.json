@@ -1,0 +1,52 @@
+{
+  "name": "mobility-help-continuity",
+  "brief": {
+    "inputs": "Offline civilian passenger simulation only. No live data, vehicle control, road testing or operational recommendations. Fictional help transcript, offline support interface, state table, approved mock handoff fields, channel interruption script and acknowledgement limits.",
+    "deliverable": "help-continuity.md for the support designer with each synthetic request ID, attempted transitions, first lost context and recovery test.",
+    "blocked_if": "a handoff silently closes an unresolved request, drops a required context field or requires a channel the mock user cannot use."
+  },
+  "completion_nodes": [
+    "review-recovery"
+  ],
+  "nodes": {
+    "define-help-states": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Distinguish requested, received, acknowledged and resolved states. Map allowed fields and required alternatives for each fictional transition."
+    },
+    "interrupt-mock-session": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "define-help-states"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Replay a text switch before acknowledgement and a duplicate acknowledgement after reconnection in the offline fixture. Record request IDs and state history."
+    },
+    "check-help-alternatives": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "define-help-states"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Trace a keyboard-only help request and a sound-free status update. Check focus restoration, readable pending states and availability of a non-voice path."
+    },
+    "rebuild-help-thread": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [
+        "interrupt-mock-session",
+        "check-help-alternatives"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match each request across channels. Identify duplicated cases, context loss, false resolutions and delays from the fictional timeline. Specify one local regression case per failure."
+    },
+    "review-recovery": {
+      "role": "product-manager",
+      "depends_on": [
+        "rebuild-help-thread"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Confirm every unresolved request remains visible and every alternative has an explicit acknowledgement test. Hold external contact and any live service changes."
+    }
+  }
+}

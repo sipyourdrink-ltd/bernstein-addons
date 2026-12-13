@@ -1,0 +1,52 @@
+{
+  "name": "mobility-booking-access",
+  "brief": {
+    "inputs": "Offline civilian passenger simulation only. No live data, vehicle control, road testing or operational recommendations. Synthetic itinerary states, approved resource rules, offline booking prototype, keyboard paths, screen-reader traces and expected confirmations.",
+    "deliverable": "booking-parity.csv for the service designer tracing each fictional accommodation from selection through edits, conflicts and confirmation.",
+    "blocked_if": "a selected option disappears without notice, an unavailable option is confirmed or a required step has no accessible alternative."
+  },
+  "completion_nodes": [
+    "review-choice-preservation"
+  ],
+  "nodes": {
+    "map-booking-states": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List the fictional resource, available and unavailable states, eligibility-independent options and expected transition after a time change or return to the previous screen."
+    },
+    "trace-resource-state": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [
+        "map-booking-states"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Build expected request, availability and confirmation triples for each state. Record where an explicit new choice would be needed."
+    },
+    "walk-keyboard-path": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "map-booking-states"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Use the static prototype and supplied assistive traces to check focus order, control names, status changes and error recovery without a pointer."
+    },
+    "compare-confirmations": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "trace-resource-state",
+        "walk-keyboard-path"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Replay each synthetic edit locally. Match the visible confirmation, assistive output and stored mock selection against the expected triple. Report the first divergent transition."
+    },
+    "review-choice-preservation": {
+      "role": "vp-product",
+      "depends_on": [
+        "compare-confirmations"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Repeat the unavailable-option case and check that the report identifies an actionable alternative. Leave all real bookings and accessibility decisions untouched."
+    }
+  }
+}

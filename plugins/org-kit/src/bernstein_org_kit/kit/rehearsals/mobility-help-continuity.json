@@ -1,0 +1,5 @@
+{
+  "case": "Fictional help request H7 is acknowledged on voice and appears as resolved when the text panel opens. No resolution event exists.",
+  "gap": "The mock handoff equates acknowledgement with resolution and hides the pending request.",
+  "check": "Ask the support designer to inspect H7 across both traces and retest the pending case with a non-voice path."
+}
