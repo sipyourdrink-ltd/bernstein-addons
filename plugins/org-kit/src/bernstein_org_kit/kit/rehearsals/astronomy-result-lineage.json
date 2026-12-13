@@ -1,0 +1,5 @@
+{
+  "case": "Two mock survey products both report 24 galaxies. The second replaces galaxy G4 with G9, whose record lacks a calibration parent.",
+  "gap": "The headline count matches but the selected membership changed and G9 has no traceable calibration.",
+  "check": "Ask the research archivist to restore the missing parent in a copy and reproduce both membership lists before releasing the draft for review."
+}

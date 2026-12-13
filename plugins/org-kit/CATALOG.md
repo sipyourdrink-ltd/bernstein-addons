@@ -34,6 +34,17 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | A user disputes the evidence behind an automated recommendation | [`ai-contestability-drill`](src/bernstein_org_kit/kit/workflows/ai-contestability-drill.json) | `appeal-brief.md` |
 | A product page describes an assistant as more reliable than its predecessor | [`model-claim-substantiation`](src/bernstein_org_kit/kit/workflows/model-claim-substantiation.json) | `claim-register.md` |
 
+## Astronomy
+
+| Situation | Workflow | Draft file |
+|---|---|---|
+| Two synthetic light curves disagree after a data-format round trip | [`stellar-time-reference`](src/bernstein_org_kit/kit/workflows/stellar-time-reference.json) | `time-alignment.csv` |
+| A simulated star has two plausible counterparts in a catalogue from another epoch | [`stellar-catalogue-associations`](src/bernstein_org_kit/kit/workflows/stellar-catalogue-associations.json) | `candidate-links.csv` |
+| An apparent dip in a fictional stellar light curve changes after data cleaning | [`stellar-flux-mask-review`](src/bernstein_org_kit/kit/workflows/stellar-flux-mask-review.json) | `flux-sensitivity.md` |
+| A mock image overlay looks aligned at the center but shifted near the corners | [`galaxy-image-registration`](src/bernstein_org_kit/kit/workflows/galaxy-image-registration.json) | `registration-residuals.csv` |
+| An exported galaxy spectrum changes shape when plotted on another spectral axis | [`galaxy-spectrum-unit-parity`](src/bernstein_org_kit/kit/workflows/galaxy-spectrum-unit-parity.json) | `spectral-parity.csv` |
+| A mock survey release changes a reported galaxy count without a clear explanation | [`astronomy-result-lineage`](src/bernstein_org_kit/kit/workflows/astronomy-result-lineage.json) | `survey-lineage.json` |
+
 ## Bci research
 
 | Situation | Workflow | Draft file |

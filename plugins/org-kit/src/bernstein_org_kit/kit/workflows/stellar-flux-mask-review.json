@@ -1,0 +1,52 @@
+{
+  "name": "stellar-flux-mask-review",
+  "brief": {
+    "inputs": "Simulation-only astronomy study using offline synthetic observations. No live feeds, instrument control, vehicle work or operational advice. Synthetic time series with raw and corrected flux, uncertainties, cadence IDs, flag dictionary, fixed analysis window, reference baseline and approved masks.",
+    "deliverable": "flux-sensitivity.md for the photometry reviewer with sample counts, mask exclusions and the measured change under each comparison.",
+    "blocked_if": "a flag has no definition, a comparison has no usable baseline or the claimed feature depends on a hidden exclusion."
+  },
+  "completion_nodes": [
+    "challenge-feature"
+  ],
+  "nodes": {
+    "freeze-flux-comparison": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record the synthetic feature window, baseline estimator, units, approved mask variants and missing-value rules before reading the flux values."
+    },
+    "audit-cadences": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Align raw and corrected rows by cadence ID and time. Report duplicate IDs, gaps, nonfinite samples and unrecognized quality bits."
+    },
+    "estimate-dip": {
+      "role": "rnd",
+      "depends_on": [
+        "freeze-flux-comparison",
+        "audit-cadences"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "For every approved mask, compute in-window and baseline estimates on paired samples. Give the relative dip only for a defined nonzero baseline and state uncertainty assumptions."
+    },
+    "trace-mask-changes": {
+      "role": "astronomy-data-curator",
+      "depends_on": [
+        "freeze-flux-comparison",
+        "audit-cadences"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "List the cadence IDs gained or lost under each mask and identify whether corrections altered the same samples. Keep gaps separate from zero flux."
+    },
+    "challenge-feature": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "estimate-dip",
+        "trace-mask-changes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute the comparison after restoring a flagged synthetic point and document the resulting sensitivity. Reject any interpretation as a confirmed astronomical discovery."
+    }
+  }
+}

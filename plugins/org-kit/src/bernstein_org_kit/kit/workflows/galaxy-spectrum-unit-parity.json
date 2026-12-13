@@ -1,0 +1,51 @@
+{
+  "name": "galaxy-spectrum-unit-parity",
+  "brief": {
+    "inputs": "Simulation-only astronomy study using offline synthetic observations. No live feeds, instrument control, vehicle work or operational advice. Mock spectrum with bin edges, flux-density units, frame labels, uncertainty columns, approved wavelength and frequency conversion rules and known integral.",
+    "deliverable": "spectral-parity.csv for the spectroscopy lead with original and converted bin edges, density conventions and integrated-flux residuals.",
+    "blocked_if": "the density convention or reference frame is unknown, masks separate from their bins or integrated flux fails the declared tolerance."
+  },
+  "completion_nodes": [
+    "test-density-error"
+  ],
+  "nodes": {
+    "bind-spectral-columns": {
+      "role": "astronomy-data-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Identify spectral coordinate type, axis units, density basis, reference frame, uncertainty convention and integration rule. Mark masked bins and any missing edges."
+    },
+    "track-bin-identity": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "bind-spectral-columns"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Assign persistent bin IDs. Check monotonic edges, zero-width bins, unit labels and alignment of flux, mask and uncertainty arrays."
+    },
+    "convert-bin-measures": {
+      "role": "rnd",
+      "depends_on": [
+        "track-bin-identity"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Convert edges using the supplied rules. For bin-averaged density, conserve each bin's integrated flux as its width changes. Preserve reversed ordering and transform uncertainties consistently."
+    },
+    "reintegrate-spectrum": {
+      "role": "astronomy-data-curator",
+      "depends_on": [
+        "convert-bin-measures"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Rebuild totals over identical unmasked support on both axes. Compare against the independent synthetic integral and report residuals by bin."
+    },
+    "test-density-error": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "reintegrate-spectrum"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Use unequal bin widths and a masked endpoint to expose simple relabeling or row reversal errors. Verify the negative control fails and the correct conversion preserves the supplied integral."
+    }
+  }
+}
