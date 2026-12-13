@@ -1,0 +1,5 @@
+{
+  "case": "A release inventory names binaries for platforms X and Y. Both test reports cite the X build digest. The dashboard counts two successful reports.",
+  "gap": "Two successful reports do not demonstrate coverage of Y. The release roster and tested artifact set differ.",
+  "check": "The release manager checks both platform digests against their own test records before the package returns for review."
+}

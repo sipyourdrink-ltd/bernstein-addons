@@ -1,0 +1,5 @@
+{
+  "case": "The ticket says that an invoice is missing. A draft reply offers a link to a general invoice guide. The ticket history contains no confirmation that the missing document exists.",
+  "gap": "Sending instructions and resolving the missing document are different events. The cause and outcome remain unverified.",
+  "check": "The support lead checks the case record for evidence of the document and assigns follow-up without sending the draft or marking the issue resolved."
+}

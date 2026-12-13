@@ -1,0 +1,5 @@
+{
+  "case": "Plan P dated day 1 names outcome X. Results were inspected on day 10. Amendment A adds Y on day 12, and the report calls Y originally planned.",
+  "gap": "The timeline contradicts the claim about Y. Keep X in the original plan and label Y as a later amendment.",
+  "check": "The study editor verifies all three timestamps and asks the investigator to explain the status of Y."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "Fictional service S8 appears in a 60-unit accrual and in a posted invoice for the same 60 units and period. No reversal is recorded.",
+  "gap": "Both records cover the same service. The apparent 120 includes a potential 60-unit duplication.",
+  "check": "Ask the close lead to inspect the accrual and reversal references against the service evidence before proposing an adjustment."
+}

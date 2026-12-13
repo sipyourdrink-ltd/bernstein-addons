@@ -1,0 +1,5 @@
+{
+  "case": "Training item T8 and held-out item H4 have different text digests. Both are translations of parent P3. The split rule keeps every parent family together.",
+  "gap": "The exact duplicate check passes but family P3 crosses the split.",
+  "check": "Ask the dataset owner to trace both parent IDs, propose a single split for P3 and recount the remaining held-out slice."
+}

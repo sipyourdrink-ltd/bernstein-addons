@@ -1,0 +1,5 @@
+{
+  "case": "A mock pilot protocol requires at least 9 successes in 10 trials. Eight succeed. A revised slide lowers the target to 8 after results are available.",
+  "gap": "The original criterion was missed. The later threshold cannot establish success against the frozen protocol.",
+  "check": "Ask the pilot sponsor to check protocol timestamps and retain all ten trial IDs on the scorecard."
+}

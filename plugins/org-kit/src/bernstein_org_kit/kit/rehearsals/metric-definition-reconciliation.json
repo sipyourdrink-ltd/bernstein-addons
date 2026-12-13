@@ -1,0 +1,5 @@
+{
+  "case": "Dashboard A includes 100 accounts and counts 40 activations. B excludes exactly 20 inactive test accounts, retains all 40 activations and reports 50%. Both use the same period.",
+  "gap": "Evidence is sufficient for this bridge. The denominator falls from 100 to 80, explaining all ten percentage points with zero residual.",
+  "check": "Have the analyst verify that none of the 20 excluded accounts activated and label the two populations separately."
+}

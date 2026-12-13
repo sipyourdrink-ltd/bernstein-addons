@@ -1,0 +1,5 @@
+{
+  "case": "Fictional collection X is covered by holds H1 and H2. A signed release for H1 places X in tomorrow's disposal queue.",
+  "gap": "H2 still covers X. A release naming only H1 does not resolve the second hold.",
+  "check": "Ask records counsel to compare both hold scopes with the queue entry and document H2's status before any action."
+}

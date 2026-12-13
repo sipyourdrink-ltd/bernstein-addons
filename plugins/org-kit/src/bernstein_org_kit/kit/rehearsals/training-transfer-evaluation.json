@@ -1,0 +1,5 @@
+{
+  "case": "Team logs show 10 errors in 100 tasks before a workshop and 12 in 200 afterwards. The comparison team stayed at 8%. Both groups meet reporting thresholds.",
+  "gap": "The first rate fell from 10% to 6% despite a higher count. Evidence is sufficient for a four-point descriptive decline only.",
+  "check": "The learning committee checks denominators and other process changes before considering any causal interpretation."
+}

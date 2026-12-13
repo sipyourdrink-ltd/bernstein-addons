@@ -1,0 +1,5 @@
+{
+  "case": "Redacted excerpt X is 'Keep parks. Add buses.' A draft assigns zero-based half-open span [0,11) to the transport question and labels it 'Add buses.'",
+  "gap": "The recorded span returns 'Keep parks.'. The transport phrase occupies [12,22).",
+  "check": "The public analyst extracts both spans from X and verifies the proposed mapping before accepting it."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "An exhibit is referenced as Appendix C throughout a draft. The supplied index lists Appendix C as a pricing table. The included file marked C is a timeline.",
+  "gap": "The letter matches but the contents do not. A reader cannot trace the pricing statements to their source.",
+  "check": "The editor obtains the intended attachment, fixes the cross-references and reviews the resulting version as a new artifact."
+}

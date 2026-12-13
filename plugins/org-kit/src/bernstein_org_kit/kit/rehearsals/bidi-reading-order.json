@@ -1,0 +1,5 @@
+{
+  "case": "Mock RTL screen Q shows reference AB-17. Its copy export returns AB-71 while the expected logical value is AB-17.",
+  "gap": "The display looks right, but copied digits are reversed. The reference fails round-trip parity.",
+  "check": "The interface reviewer compares visible, copied and assistive output with the original AB-17 fixture."
+}

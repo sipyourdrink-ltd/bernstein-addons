@@ -1,0 +1,5 @@
+{
+  "case": "A fictional request names workspace East. The preparer attached the written approval for workspace West. The requester and role title are the same.",
+  "gap": "The approval refers to a different resource. Matching requester and role names cannot transfer that authority.",
+  "check": "The service owner checks the exact workspace against an independently confirmed request and leaves the proposed change pending."
+}

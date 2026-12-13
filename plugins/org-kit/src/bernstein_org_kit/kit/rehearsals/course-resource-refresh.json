@@ -1,0 +1,5 @@
+{
+  "case": "Module M has a 40-minute reading limit. Free text R1 covers objective A in 20 minutes. R2 alone covers B in 15 minutes but requires a paid account.",
+  "gap": "The 35-minute load fits, but the proposed free route loses mandatory objective B.",
+  "check": "The instructor verifies an accessible alternative for B and checks that its reading time stays within the remaining 20 minutes."
+}

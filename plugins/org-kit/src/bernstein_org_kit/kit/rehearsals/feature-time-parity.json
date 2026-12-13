@@ -1,0 +1,5 @@
+{
+  "case": "A prediction was made at 09:00 UTC. Event F occurred at 08:55 but first became available at 09:04. The offline training row includes F while the serving snapshot omits it.",
+  "gap": "The training join used occurrence time and included a value unavailable for another four minutes at prediction time.",
+  "check": "Have the model owner reconstruct the join using availability at 09:00 and compare the corrected row with the original serving snapshot."
+}

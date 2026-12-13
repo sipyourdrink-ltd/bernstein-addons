@@ -1,0 +1,5 @@
+{
+  "case": "Offline exercise L supplies three mock orders worth 4, 6 and 10 units. The answer key says 20. A printed equivalent has the same three rows and no login requirement.",
+  "gap": "Evidence is sufficient for the arithmetic and offline-access checks. Both routes produce 20 units.",
+  "check": "The onboarding lead sums the paper and digital versions independently and confirms neither route depends on a live account."
+}

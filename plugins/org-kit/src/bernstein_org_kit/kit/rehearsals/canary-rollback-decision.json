@@ -1,0 +1,5 @@
+{
+  "case": "Two matched regions must each stay at or below 2% errors, with at least 100 requests each. East records 0 errors in 900 and West records 5 in 100. The draft says continue on 0.5% overall.",
+  "gap": "Both regions meet the volume floor. West reaches 5%, exceeding its own limit despite the 0.5% aggregate.",
+  "check": "Ask the release owner to verify both regional denominators and record a hold or rollback recommendation without changing traffic."
+}

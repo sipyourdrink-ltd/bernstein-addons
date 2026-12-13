@@ -1,0 +1,5 @@
+{
+  "case": "Official notice S closes applications at 16:00 local time on 7 May. Web and print agree. The phone script says 18:00 and refers callers to an unavailable site.",
+  "gap": "The phone deadline is two hours late and the proposed fallback fails during the outage.",
+  "check": "The service owner verifies all three times against S and confirms an independent offline route before release."
+}

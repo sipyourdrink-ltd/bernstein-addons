@@ -1,0 +1,5 @@
+{
+  "case": "A selector reduced a replay from 12 to 7 minutes. For change C3 it omitted suite B, the only blocking failure in the reference run. All selected tests passed.",
+  "gap": "The five-minute saving hides one known blocking failure. The selected run cannot establish that C3 is clean.",
+  "check": "Have the CI maintainer trace C3 to suite B and require a replay that retains the blocking test before accepting the selector."
+}

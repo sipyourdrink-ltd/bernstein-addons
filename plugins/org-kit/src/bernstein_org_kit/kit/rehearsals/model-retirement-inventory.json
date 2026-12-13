@@ -1,0 +1,5 @@
+{
+  "case": "Model M1 retires on 1 June. The web app uses M2. Monthly job J7 next runs on 3 June and falls back through alias spare to M1. Its owner field is empty.",
+  "gap": "J7 still references the retiring model through its fallback and has no accountable owner.",
+  "check": "Have the platform lead trace spare to its concrete target, name the job owner and request an offline fallback trial before the cutoff."
+}

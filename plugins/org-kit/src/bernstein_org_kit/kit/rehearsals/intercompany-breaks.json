@@ -1,0 +1,5 @@
+{
+  "case": "In mock books, A records receivables X=70 and Y=30. B records corresponding payables X=60 and Y=40 in the same currency and period.",
+  "gap": "Both totals are 100, but the reference differences are +10 and -10. Netting conceals two breaks.",
+  "check": "Ask group accounting to trace X and Y separately to their original invoices and reversals."
+}

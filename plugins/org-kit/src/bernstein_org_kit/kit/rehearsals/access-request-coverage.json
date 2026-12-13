@@ -1,0 +1,5 @@
+{
+  "case": "Synthetic case K2 covers mailbox M and archive A. Receipt R1 reports zero matches in M. No receipt names A. The draft reports zero across both.",
+  "gap": "Zero matches in M are documented. A remains unexamined on this record.",
+  "check": "Ask the privacy officer for a scoped archive receipt or a documented exception before assessing response coverage."
+}

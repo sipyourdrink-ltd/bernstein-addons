@@ -1,0 +1,5 @@
+{
+  "case": "A questionnaire asks whether all regions are included in an assurance report. The report lists North and South. The current service catalog also includes East.",
+  "gap": "The statement about all regions exceeds the documented scope. East has no matching evidence in this packet.",
+  "check": "The assurance owner confirms the regional inventory and prepares a qualified answer for review without promising coverage or sending it."
+}

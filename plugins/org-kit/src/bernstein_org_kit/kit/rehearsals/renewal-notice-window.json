@@ -1,0 +1,5 @@
+{
+  "case": "Mock clause N requires receipt by day 30. Delivery takes three calendar days. The proposed dispatch date is day 29.",
+  "gap": "Day 29 plus three is day 32. Under this exercise's clock, dispatch by day 27 is the latest modeled option.",
+  "check": "Have the contract owner check the receipt trigger and transit assumption with counsel before relying on the calendar."
+}

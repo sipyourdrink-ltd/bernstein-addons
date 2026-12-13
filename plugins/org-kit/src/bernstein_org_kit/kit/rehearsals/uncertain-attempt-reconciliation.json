@@ -1,0 +1,5 @@
+{
+  "case": "Attempt A19 has a dispatch event at 12:00 UTC and a timeout at 12:01. At the 12:05 cutoff there is no completion receipt or output digest. The draft labels A19 failed.",
+  "gap": "The timeout establishes only that the caller stopped waiting. A19 remains UNKNOWN at the cutoff.",
+  "check": "Have the duty lead reconcile receipts under A19 and keep replacement work on hold until the original outcome is known."
+}

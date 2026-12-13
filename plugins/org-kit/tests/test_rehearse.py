@@ -7,10 +7,17 @@ import unittest
 from unittest.mock import patch
 
 from bernstein_org_kit import cli
+from bernstein_org_kit.kit import workflow_rows
 from bernstein_org_kit.rehearse import cases, exercise
 
 
 class RehearsalTests(unittest.TestCase):
+    def test_one_packaged_case_per_workflow(self):
+        expected = {item.name for item in workflow_rows()}
+        self.assertEqual(set(cases()), expected)
+        self.assertEqual(cases("bank-reconciliation").keys(), {"bank-reconciliation"})
+        self.assertEqual(cases("*"), {})
+
     def test_all_fixtures_have_separate_answers(self):
         rows = cases()
         self.assertTrue(

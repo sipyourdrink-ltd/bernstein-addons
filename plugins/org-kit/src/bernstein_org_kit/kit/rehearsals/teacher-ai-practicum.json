@@ -1,0 +1,5 @@
+{
+  "case": "A fictional AI answer says all 12 sites opened. Printed table T lists 9 open and 3 pending. Checking takes 6 minutes and explaining takes 4 in a 10-minute lesson.",
+  "gap": "Evidence is sufficient for an offline exercise. The correct answer is 9 open, and both steps fit the time budget.",
+  "check": "The instructor completes the activity using only T and checks that the answer key explains the three pending sites."
+}

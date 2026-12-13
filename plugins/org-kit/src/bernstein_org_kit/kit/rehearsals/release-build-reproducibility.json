@@ -1,0 +1,5 @@
+{
+  "case": "The release target requires identical archive bytes. Two builds of revision R4 have identical file contents and modes, but archive timestamps differ by one minute and the package digests differ.",
+  "gap": "Member content matches, yet the stated byte-identity target remains unmet.",
+  "check": "Ask the release lead to compare the timestamp fields and request another isolated build under the recorded reproducibility policy."
+}

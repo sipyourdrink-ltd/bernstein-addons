@@ -1,0 +1,5 @@
+{
+  "case": "Concept C changes from Harbor to Port in version 4. Current buttons B1 and B2 and immutable edition title E3 all contain Harbor.",
+  "gap": "Evidence is sufficient to propose changes for two buttons. The historical title remains Harbor.",
+  "check": "The language lead checks the replacement preview for B1 and B2 and confirms that E3 stays byte-for-byte unchanged."
+}

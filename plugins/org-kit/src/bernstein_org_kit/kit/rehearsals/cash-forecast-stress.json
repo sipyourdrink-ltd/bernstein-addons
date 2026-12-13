@@ -1,0 +1,5 @@
+{
+  "case": "Mock available cash starts at 100 units. Week 1 has an outflow of 80 and an expected receipt of 40. The stress case moves that receipt to week 2. The floor is 30.",
+  "gap": "Week 1 closes at 60 in the base case and 20 under delay. The stressed balance is 10 below the floor.",
+  "check": "Have treasury trace the receipt into week 2 exactly once and flag the week-1 reserve gap."
+}

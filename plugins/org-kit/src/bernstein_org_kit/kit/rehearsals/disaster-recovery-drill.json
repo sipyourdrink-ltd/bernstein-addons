@@ -1,0 +1,5 @@
+{
+  "case": "A fictional isolated restore begins at 09:00 and finishes at 09:19. Read-back passes at 09:24. The agreed 20-minute objective ends at verified read-back.",
+  "gap": "The recovery clock stops at 24 minutes, four minutes beyond the target. Completion of the copy alone took 19 minutes.",
+  "check": "The continuity lead records the overrun, isolates the verification wait and requests another isolated timed exercise."
+}

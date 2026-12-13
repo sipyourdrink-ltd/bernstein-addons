@@ -1,0 +1,5 @@
+{
+  "case": "Synthetic invoice I9 totals 30 and 20 with no adjustments, but declares 55. Validator V1 rejects it. V2 accepts it after a code-list-only update.",
+  "gap": "The lines sum to 50. A known negative control passes under V2 with no documented arithmetic rule change.",
+  "check": "Ask the invoicing lead to rerun I9 and a corrected 50-unit control against both pinned rule bundles."
+}

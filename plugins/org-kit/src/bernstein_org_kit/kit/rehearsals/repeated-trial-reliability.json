@@ -1,0 +1,5 @@
+{
+  "case": "Two tasks receive three trials each. A records pass, pass, pass. B records pass, fail, fail. The agreed floor is 75% of tasks succeeding on every trial.",
+  "gap": "Both tasks pass at least once, but only A passes every trial. The all-success rate is 1 of 2, or 50%.",
+  "check": "Ask the evaluator to group all six attempts by task and compare the all-success rate with the 75% floor."
+}

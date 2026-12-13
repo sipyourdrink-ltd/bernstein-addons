@@ -1,0 +1,5 @@
+{
+  "case": "A simulated stream changes from running to cancelled at 8 seconds. The accessibility tree contains cancelled, but the complete listener transcript ends with running. Focus stays on the input.",
+  "gap": "The tree shows the update, yet the transcript lacks the terminal announcement. Stable focus alone cannot establish receipt.",
+  "check": "Have the product reviewer align the cancellation timestamp with the recorded transcript and request a repeat on the same assistive setup."
+}

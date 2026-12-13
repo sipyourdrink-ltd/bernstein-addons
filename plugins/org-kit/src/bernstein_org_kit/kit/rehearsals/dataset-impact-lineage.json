@@ -1,0 +1,5 @@
+{
+  "case": "A report adds a historical 2 seconds to a new 500 milliseconds and displays 502 seconds. Both source columns still use integers. The unchanged control report reads only historical seconds.",
+  "gap": "The type matches but the units differ. The combined value should be 2.5 seconds.",
+  "check": "Ask the data owner to trace the first missing conversion, reproduce 2.5 on the fixture and verify that the historical control stays unchanged."
+}

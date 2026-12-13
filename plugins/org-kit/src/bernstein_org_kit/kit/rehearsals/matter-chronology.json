@@ -1,0 +1,5 @@
+{
+  "case": "Mock exhibit E1 records an event at 23:50 UTC on day 4. E2 records it at 01:50 UTC+02 on day 5. Both cite event K.",
+  "gap": "The two timestamps denote the same instant. Evidence is sufficient to align K despite the different calendar dates.",
+  "check": "Have the case reviewer subtract two hours from E2, verify the day boundary and preserve both original entries."
+}

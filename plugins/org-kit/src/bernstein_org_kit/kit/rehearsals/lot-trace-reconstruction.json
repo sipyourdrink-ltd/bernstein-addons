@@ -1,0 +1,5 @@
+{
+  "case": "Mock lot L contains 50 units. A repack records 28 units in A, 20 in B and 2 lost. Destination receipts list A=28 and B=18.",
+  "gap": "The repack balances, but two units of B lack a destination receipt. The recorded loss already belongs to the earlier step.",
+  "check": "Ask the quality lead to trace B's transfer reference and check for an in-transit balance or separate receipt."
+}

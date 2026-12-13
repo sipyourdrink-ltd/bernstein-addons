@@ -1,0 +1,5 @@
+{
+  "case": "Policy R caps prompt logs at 48 hours from collection. A synthetic prompt collected Monday at 09:00 UTC is copied into a search index Tuesday at 09:00. R lists only the log.",
+  "gap": "The log expires Wednesday at 09:00 UTC. The index has no documented rule or clock origin.",
+  "check": "Ask the data owner to identify the applicable index rule and its start event before assigning a date to the copy."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "A fictional 100-unit list price receives a 20 percent discount followed by 10 percent off the remainder. The worksheet shows 72.",
+  "gap": "The intermediate value is 80 and the second reduction is 8. Evidence is sufficient for the arithmetic check of 72.",
+  "check": "Have the deal reviewer reproduce both steps and separately check authority thresholds before considering any quote."
+}

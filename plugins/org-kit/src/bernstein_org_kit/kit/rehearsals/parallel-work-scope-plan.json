@@ -1,0 +1,5 @@
+{
+  "case": "Two workers edit disjoint files, a.yaml and b.yaml. Each generates the same catalog.json. The proposed first batch runs both writers together under a concurrency cap of two.",
+  "gap": "The batch fits its worker limit but both writers can replace catalog.json.",
+  "check": "Ask the integration lead to assign one catalog producer after both edits and check the combined output against both source changes."
+}

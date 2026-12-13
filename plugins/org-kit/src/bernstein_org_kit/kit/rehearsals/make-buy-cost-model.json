@@ -1,0 +1,5 @@
+{
+  "case": "Over a fictional year, internal delivery costs 120 units including transition. The vendor costs 90 plus 20 onboarding and 15 exit. A hybrid costs 118 all-in. Service scope is identical.",
+  "gap": "The vendor total is 125. The worksheet's recurring-only figure of 90 omits 35 in lifecycle costs.",
+  "check": "Ask the budget owner to trace each transition and exit amount once across all three alternatives."
+}

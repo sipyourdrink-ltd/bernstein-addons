@@ -1,0 +1,5 @@
+{
+  "case": "At the fictional day-15 snapshot, active pipeline F3 lacks a declared purpose. Its temporary exception E3 ended on day 14.",
+  "gap": "The snapshot falls outside E3. The register still has an unexplained active flow.",
+  "check": "Ask the records owner to verify F3's purpose and check for a dated replacement exception."
+}

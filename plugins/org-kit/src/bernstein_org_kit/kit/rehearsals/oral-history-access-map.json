@@ -1,0 +1,5 @@
+{
+  "case": "Mock segment [0,20) allows listening and quotation. Segment [20,40) allows listening only. A proposed quotation covers [15,25) seconds.",
+  "gap": "The final five seconds have listening permission alone. The full quotation lacks clearance.",
+  "check": "The archivist checks the boundary at second 20 and records listening and quotation separately for each span."
+}

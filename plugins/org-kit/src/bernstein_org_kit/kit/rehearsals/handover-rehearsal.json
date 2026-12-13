@@ -1,0 +1,5 @@
+{
+  "case": "Duty D requires a weekly report and an overdue escalation. Runbook v3 describes the report but names no backup role or escalation route.",
+  "gap": "The normal case can be rehearsed. The overdue case has no documented recovery owner.",
+  "check": "The team lead checks an overdue fictional item against the revised role directory and records the first reachable backup."
+}

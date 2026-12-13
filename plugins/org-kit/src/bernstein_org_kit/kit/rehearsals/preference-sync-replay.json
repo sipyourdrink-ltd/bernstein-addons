@@ -1,0 +1,5 @@
+{
+  "case": "A mock policy uses event time. Withdrawal W at 10:00 arrives at 10:01. An older opt-in at 09:00 arrives at 10:02 and restores the active state.",
+  "gap": "Arrival order overwrote a later withdrawal. The expected final state is suppressed.",
+  "check": "Have the privacy engineer replay both arrival orders locally and verify suppression in each mock destination."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "A late event for Tuesday adds 3 units to a Tuesday total of 10. Only Tuesday is in scope. The first simulation produces 13 and a second pass over the same event produces 16.",
+  "gap": "The first correction is right. The second counts the same event again, adding three excess units.",
+  "check": "Have the pipeline owner compare event IDs and require both passes to finish at 13 with adjacent days unchanged."
+}

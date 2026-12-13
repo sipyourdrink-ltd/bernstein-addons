@@ -1,0 +1,5 @@
+{
+  "case": "In a fictional service map, processor P lists new provider Q in region West. The inventory lists Q under unrelated processor R only.",
+  "gap": "Q appears in both records, but the inventory omits the new P-to-Q relationship.",
+  "check": "Have the privacy lead trace the affected service and verify P's dated notice and region against the inventory."
+}

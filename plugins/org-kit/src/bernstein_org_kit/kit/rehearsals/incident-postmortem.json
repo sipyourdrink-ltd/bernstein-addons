@@ -1,0 +1,5 @@
+{
+  "case": "The service recovered at 14:02 UTC. A remediation began at 14:04 UTC on a synchronized clock. The draft credits the remediation for recovery.",
+  "gap": "The proposed cause follows the observed recovery. It may help explain continued stability but cannot explain the earlier recovery.",
+  "check": "The incident lead orders the primary observations, marks the cause unresolved and assigns one testable follow-up."
+}

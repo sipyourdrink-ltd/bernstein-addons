@@ -1,0 +1,5 @@
+{
+  "case": "Edit E4 at second 9 says 'do not enter'. Automatic track E4 reads 'do enter'. Timing and speaker labels match.",
+  "gap": "A missing negation reverses meaning even though the cue is in sync. Hold this cue.",
+  "check": "The accessibility editor checks the word against the authorized transcript and verifies the corrected cue with audio muted."
+}

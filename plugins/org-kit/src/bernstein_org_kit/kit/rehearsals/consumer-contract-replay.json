@@ -1,0 +1,5 @@
+{
+  "case": "An API returns page one with IDs A and B plus a continuation marker. The next page returns B and C, then ends. The contract requires A, B and C exactly once.",
+  "gap": "The unique ID set looks complete but B appears twice in the ordered traversal.",
+  "check": "Have the API owner compare the full sequence A, B, B, C with the contract and replay the page boundary before accepting compatibility."
+}

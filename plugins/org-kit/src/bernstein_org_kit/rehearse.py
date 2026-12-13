@@ -9,10 +9,12 @@ from bernstein_org_kit import OrgKitError
 from bernstein_org_kit.kit import KIT_ROOT
 
 
-def cases() -> dict[str, dict[str, str]]:
+def cases(workflow: str | None = None) -> dict[str, dict[str, str]]:
     """Read only packaged cases. An exercise is not evidence about a live task."""
     result = {}
     for path in sorted((KIT_ROOT / "rehearsals").glob("*.json")):
+        if workflow is not None and path.stem != workflow:
+            continue
         row = json.loads(path.read_text(encoding="utf-8"))
         if (
             not isinstance(row, dict)
@@ -29,7 +31,7 @@ def cases() -> dict[str, dict[str, str]]:
 
 
 def exercise(workflow: str, *, reveal: bool = False) -> dict[str, str]:
-    row = cases().get(workflow)
+    row = cases(workflow).get(workflow)
     if row is None:
         raise OrgKitError(
             f"no packaged exercise for {workflow!r}. Run 'rehearse' to list cases."
@@ -38,7 +40,7 @@ def exercise(workflow: str, *, reveal: bool = False) -> dict[str, str]:
         "workflow": workflow,
         "mode": "synthetic practice only",
         "case": row["case"],
-        "question": "What does the record support? Which evidence is missing? Who should check it?",
+        "question": "What does the record support? Is anything missing? Who should check it?",
     }
     if reveal:
         card.update(gap=row["gap"], check=row["check"])
@@ -60,7 +62,7 @@ def _run(args: argparse.Namespace) -> int:
             f"{card['workflow']} · {card['mode']}\n\n{card['case']}\n\n{card['question']}"
         )
         if args.reveal:
-            print(f"\nEvidence gap\n{card['gap']}\n\nHuman check\n{card['check']}")
+            print(f"\nEvidence review\n{card['gap']}\n\nHuman check\n{card['check']}")
         else:
             print(
                 f"\nCompare your answer with: bernstein-org-kit rehearse {args.workflow} --reveal"
@@ -72,9 +74,13 @@ def register(sub: argparse._SubParsersAction) -> None:
     parser = sub.add_parser(
         "rehearse", help="Practice a packaged workflow on a fictional case."
     )
-    parser.add_argument("workflow", nargs="?", help="Packaged workflow to practice. Omit to list.")
     parser.add_argument(
-        "--reveal", action="store_true", help="Display the gap and review step."
+        "workflow", nargs="?", help="Packaged workflow to practice. Omit to list."
     )
-    parser.add_argument("--json", action="store_true", help="Print a JSON card or list.")
+    parser.add_argument(
+        "--reveal", action="store_true", help="Display the finding and review step."
+    )
+    parser.add_argument(
+        "--json", action="store_true", help="Print a JSON card or list."
+    )
     parser.set_defaults(handler=_run)

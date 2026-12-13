@@ -1,0 +1,5 @@
+{
+  "case": "An inventory lists two agents. The report covers a help assistant and an earlier version of the same assistant. The second registered agent handles calendar changes.",
+  "gap": "Two reports cover only one distinct agent. There is no evaluation record for the active calendar role.",
+  "check": "The governance lead matches active identifiers, versions and permitted actions to evidence before assigning the missing evaluation."
+}

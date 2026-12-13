@@ -1,0 +1,5 @@
+{
+  "case": "Frozen raw samples have 4 edits in 400 reference characters for script A and 4 in 100 for B. The agreed maximum is 2% per script.",
+  "gap": "A passes at 1% and B fails at 4%. The pooled 1.6% conceals the failure.",
+  "check": "The archive lead recomputes each rate from the raw transcript and checks B separately before recommending reprocessing."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "A blinded set has 20 reference negatives and 80 positives. The new grader accepts two negatives and all positives. Its false-accept ceiling is 5% of reference negatives.",
+  "gap": "Overall accuracy is 98%, but the false-accept rate is 2 of 20, or 10%, above the ceiling.",
+  "check": "Have the evaluation lead reconstruct the negative-class denominator and review both incorrect accepts before considering the grader update."
+}

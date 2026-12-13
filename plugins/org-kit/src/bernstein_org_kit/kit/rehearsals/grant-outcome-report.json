@@ -1,0 +1,5 @@
+{
+  "case": "Report G lists 120 visits and 80 distinct participants against a target of 100 distinct participants. The draft claims 120% completion.",
+  "gap": "The target uses unique participants. Attainment is 80%, leaving a shortfall of 20 people.",
+  "check": "The program director checks the identifier-free distinct count against the grant definition and separates repeat visits."
+}

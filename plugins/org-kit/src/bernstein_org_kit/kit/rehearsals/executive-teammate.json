@@ -1,0 +1,5 @@
+{
+  "case": "A fictional calendar shows a client call at 13:00 UTC and a 15:00 appointment at UTC+02:00. Both require the same manager for 30 minutes.",
+  "gap": "The two entries start at the same instant. Separate local times hide a complete overlap.",
+  "check": "The manager chooses which commitment to keep after seeing the normalized timeline. Leave both calendar entries and outgoing drafts untouched."
+}

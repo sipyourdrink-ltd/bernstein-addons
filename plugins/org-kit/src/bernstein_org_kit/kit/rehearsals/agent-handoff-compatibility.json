@@ -1,0 +1,5 @@
+{
+  "case": "A version 2 sender emits task T4 with state partial and one of three sections complete. The version 1 reader keeps T4 but maps unrecognized states to done.",
+  "gap": "The task ID survived. The receiver incorrectly treats two unfinished sections as complete.",
+  "check": "Ask the integration owner to replay the partial fixture on both readers and require explicit rejection or faithful preservation of its state."
+}
