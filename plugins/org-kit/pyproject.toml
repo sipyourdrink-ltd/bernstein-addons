@@ -36,6 +36,7 @@ bernstein_org_kit = [
     "kit/roles/*",
     "kit/sops/*",
     "kit/workflows/*",
+    "kit/rehearsals/*",
     "kit/templates/*",
     "kit/tasks/*",
 ]

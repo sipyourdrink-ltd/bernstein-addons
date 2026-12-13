@@ -26,6 +26,16 @@ A workflow can opt into a `brief` with `inputs`, `deliverable` and `blocked_if`.
 
 Design references include [NIST on agent standards](https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure), [repeated agent evaluations](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [public procurement](https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/the-sourcing-playbook-html), [professional services](https://www.thomsonreuters.com/en/institute/reports/2026-ai-in-professional-services-report), [Crossref corrections](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/) and [accessible media](https://www.w3.org/WAI/media/av/captions/). These are examples of real tasks and checks. No certification or market ranking is implied.
 
+### Practice before dispatch
+
+```sh
+bernstein-org-kit rehearse
+bernstein-org-kit rehearse seed-to-news-draft
+bernstein-org-kit rehearse seed-to-news-draft --reveal
+```
+
+First write down what the evidence supports, the missing check and the human owner. Then reveal the reference answer. These fictional cases are read directly from the installed package. The exercise does not read your workspace, call a model, grade a person or grant approval. Use `--json` to show the two views in another interface.
+
 ## Proof in one command
 
 `bernstein-org-kit demo` runs in a temporary directory in ~2 seconds with no model, no API keys, and no network access. It boots Bernstein's real FastAPI server with `RolePackPlugin` and `RolePackAcceptanceGate`, proves self-acceptance and wrong-SHA-256 acceptance are refused, then proves independent acceptance with the exact SHA-256 passes the gate and unblocks Stage 2 in the compiled DAG:
