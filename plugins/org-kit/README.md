@@ -19,6 +19,10 @@ bernstein-org-kit next bank-reconciliation
 
 Decide whether the proposed matches are supported before revealing the answer. Every packaged workflow has one fictional practice case. Some cases have enough evidence for a narrow conclusion. Keep that conclusion separate from permission to act.
 
+## Offer a catalog without requiring a runtime
+
+A maintainer can [export the packaged workflows as versioned JSON](guides/catalog.md). Readers can fetch a department, choose a workflow and read a card without installing Bernstein, its plugins or a database. The data carries no authority to accept a result.
+
 ## Start with an outcome
 
 The [catalog](CATALOG.md) links situations to inputs, deliverables and specific reasons to stop. Use a local checkout for these additions. The pinned release below predates the expanded catalog.
