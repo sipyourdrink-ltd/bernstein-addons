@@ -1,0 +1,5 @@
+{
+  "case": "Synthetic packet A gives three response choices online but the large-print copy lists only a voice call for declining.",
+  "gap": "No independent text route for declining appears in the large-print copy.",
+  "check": "The clinical investigator and accessibility lead check that all three choices remain usable without speech or the interface."
+}

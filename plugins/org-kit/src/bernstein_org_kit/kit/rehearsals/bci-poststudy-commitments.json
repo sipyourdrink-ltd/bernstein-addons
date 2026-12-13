@@ -1,0 +1,5 @@
+{
+  "case": "In a fictional calendar, desk Alpha covers days 1 to 30 and desk Beta starts on day 34. The information sheet promises an uninterrupted route until day 45.",
+  "gap": "Days 31 to 33 lack an accepted owner or alternate route.",
+  "check": "The clinical investigator and ethics board verify a written handoff covering the three-day gap before relying on the promise."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "Four synthetic windows A to D have four envelopes labelled A, B, B and D. D is marked proxy.",
+  "gap": "Three distinct windows have envelopes. C is missing and D cannot be counted as a self-report.",
+  "check": "The human clinical lead and statistician verify the window denominator and the proxy rule in the mock protocol."
+}

@@ -34,6 +34,17 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | A user disputes the evidence behind an automated recommendation | [`ai-contestability-drill`](src/bernstein_org_kit/kit/workflows/ai-contestability-drill.json) | `appeal-brief.md` |
 | A product page describes an assistant as more reliable than its predecessor | [`model-claim-substantiation`](src/bernstein_org_kit/kit/workflows/model-claim-substantiation.json) | `claim-register.md` |
 
+## Bci research
+
+| Situation | Workflow | Draft file |
+|---|---|---|
+| A BCI study information packet offers only one way to ask a question | [`bci-communication-access`](src/bernstein_org_kit/kit/workflows/bci-communication-access.json) | `access-routes.csv` |
+| A fictional request stops future data use while earlier records have separate terms | [`bci-withdrawal-scope`](src/bernstein_org_kit/kit/workflows/bci-withdrawal-scope.json) | `withdrawal-scope.csv` |
+| A mock BCI outcome diary counts duplicate submissions as separate days | [`bci-diary-completeness`](src/bernstein_org_kit/kit/workflows/bci-diary-completeness.json) | `diary-coverage.csv` |
+| A fictional sponsor handoff leaves a gap in promised support | [`bci-poststudy-commitments`](src/bernstein_org_kit/kit/workflows/bci-poststudy-commitments.json) | `support-continuity.md` |
+| An assisted communication demo confuses suggested text with confirmed words | [`bci-authorship-provenance`](src/bernstein_org_kit/kit/workflows/bci-authorship-provenance.json) | `attribution-audit.csv` |
+| A new BCI research summary lists a reuse purpose absent from the original brief | [`bci-secondary-use-inventory`](src/bernstein_org_kit/kit/workflows/bci-secondary-use-inventory.json) | `reuse-questions.md` |
+
 ## Compliance
 
 | Situation | Workflow | Draft file |

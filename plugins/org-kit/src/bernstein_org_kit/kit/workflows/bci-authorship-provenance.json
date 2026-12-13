@@ -1,0 +1,52 @@
+{
+  "name": "bci-authorship-provenance",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic documents and invented metadata only. Exclude people, signals and device access. Invented editorial transcript fragments, suggestion and confirmation labels, mock edit history, attribution policy and draft captions. No signal data.",
+    "deliverable": "attribution-audit.csv for a human clinical investigator and communications editor distinguishing proposed, confirmed, edited and unresolved phrases.",
+    "blocked_if": "a suggestion is presented as confirmed speech, an edited phrase inherits a prior confirmation or silence is interpreted as agreement."
+  },
+  "completion_nodes": [
+    "review-attribution"
+  ],
+  "nodes": {
+    "bind-fragment-labels": {
+      "role": "bci-research-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index each fictional fragment, revision, attributed source and recorded confirmation status. Treat unknown labels as unresolved and avoid interpreting intent."
+    },
+    "trace-edit-history": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "bind-fragment-labels"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Link edited phrases to their prior versions using the supplied paper history. Mark missing parents, intervening edits and stale confirmation references."
+    },
+    "check-automation-credit": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "bind-fragment-labels"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare generated suggestions and attributed statements against the mock disclosure policy. Identify where automated assistance is obscured."
+    },
+    "prepare-attribution-table": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "trace-edit-history",
+        "check-automation-credit"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Pair each draft caption with its supporting revision and status. Describe gaps without attributing unconfirmed words or composing a replacement quotation."
+    },
+    "review-attribution": {
+      "role": "communications-controller",
+      "depends_on": [
+        "prepare-attribution-table"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check all quotation marks and attribution labels against the cited revision. Escalate unresolved authorship to the human investigator and withhold publication."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "bci-diary-completeness",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic documents and invented metadata only. Exclude people, signals and device access. Fictional expected calendar, blank form versions, scheduled window IDs, arrival timestamps, reporter categories, correction links and missingness rules. No diary answers.",
+    "deliverable": "diary-coverage.csv for a human clinical investigator and study statistician with every scheduled window accounted for once.",
+    "blocked_if": "a duplicate fills a missing window, a proxy entry is counted as a self-report or an absent entry is interpreted as a clinical outcome."
+  },
+  "completion_nodes": [
+    "review-diary-accounting"
+  ],
+  "nodes": {
+    "pin-calendar": {
+      "role": "bci-research-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Create denominators by expected window and form revision. Record time zone, permitted reporter categories and late-arrival rules before counting records."
+    },
+    "classify-arrivals": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "pin-calendar"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match invented envelope IDs to expected windows. Keep original entry and arrival time separate. Distinguish retries, corrections, proxy labels and unknown assignments."
+    },
+    "recount-coverage": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "classify-arrivals"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Count unique scheduled windows by status. Check that adding a duplicate does not increase completion and that a late correction preserves its predecessor."
+    },
+    "inspect-missingness": {
+      "role": "rnd",
+      "depends_on": [
+        "classify-arrivals"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare aggregate missingness across form versions and reporter modes. Separate schedule changes from absent envelopes and avoid imputing values or estimating benefit."
+    },
+    "review-diary-accounting": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "recount-coverage",
+        "inspect-missingness"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile totals against the frozen calendar and refer unexplained changes to the human clinical and statistical leads. Restrict the report to documentation completeness."
+    }
+  }
+}
