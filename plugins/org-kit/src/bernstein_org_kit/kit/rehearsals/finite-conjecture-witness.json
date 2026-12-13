@@ -1,0 +1,5 @@
+{
+  "case": "The synthetic claim says n squared is greater than n for all integers from 1 to 6. A recorded loop visited only 2 through 6.",
+  "gap": "The lower endpoint is absent. At n = 1 both sides equal one.",
+  "check": "Recheck n = 1 with exact arithmetic, retain the counterexample and mark the original claim false."
+}

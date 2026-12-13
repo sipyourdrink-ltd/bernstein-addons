@@ -1,0 +1,50 @@
+{
+  "name": "lemma-dependency-replay",
+  "brief": {
+    "inputs": "Offline mathematical exercise only. Use supplied public or synthetic material within the local computation budget. No network, dependency downloads or external submissions. A public dependency sketch, synthetic lemma modules, exported signatures, fixed imports, approved offline library snapshot and per-branch time limits.",
+    "deliverable": "lemma-build-map.csv for the integration lead, matching every required lemma to a declaration, dependency path and clean replay outcome.",
+    "blocked_if": "a necessary lemma is circular, an imported signature differs from the claimed one or a required branch was skipped."
+  },
+  "completion_nodes": [
+    "verify-assembled-argument"
+  ],
+  "nodes": {
+    "index-proof-obligations": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List definitions and supporting lemmas needed for the final statement using the public dependency sketch. Identify any unproved bridge."
+    },
+    "extract-module-dependencies": {
+      "role": "formal-methods-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map synthetic module imports and exported declarations to explicit hypotheses, namespaces and referenced lemma IDs."
+    },
+    "order-replay-batches": {
+      "role": "swarm-coordinator",
+      "depends_on": [
+        "index-proof-obligations",
+        "extract-module-dependencies"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reconcile missing and extra obligations, identify cycles and schedule independent branches within the supplied time bounds."
+    },
+    "replay-with-clean-imports": {
+      "role": "tech-automations",
+      "depends_on": [
+        "order-replay-batches"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Recheck each synthetic module offline in dependency order, then load the assembled target with only the declared imports. Record the earliest failing declaration."
+    },
+    "verify-assembled-argument": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "replay-with-clean-imports"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare exported types with the original obligations and confirm the final replay includes every required branch from the same snapshot."
+    }
+  }
+}

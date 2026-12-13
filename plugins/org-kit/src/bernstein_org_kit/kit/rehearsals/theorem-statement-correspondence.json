@@ -1,0 +1,5 @@
+{
+  "case": "On the set {0, 1}, the source says every x has a y equal to x. The draft chooses one y for every x.",
+  "gap": "The draft swapped the existential and universal quantifiers. No single y works for both x values.",
+  "check": "Write both formulas side by side, substitute x = 0 and x = 1, and request a corrected signature."
+}

@@ -1,0 +1,52 @@
+{
+  "name": "rigorous-bound-review",
+  "brief": {
+    "inputs": "Offline mathematical exercise only. Use supplied public or synthetic material within the local computation budget. No network, dependency downloads or external submissions. A synthetic finite approximation, exact target threshold, documented rounding enclosure, analytic tail estimate with hypotheses and local precision budget.",
+    "deliverable": "bound-ledger.md for the numerical analyst, showing exact endpoints, separate rounding and tail allowances and the justified inequality direction.",
+    "blocked_if": "the remainder estimate is inapplicable, combined bounds meet the threshold or a rounded display value is the only evidence."
+  },
+  "completion_nodes": [
+    "check-strict-margin"
+  ],
+  "nodes": {
+    "state-inequality-target": {
+      "role": "formal-methods-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record whether the inequality is strict, its direction, domain and all hypotheses needed to bound the omitted terms."
+    },
+    "reconstruct-rounding-interval": {
+      "role": "rnd",
+      "depends_on": [
+        "state-inequality-target"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Evaluate the finite part with exact rational or outward-rounded arithmetic. Preserve both endpoints and the working precision."
+    },
+    "verify-remainder-control": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "state-inequality-target"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check the supplied tail estimate independently at the chosen truncation index. Record the sign or absolute bound and all eligibility checks."
+    },
+    "combine-certified-enclosures": {
+      "role": "formal-methods-researcher",
+      "depends_on": [
+        "reconstruct-rounding-interval",
+        "verify-remainder-control"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Add the tail enclosure to the finite interval using outward-safe endpoints. Compare the relevant endpoint to the exact threshold."
+    },
+    "check-strict-margin": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "combine-certified-enclosures"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute the smallest justified margin from the recorded endpoints. Distinguish a proved strict gap from a bound touching the threshold."
+    }
+  }
+}

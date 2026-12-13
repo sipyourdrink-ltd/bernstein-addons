@@ -1,0 +1,43 @@
+{
+  "name": "proof-assumption-closure",
+  "brief": {
+    "inputs": "Offline mathematical exercise only. Use supplied public or synthetic material within the local computation budget. No network, dependency downloads or external submissions. A synthetic Lean project, target declarations, pinned local toolchain and library manifest, permitted axiom list and offline time limit.",
+    "deliverable": "axiom-closure.csv for the proof maintainer, linking every target to its transitive assumptions, source locations and replay status.",
+    "blocked_if": "the checker fails, a target depends on an unapproved axiom or an import cannot be tied to the frozen environment."
+  },
+  "completion_nodes": [
+    "recheck-closure-boundary"
+  ],
+  "nodes": {
+    "pin-proof-environment": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record toolchain, manifest and source digests, active package overrides, expected theorem names and the approved assumption list."
+    },
+    "replay-target-declarations": {
+      "role": "tech-automations",
+      "depends_on": [
+        "pin-proof-environment"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Use the supplied offline environment to recheck the synthetic declarations in a clean directory. Record exit status, warnings and missing targets separately."
+    },
+    "inspect-transitive-axioms": {
+      "role": "formal-methods-researcher",
+      "depends_on": [
+        "replay-target-declarations"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Capture the axiom report for each declaration and trace unexpected dependencies to imported lemmas. Distinguish unfinished proofs from extra computation assumptions."
+    },
+    "recheck-closure-boundary": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "inspect-transitive-axioms"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Repeat the report on a control theorem and the affected target. Reconcile the named target set and each declared exception to the approved list."
+    }
+  }
+}
