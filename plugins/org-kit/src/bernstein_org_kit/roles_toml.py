@@ -155,8 +155,11 @@ def build_roles_toml(
             if target in active and target != reviewer:
                 reviews[reviewer].add(target)
 
-    # 3. Workflow handoff review grants: downstream stage role may review upstream role.
+    # 3. Preserve the original handoff grants for legacy graphs. A brief
+    # describes evidence flow only. It cannot grant org-wide review rights.
     for wf in workflows or ():
+        if "brief" in wf:
+            continue
         nodes = wf.get("nodes")
         if not isinstance(nodes, Mapping):
             continue

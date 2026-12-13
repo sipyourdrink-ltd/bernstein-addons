@@ -1,0 +1,44 @@
+{
+  "name": "quote-to-contract-diff",
+  "brief": {
+    "inputs": "Approved quote and version hash, draft order form, SKU mapping, pricing schedule, term sheet and authorized exceptions.",
+    "deliverable": "order-discrepancies.csv for the deal owner with paired source locations and a disposition for every added, changed or omitted term.",
+    "blocked_if": "a quote version is superseded, a product lacks a mapping or a material deviation lacks a matching exception."
+  },
+  "completion_nodes": [
+    "verify-exceptions"
+  ],
+  "nodes": {
+    "pair-line-items": {
+      "role": "vp-sales",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Match quote and order lines by product, term and quantity. Preserve bundled components and one-sided lines."
+    },
+    "compare-commercials": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "pair-line-items"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Recompute currencies, rates, quantities, free periods and invoice cadence. Record amount and timing differences separately."
+    },
+    "compare-obligations": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "pair-line-items"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Trace acceptance, support, renewal, data and termination language against the approved term sheet and exception register."
+    },
+    "verify-exceptions": {
+      "role": "legal-director",
+      "depends_on": [
+        "compare-commercials",
+        "compare-obligations"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace each deviation to its exact approved version and scope. Flag unresolved commercial differences for finance without approving signature."
+    }
+  }
+}

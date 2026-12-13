@@ -223,6 +223,741 @@
       "title": "Existing enterprise customer requests annual SOC2 and AI governance renewal pack",
       "workflow": "vendor-security-rfp",
       "sop": "SOP-SALES-01"
+    },
+    {
+      "id": "33-agent-delegation-boundaries",
+      "department": "ai-governance",
+      "title": "A planning agent delegates part of an approved task to a specialist",
+      "workflow": "agent-delegation-boundaries",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "34-human-override-rehearsal",
+      "department": "ai-governance",
+      "title": "A workflow must pause when an operator cancels an in-flight request",
+      "workflow": "human-override-rehearsal",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "35-model-retirement-inventory",
+      "department": "ai-governance",
+      "title": "A model retirement notice may affect hidden defaults and fallback routes",
+      "workflow": "model-retirement-inventory",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "36-inference-retention-map",
+      "department": "ai-governance",
+      "title": "A new assistant adds a cache and changes where conversation metadata is kept",
+      "workflow": "inference-retention-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "37-ai-disclosure-inventory",
+      "department": "ai-governance",
+      "title": "A customer journey switches between a human, a bot and a generated summary",
+      "workflow": "ai-disclosure-inventory",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "38-ai-contestability-drill",
+      "department": "ai-governance",
+      "title": "A user disputes the evidence behind an automated recommendation",
+      "workflow": "ai-contestability-drill",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "39-model-claim-substantiation",
+      "department": "ai-governance",
+      "title": "A product page describes an assistant as more reliable than its predecessor",
+      "workflow": "model-claim-substantiation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "40-agent-handoff-compatibility",
+      "department": "agent-operations",
+      "title": "A specialist agent upgrades its handoff format while consumers still read the previous version",
+      "workflow": "agent-handoff-compatibility",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "41-uncertain-attempt-reconciliation",
+      "department": "agent-operations",
+      "title": "An agent times out after submitting work and the coordinator has no final receipt",
+      "workflow": "uncertain-attempt-reconciliation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "42-parallel-work-scope-plan",
+      "department": "agent-operations",
+      "title": "Multiple coding agents need a plan for overlapping changes to shared modules",
+      "workflow": "parallel-work-scope-plan",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "43-agent-context-compaction-check",
+      "department": "agent-operations",
+      "title": "A long-running task resumes from a summary that may have lost constraints",
+      "workflow": "agent-context-compaction-check",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "44-agent-budget-exhaustion",
+      "department": "agent-operations",
+      "title": "A branching agent run may use its call allowance before collecting essential results",
+      "workflow": "agent-budget-exhaustion",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "45-agent-result-arbitration",
+      "department": "agent-operations",
+      "title": "Two agents return contradictory conclusions from apparently independent sources",
+      "workflow": "agent-result-arbitration",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "46-agent-trace-continuity",
+      "department": "agent-operations",
+      "title": "A fan-out dashboard loses links between parent requests and worker results",
+      "workflow": "agent-trace-continuity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "47-agent-failure-regression",
+      "department": "model-evaluation",
+      "title": "A previously resolved agent mistake has returned after a prompt edit",
+      "workflow": "agent-failure-regression",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "48-repeated-trial-reliability",
+      "department": "model-evaluation",
+      "title": "A candidate succeeds once in several attempts but must work consistently on every run",
+      "workflow": "repeated-trial-reliability",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "49-grader-calibration",
+      "department": "model-evaluation",
+      "title": "A model grader upgrade changes pass rates despite unchanged candidate answers",
+      "workflow": "grader-calibration",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "50-retrieval-grounding-audit",
+      "department": "model-evaluation",
+      "title": "The assistant cites real documents that do not support its answer",
+      "workflow": "retrieval-grounding-audit",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "51-evaluation-transfer-gap",
+      "department": "model-evaluation",
+      "title": "A lab result may not transfer to tasks phrased like routine user requests",
+      "workflow": "evaluation-transfer-gap",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "52-evaluation-split-integrity",
+      "department": "model-evaluation",
+      "title": "New training examples resemble items in the release benchmark",
+      "workflow": "evaluation-split-integrity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "53-model-route-quality-frontier",
+      "department": "model-evaluation",
+      "title": "A lower-cost model could serve some task classes without degrading critical outcomes",
+      "workflow": "model-route-quality-frontier",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "54-dataset-impact-lineage",
+      "department": "data",
+      "title": "A source field changes units while downstream reports still expect the earlier definition",
+      "workflow": "dataset-impact-lineage",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "55-event-time-backfill-plan",
+      "department": "data",
+      "title": "Late events need a bounded correction to previously closed time partitions",
+      "workflow": "event-time-backfill-plan",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "56-data-freshness-triage",
+      "department": "data",
+      "title": "A dashboard reports current data even though its source stopped updating",
+      "workflow": "data-freshness-triage",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "57-metric-definition-reconciliation",
+      "department": "data",
+      "title": "Two dashboards show different activation rates for the same period",
+      "workflow": "metric-definition-reconciliation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "58-duplicate-event-reconciliation",
+      "department": "data",
+      "title": "A queue replay inflates usage totals while some valid events share timestamps",
+      "workflow": "duplicate-event-reconciliation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "59-feature-time-parity",
+      "department": "data",
+      "title": "Offline feature values differ from those available at prediction time",
+      "workflow": "feature-time-parity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "60-release-build-reproducibility",
+      "department": "engineering",
+      "title": "Two builds of the same revision produce different package digests",
+      "workflow": "release-build-reproducibility",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "61-consumer-contract-replay",
+      "department": "engineering",
+      "title": "An API change preserves the schema but changes pagination and default values",
+      "workflow": "consumer-contract-replay",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "62-canary-rollback-decision",
+      "department": "engineering",
+      "title": "A small rollout has mixed latency and error signals across regions",
+      "workflow": "canary-rollback-decision",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "63-ci-test-selection-audit",
+      "department": "engineering",
+      "title": "A changed-files optimization skips expensive suites on most pull requests",
+      "workflow": "ci-test-selection-audit",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "64-feature-flag-sunset",
+      "department": "engineering",
+      "title": "A completed experiment leaves stale feature switches in multiple clients",
+      "workflow": "feature-flag-sunset",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "65-keyboard-focus-recovery",
+      "department": "accessibility",
+      "title": "A dialog opens from a scrolling list beneath a sticky header",
+      "workflow": "keyboard-focus-recovery",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "66-non-drag-task-equivalence",
+      "department": "accessibility",
+      "title": "A planning board currently requires dragging cards between columns",
+      "workflow": "non-drag-task-equivalence",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "67-assistive-status-feedback",
+      "department": "accessibility",
+      "title": "An assistant streams partial results and users miss completion or cancellation notices",
+      "workflow": "assistive-status-feedback",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "68-contract-amendment-map",
+      "department": "legal",
+      "title": "An addendum replaces part of a schedule referenced by two order forms",
+      "workflow": "contract-amendment-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "69-renewal-notice-window",
+      "department": "legal",
+      "title": "A renewal date approaches while the agreement distinguishes dispatch from receipt",
+      "workflow": "renewal-notice-window",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "70-regulatory-change-crosswalk",
+      "department": "compliance",
+      "title": "A new regulator publication appears to change a control already in use",
+      "workflow": "regulatory-change-crosswalk",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "71-matter-chronology",
+      "department": "legal",
+      "title": "Two exhibits describe the same event on different dates",
+      "workflow": "matter-chronology",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "72-preservation-scope-conflict",
+      "department": "legal",
+      "title": "A scheduled retention expiry overlaps an active preservation instruction",
+      "workflow": "preservation-scope-conflict",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "73-legal-citation-audit",
+      "department": "legal",
+      "title": "A draft memo contains AI-generated citations and quoted holdings",
+      "workflow": "legal-citation-audit",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "74-access-request-coverage",
+      "department": "privacy",
+      "title": "A personal data access request spans archived and current systems",
+      "workflow": "access-request-coverage",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "75-subprocessor-change-trace",
+      "department": "privacy",
+      "title": "A vendor adds a downstream processor or changes a processing location",
+      "workflow": "subprocessor-change-trace",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "76-privacy-impact-intake",
+      "department": "privacy",
+      "title": "A proposed feature would reuse existing data for a second purpose",
+      "workflow": "privacy-impact-intake",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "77-preference-sync-replay",
+      "department": "privacy",
+      "title": "A withdrawal event arrives after a newer import in two downstream tools",
+      "workflow": "preference-sync-replay",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "78-processing-register-drift",
+      "department": "privacy",
+      "title": "The data catalog lists pipelines missing from the processing register",
+      "workflow": "processing-register-drift",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "79-cash-forecast-stress",
+      "department": "finance",
+      "title": "Large receipts could slip past a payroll week in a rolling cash forecast",
+      "workflow": "cash-forecast-stress",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "80-bank-reconciliation",
+      "department": "finance",
+      "title": "A statement closing balance differs from the cash ledger",
+      "workflow": "bank-reconciliation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "81-intercompany-breaks",
+      "department": "finance",
+      "title": "Two subsidiaries report different balances for the same trading relationship",
+      "workflow": "intercompany-breaks",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "82-usage-billing-replay",
+      "department": "finance",
+      "title": "A customer disputes an invoice after a metering or pricing change",
+      "workflow": "usage-billing-replay",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "83-payout-batch-bridge",
+      "department": "finance",
+      "title": "A processor deposits less than the gross sales dashboard shows",
+      "workflow": "payout-batch-bridge",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "84-period-cutoff-review",
+      "department": "finance",
+      "title": "Service receipts and invoices span the month-end close",
+      "workflow": "period-cutoff-review",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "85-fx-variance-bridge",
+      "department": "finance",
+      "title": "A currency move obscures the operating change in a monthly report",
+      "workflow": "fx-variance-bridge",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "86-einvoice-rule-regression",
+      "department": "finance",
+      "title": "A validator update changes which structured invoices pass",
+      "workflow": "einvoice-rule-regression",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "87-refund-exposure-check",
+      "department": "finance",
+      "title": "A requested refund may overlap a partial return or an open dispute",
+      "workflow": "refund-exposure-check",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "88-bid-scope-comparison",
+      "department": "procurement",
+      "title": "Three supplier bids use different volume bands and exclude different services",
+      "workflow": "bid-scope-comparison",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "89-alternate-source-readiness",
+      "department": "procurement",
+      "title": "A backup supplier may share the same upstream dependency as the incumbent",
+      "workflow": "alternate-source-readiness",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "90-make-buy-cost-model",
+      "department": "procurement",
+      "title": "A service owner needs comparable in-house, outsourced and hybrid operating costs",
+      "workflow": "make-buy-cost-model",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "91-saas-seat-true-up",
+      "department": "procurement",
+      "title": "A SaaS renewal quote counts seats differently from the contract",
+      "workflow": "saas-seat-true-up",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "92-indexed-price-check",
+      "department": "procurement",
+      "title": "A supplier requests an increase based on a revised market index",
+      "workflow": "indexed-price-check",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "93-service-credit-review",
+      "department": "sales",
+      "title": "A customer requests service credits after overlapping outages",
+      "workflow": "service-credit-review",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "94-pilot-evidence-review",
+      "department": "sales",
+      "title": "A customer pilot ends with mixed results across success criteria",
+      "workflow": "pilot-evidence-review",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "95-discount-waterfall",
+      "department": "sales",
+      "title": "A proposed deal combines free months, volume discounts and a reseller rebate",
+      "workflow": "discount-waterfall",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "96-quote-to-contract-diff",
+      "department": "sales",
+      "title": "An order form and the last approved quote disagree before signature",
+      "workflow": "quote-to-contract-diff",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "97-customer-exit-handoff",
+      "department": "sales",
+      "title": "A customer requests a managed exit with open invoices and export obligations",
+      "workflow": "customer-exit-handoff",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "98-lot-trace-reconstruction",
+      "department": "logistics",
+      "title": "A lot was split, repacked and shipped through multiple sites",
+      "workflow": "lot-trace-reconstruction",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "99-shipment-document-check",
+      "department": "logistics",
+      "title": "A shipment file contains conflicting carton counts and destination references",
+      "workflow": "shipment-document-check",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "100-cycle-count-variance",
+      "department": "logistics",
+      "title": "A warehouse count disagrees with the inventory snapshot after a shift change",
+      "workflow": "cycle-count-variance",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "101-inbound-delay-impact",
+      "department": "logistics",
+      "title": "A revised inbound arrival date threatens committed delivery windows",
+      "workflow": "inbound-delay-impact",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "102-returns-custody-reconciliation",
+      "department": "logistics",
+      "title": "Returned merchandise changes carriers and arrives in several parcels",
+      "workflow": "returns-custody-reconciliation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "103-seed-to-news-draft",
+      "department": "editorial",
+      "title": "Turn a short JSON lead into a sourced news draft",
+      "workflow": "seed-to-news-draft",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "104-correction-impact-map",
+      "department": "editorial",
+      "title": "Trace a corrected fact through syndicated formats",
+      "workflow": "correction-impact-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "105-media-provenance-brief",
+      "department": "editorial",
+      "title": "Check whether a supplied media asset supports its proposed caption",
+      "workflow": "media-provenance-brief",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "106-poll-reporting-check",
+      "department": "editorial",
+      "title": "Prevent a poll headline from overstating a change",
+      "workflow": "poll-reporting-check",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "107-audio-cue-sheet",
+      "department": "editorial",
+      "title": "Prepare a timed literary radio segment from a cited scene",
+      "workflow": "audio-cue-sheet",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "108-ebook-navigation-audit",
+      "department": "publishing",
+      "title": "Check an ebook after a print-to-digital conversion",
+      "workflow": "ebook-navigation-audit",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "109-quote-context-review",
+      "department": "editorial",
+      "title": "Check a translated quotation before it appears in a headline",
+      "workflow": "quote-context-review",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "110-collection-reuse-card",
+      "department": "heritage",
+      "title": "Document a proposed cultural collection for AI reuse",
+      "workflow": "collection-reuse-card",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "111-iiif-manifest-parity",
+      "department": "heritage",
+      "title": "Reconcile a digitized volume with its IIIF presentation manifest",
+      "workflow": "iiif-manifest-parity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "112-ocr-sampling-plan",
+      "department": "heritage",
+      "title": "Assess OCR before a newspaper archive becomes searchable",
+      "workflow": "ocr-sampling-plan",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "113-authority-record-split",
+      "department": "heritage",
+      "title": "Disambiguate colliding catalogue headings without merging records",
+      "workflow": "authority-record-split",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "114-exhibit-label-evidence",
+      "department": "heritage",
+      "title": "Prepare exhibit text that preserves disputed provenance",
+      "workflow": "exhibit-label-evidence",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "115-preservation-transfer-check",
+      "department": "heritage",
+      "title": "Reconcile an archive transfer before accepting custody",
+      "workflow": "preservation-transfer-check",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "116-oral-history-access-map",
+      "department": "heritage",
+      "title": "Prepare a segment-level access proposal for an oral history",
+      "workflow": "oral-history-access-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "117-locale-message-parity",
+      "department": "localization",
+      "title": "Test localized message bundles before a release",
+      "workflow": "locale-message-parity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "118-bidi-reading-order",
+      "department": "localization",
+      "title": "Review mixed right-to-left and left-to-right product screens",
+      "workflow": "bidi-reading-order",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "119-term-bank-reconciliation",
+      "department": "localization",
+      "title": "Reconcile conflicting terminology after a product rename",
+      "workflow": "term-bank-reconciliation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "120-caption-track-review",
+      "department": "localization",
+      "title": "Review automatic captions against a fixed media edit",
+      "workflow": "caption-track-review",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "121-teacher-ai-practicum",
+      "department": "education",
+      "title": "Build a classroom exercise for checking an AI answer",
+      "workflow": "teacher-ai-practicum",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "122-assessment-process-redesign",
+      "department": "education",
+      "title": "Redesign an assignment for declared AI assistance",
+      "workflow": "assessment-process-redesign",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "123-course-resource-refresh",
+      "department": "education",
+      "title": "Replace stale or inaccessible materials in a course reading list",
+      "workflow": "course-resource-refresh",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "124-citation-status-sweep",
+      "department": "research",
+      "title": "Recheck a manuscript bibliography for post-publication updates",
+      "workflow": "citation-status-sweep",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "125-review-screening-pilot",
+      "department": "research",
+      "title": "Calibrate evidence screening before a literature review",
+      "workflow": "review-screening-pilot",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "126-preregistration-deviation-map",
+      "department": "research",
+      "title": "Compare reported analyses with the registered plan",
+      "workflow": "preregistration-deviation-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "127-figure-data-reconciliation",
+      "department": "research",
+      "title": "Check manuscript figures against released data tables",
+      "workflow": "figure-data-reconciliation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "128-archive-source-collation",
+      "department": "research",
+      "title": "Prepare a critical apparatus from conflicting editions",
+      "workflow": "archive-source-collation",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "129-consultation-response-map",
+      "department": "public-service",
+      "title": "Map redacted consultation submissions to policy questions",
+      "workflow": "consultation-response-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "130-accessible-service-notice",
+      "department": "public-service",
+      "title": "Explain a public service change across digital and offline channels",
+      "workflow": "accessible-service-notice",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "131-grant-outcome-report",
+      "department": "nonprofit",
+      "title": "Reconcile a grant progress narrative with its indicator definitions",
+      "workflow": "grant-outcome-report",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "132-fundraising-appeal-proof",
+      "department": "nonprofit",
+      "title": "Check an AI-assisted appeal against authorized use-of-funds claims",
+      "workflow": "fundraising-appeal-proof",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "133-volunteer-service-capacity",
+      "department": "nonprofit",
+      "title": "Plan volunteer coverage without assigning people",
+      "workflow": "volunteer-service-capacity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "134-role-ai-skill-map",
+      "department": "people",
+      "title": "Identify team training needs after a task changes",
+      "workflow": "role-ai-skill-map",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "135-handover-rehearsal",
+      "department": "people",
+      "title": "Rehearse continuity when a role changes hands",
+      "workflow": "handover-rehearsal",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "136-onboarding-sandbox-brief",
+      "department": "people",
+      "title": "Design a first-week practice assignment with no live access",
+      "workflow": "onboarding-sandbox-brief",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "137-training-transfer-evaluation",
+      "department": "people",
+      "title": "Test whether a workshop changed a work process",
+      "workflow": "training-transfer-evaluation",
+      "sop": "SOP-OPS-02"
     }
   ]
 }

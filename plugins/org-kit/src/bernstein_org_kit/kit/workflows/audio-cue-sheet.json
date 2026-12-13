@@ -1,0 +1,51 @@
+{
+  "name": "audio-cue-sheet",
+  "brief": {
+    "inputs": "Edition and scene locator, authorized audio catalogue, available recording durations, allowed-use records, segment clock and credits.",
+    "deliverable": "cue-sheet.csv for the producer with matching work and recording IDs, credits and a reconciled runtime.",
+    "blocked_if": "a recording is passed off as the exact historical performance without support or the cues exceed the slot."
+  },
+  "completion_nodes": [
+    "review-listening-copy"
+  ],
+  "nodes": {
+    "identify-work": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Separate the musical work named in the scene from later arrangements and recordings. Record edition, page, textual evidence and any ambiguity."
+    },
+    "map-permitted-recordings": {
+      "role": "legal-compliance",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List which supplied recordings have documented permission for this medium, territory and period. Refer ambiguous uses to the rights owner."
+    },
+    "sequence-cues": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "identify-work",
+        "map-permitted-recordings"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Select documented matches and label reconstructions. Draft a short original introduction, cue in and out points, overlaps, pauses and required credits."
+    },
+    "audit-duration": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "sequence-cues"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Recompute net airtime from trims, speech, pauses and overlaps. Test that every cut lies inside the corresponding recording and report remaining seconds."
+    },
+    "review-listening-copy": {
+      "role": "communications-controller",
+      "depends_on": [
+        "sequence-cues",
+        "audit-duration"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the timing receipt and confirm the introduction distinguishes the book's evidence from the producer's interpretation. Keep the running order offline."
+    }
+  }
+}

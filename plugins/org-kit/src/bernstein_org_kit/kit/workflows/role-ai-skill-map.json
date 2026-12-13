@@ -1,0 +1,52 @@
+{
+  "name": "role-ai-skill-map",
+  "brief": {
+    "inputs": "Role charters, approved AI-use rules, task inventory, available training and aggregate workload bands without individual performance data.",
+    "deliverable": "role-skills.csv for the learning lead with each changed task linked to a skill, practice case and human review point.",
+    "blocked_if": "a proposal scores a worker, removes a required human decision or assumes unapproved data use."
+  },
+  "completion_nodes": [
+    "review-task-coverage"
+  ],
+  "nodes": {
+    "decompose-work": {
+      "role": "hr-director",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Break each role into recurring tasks, expected outputs, dependencies and escalation points. Mark responsibilities that stay with an accountable person."
+    },
+    "map-allowed-assistance": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "decompose-work"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map tasks to approved uses, excluded data and mandatory oversight. Name the evidence needed to detect an unreliable result."
+    },
+    "inventory-training": {
+      "role": "learning-designer",
+      "depends_on": [
+        "decompose-work"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Crosswalk existing lessons and practice materials to observable task skills. Mark lecture-only material and uncovered prerequisites."
+    },
+    "design-practice": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "map-allowed-assistance",
+        "inventory-training"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft one fictional practice brief per gap with input, expected output, a plausible error and an escalation cue. Exclude worker records."
+    },
+    "review-task-coverage": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "design-practice"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile changed tasks to training or non-training interventions and verify workload bands. Flag process problems that no lesson can fix."
+    }
+  }
+}

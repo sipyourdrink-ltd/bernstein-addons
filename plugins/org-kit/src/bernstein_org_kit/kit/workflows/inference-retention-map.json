@@ -1,0 +1,50 @@
+{
+  "name": "inference-retention-map",
+  "brief": {
+    "inputs": "A field-only event schema, storage diagram, approved retention schedule and synthetic cache, log, backup and index manifests.",
+    "deliverable": "retention-map.csv for the data owner, mapping each original and derived field to a retention rule and verification method.",
+    "blocked_if": "a derived copy lacks a rule or the retention clock has no defined start event."
+  },
+  "completion_nodes": [
+    "verify-coverage-by-sink"
+  ],
+  "nodes": {
+    "catalog-storage-sinks": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Trace each schema field to caches, derived indexes, logs and backup classes using metadata only."
+    },
+    "extract-clock-definitions": {
+      "role": "legal-compliance",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record the supplied policy reference, start event, period and exceptions for each storage purpose. Flag ambiguous clauses for counsel."
+    },
+    "align-copies-to-rules": {
+      "role": "data-steward",
+      "depends_on": [
+        "catalog-storage-sinks",
+        "extract-clock-definitions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each copy to a purpose, applicable rule, owner and expected expiry using one synthetic timestamp."
+    },
+    "simulate-expiry-proof": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "align-copies-to-rules"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check boundary timestamps before, at and after expiry using mock inventory records. Distinguish absence from confirmed removal."
+    },
+    "verify-coverage-by-sink": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "simulate-expiry-proof"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Count covered and unresolved destinations against the diagram and independently calculate one derived expiry. Keep remediation as a proposal."
+    }
+  }
+}

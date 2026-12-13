@@ -1,0 +1,50 @@
+{
+  "name": "einvoice-rule-regression",
+  "brief": {
+    "inputs": "Synthetic invoices and credit notes, syntax profiles, approved offline validators with pinned old and new rule bundles, change log and expected outcomes.",
+    "deliverable": "validation-delta.json for the invoicing lead with each changed diagnostic linked to fixture, rule, severity and business impact.",
+    "blocked_if": "a rule bundle cannot be identified, a known invalid control passes or a new failure lacks a corresponding rule change."
+  },
+  "completion_nodes": [
+    "verify-controls"
+  ],
+  "nodes": {
+    "catalog-fixtures": {
+      "role": "accounting-analyst",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Label fixture IDs, currencies, decimal scales, tax category codes and expected totals. Include one deliberately imbalanced note."
+    },
+    "pin-validator-matrix": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record syntax bindings, code-list versions and validator hashes for the two offline runs. List unsupported profile combinations."
+    },
+    "compare-diagnostics": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "catalog-fixtures",
+        "pin-validator-matrix"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Run the two preapproved offline validators on identical fixture bytes. Compare rule IDs, paths and severity separately from text changes."
+    },
+    "classify-regressions": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "compare-diagnostics"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map every new or vanished failure to a published change or an unexplained exception. Recompute affected totals under the supplied fixture policy."
+    },
+    "verify-controls": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "classify-regressions"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check positive and negative fixtures for each profile and dispute unexplained passes. Keep deployment and invoice submission outside this review."
+    }
+  }
+}

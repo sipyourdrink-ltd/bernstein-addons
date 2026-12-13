@@ -1,0 +1,44 @@
+{
+  "name": "keyboard-focus-recovery",
+  "brief": {
+    "inputs": "A local UI fixture with focus geometry, recorded keyboard sequence, viewport sizes, dialog states and return targets including a removed trigger.",
+    "deliverable": "focus-path.md for the frontend team, with visible focus evidence and a verified escape and return path for each dialog state.",
+    "blocked_if": "keyboard focus becomes fully obscured, escapes an active modal or cannot return to a meaningful target."
+  },
+  "completion_nodes": [
+    "review-focus-restoration"
+  ],
+  "nodes": {
+    "enumerate-dialog-states": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Specify expected entry, dismissal and return targets, including the case where the triggering item disappears."
+    },
+    "record-keyboard-path": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "enumerate-dialog-states"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Walk forward and backward through the local dialog using only the keyboard. Record focused element, viewport and dismissal result."
+    },
+    "map-occluding-elements": {
+      "role": "tech-automations",
+      "depends_on": [
+        "enumerate-dialog-states"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare focus rectangles with sticky elements at each supplied viewport and capture evidence for clipped or hidden controls."
+    },
+    "review-focus-restoration": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "record-keyboard-path",
+        "map-occluding-elements"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile the keyboard log with visibility evidence and independently repeat the missing-trigger case. Record unresolved manual checks."
+    }
+  }
+}

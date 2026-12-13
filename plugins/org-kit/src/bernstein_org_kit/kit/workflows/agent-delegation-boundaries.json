@@ -1,0 +1,52 @@
+{
+  "name": "agent-delegation-boundaries",
+  "brief": {
+    "inputs": "A synthetic task tree, the owner mandate, scoped resource and action lists, validity windows and one rejected expansion fixture.",
+    "deliverable": "delegation.csv for the workflow owner, with each child scope checked against all ancestor limits.",
+    "blocked_if": "a child broadens an action or resource, outlives its mandate or has no unambiguous path to the root."
+  },
+  "completion_nodes": [
+    "verify-narrowing"
+  ],
+  "nodes": {
+    "index-mandates": {
+      "role": "swarm-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record task ID, parent, permitted operation, resource and expiry for every delegation."
+    },
+    "derive-effective-scope": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "index-mandates"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Intersect resource scopes, action sets and time windows from root to leaf. Flag empty intersections and unlinked nodes."
+    },
+    "reconstruct-task-paths": {
+      "role": "tech-automations",
+      "depends_on": [
+        "index-mandates"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Walk each synthetic leaf back to the root and list missing parents, cycles and duplicate assignments."
+    },
+    "tabulate-exceptions": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "derive-effective-scope",
+        "reconstruct-task-paths"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Pair each requested action with the narrowest applicable mandate and identify the first conflicting edge."
+    },
+    "verify-narrowing": {
+      "role": "technical-supervisor",
+      "depends_on": [
+        "tabulate-exceptions"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute one nested grant and one rejected expansion from the original mandate. Check every leaf appears once."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "onboarding-sandbox-brief",
+  "brief": {
+    "inputs": "Role charter, learning milestones, available offline resources, time budget, approved tool limits and fictional work examples.",
+    "deliverable": "first-week-lab.md for the onboarding lead with a self-contained exercise, answer key and reviewed recovery path.",
+    "blocked_if": "the exercise needs live credentials, customer information or a production change to complete."
+  },
+  "completion_nodes": [
+    "review-lab-scope"
+  ],
+  "nodes": {
+    "define-first-output": {
+      "role": "hr-director",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Identify the smallest useful artifact a new team member should be able to prepare. Define review ownership and work reserved for experienced staff."
+    },
+    "design-synthetic-lab": {
+      "role": "learning-designer",
+      "depends_on": [
+        "define-first-output"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft a bounded exercise with toy inputs, checkpoints, a sample artifact and instructions for recognizing an exception. Separate facilitator notes."
+    },
+    "test-offline-completion": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "design-synthetic-lab"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Attempt the exercise with no external accounts. Record missing prerequisites, check the answer key and confirm the exception can be resolved locally."
+    },
+    "review-learning-access": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "design-synthetic-lab"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check that instructions, diagrams and controls have equivalent text and keyboard routes. Estimate where learners could lose context after a pause."
+    },
+    "review-lab-scope": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "test-offline-completion",
+        "review-learning-access"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify the proposed assignment fits the time budget and that the fallback teaches the same task. Hold unresolved dependencies for the facilitator."
+    }
+  }
+}

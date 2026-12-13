@@ -1,0 +1,52 @@
+{
+  "name": "citation-status-sweep",
+  "brief": {
+    "inputs": "Bibliography with in-text anchors and corresponding manuscript passages, public DOI metadata snapshots, publisher notices, status feed date and editorial policy.",
+    "deliverable": "citation-flags.csv for the research editor with cited versions, update types, affected claims and unresolved identifiers.",
+    "blocked_if": "a disputed identifier is silently matched or a retracted result supports an unqualified central claim."
+  },
+  "completion_nodes": [
+    "review-reference-list"
+  ],
+  "nodes": {
+    "resolve-cited-versions": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Crosswalk each reference to a work and exact version. Retain unresolved identifiers and distinguish preprints, corrections and versions of record."
+    },
+    "trace-notices": {
+      "role": "deep-research",
+      "depends_on": [
+        "resolve-cited-versions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare dated public metadata with publisher notices. Distinguish retraction, correction, concern and reinstatement. Mark absent matches as unknown."
+    },
+    "map-claim-dependence": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "resolve-cited-versions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Link in-text citations to the assertions they support. Separate background mentions and criticism from direct dependence on a result."
+    },
+    "assess-evidence-change": {
+      "role": "rnd",
+      "depends_on": [
+        "trace-notices",
+        "map-claim-dependence"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Identify affected estimates or conclusions using the notice scope. Propose a recheck, a qualification or omission without inferring misconduct."
+    },
+    "review-reference-list": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "assess-evidence-change"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile bibliography and claim counts. Test that a missing feed entry cannot clear a contested notice and that the latest dated status is visible."
+    }
+  }
+}

@@ -73,7 +73,7 @@ def _parser() -> argparse.ArgumentParser:
             "Starter kit preset to install: minimal (6 roles, 3 workflows), "
             "engineering (14 roles, 8 workflows), secops (12 roles, 5 workflows), "
             "product (14 roles, 6 workflows), compliance (19 roles, 6 workflows), "
-            f"or full (36 roles, 16 SOPs, 20 workflows) (default: {DEFAULT_PRESET})."
+            f"or full (all packaged roles, SOPs and workflows) (default: {DEFAULT_PRESET})."
         ),
     )
     s_init.add_argument(
@@ -237,12 +237,17 @@ def _parse_predecessors(raw_items: list[str]) -> dict[str, str]:
         key, val = key.strip(), val.strip()
         if not key or not val:
             raise OrgKitError(f"invalid --predecessor value {item!r}; both stage and sha256 are required")
+        if key in preds:
+            raise OrgKitError(f"duplicate --predecessor for stage {key!r}")
         preds[key] = val
     return preds
 
 
 def _cmd_init(args: argparse.Namespace) -> int:
     res = init_workspace(Path(args.target), preset=args.preset, force=args.force)
+    if res.skipped:
+        print("Existing files preserved. Compare roles.toml, scenarios and templates with a "
+              "fresh initialization before using added workflows.", file=sys.stderr)
     print(
         f"initialized {res.target} (preset={res.preset}): "
         f"{len(res.written)} written, {len(res.skipped)} skipped; "

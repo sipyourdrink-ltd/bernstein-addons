@@ -1,0 +1,42 @@
+{
+  "name": "inbound-delay-impact",
+  "brief": {
+    "inputs": "Dated inbound orders, original and revised arrival ranges, freshness policy, as-of timestamp, receiving calendar, available stock, allocations, lead times and demand commitments.",
+    "deliverable": "shortfall-windows.csv for the planning lead showing first affected dates and uncovered units under both arrival bounds.",
+    "blocked_if": "arrival data is stale under the supplied policy, allocations exceed reported stock or a confirmed commitment becomes uncovered."
+  },
+  "completion_nodes": [
+    "verify-promise-impact"
+  ],
+  "nodes": {
+    "bound-arrivals": {
+      "role": "procurement-analyst",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map each revised delivery interval to the receiving calendar and handling lead time. Preserve original promises and revision timestamps."
+    },
+    "rebuild-available-stock": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Separate physical, reserved and unavailable stock by item and location. Link reserved units to their commitments to prevent double subtraction."
+    },
+    "project-coverage": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "bound-arrivals",
+        "rebuild-available-stock"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Roll inventory by date for early and late arrival cases. Apply existing allocations once and compare deficits with the original plan."
+    },
+    "verify-promise-impact": {
+      "role": "vp-sales",
+      "depends_on": [
+        "project-coverage"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the earliest affected commitments against recorded customer windows. Flag at-risk dates and quantities for manual planning without reallocating goods or notifying customers."
+    }
+  }
+}

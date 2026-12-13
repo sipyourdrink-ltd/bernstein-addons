@@ -1,0 +1,42 @@
+{
+  "name": "release-build-reproducibility",
+  "brief": {
+    "inputs": "A pinned source revision, offline build inputs, toolchain manifests, two isolated build outputs and reproducibility policy.",
+    "deliverable": "build-comparison.md for the release lead, with raw digests, per-member differences and a classification for every unequal byte range.",
+    "blocked_if": "an executable payload differs, a required build input is unpinned or the stated reproducibility target remains unmet."
+  },
+  "completion_nodes": [
+    "verify-reproduction-level"
+  ],
+  "nodes": {
+    "compare-build-inputs": {
+      "role": "release-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Match source IDs, lockfiles, tool versions, platform and build flags. Record differences before inspecting outputs."
+    },
+    "inspect-package-members": {
+      "role": "tech-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List archive paths, modes, timestamps and content digests without executing package contents. Preserve original package hashes."
+    },
+    "separate-metadata-drift": {
+      "role": "rnd",
+      "depends_on": [
+        "compare-build-inputs",
+        "inspect-package-members"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare canonical member lists and raw digests independently. Isolate ordering, timestamps, generated paths and content differences."
+    },
+    "verify-reproduction-level": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "separate-metadata-drift"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute hashes from both outputs and check the conclusion against the specified target. Distinguish payload parity from byte identity."
+    }
+  }
+}

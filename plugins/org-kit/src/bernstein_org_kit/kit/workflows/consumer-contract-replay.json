@@ -1,0 +1,43 @@
+{
+  "name": "consumer-contract-replay",
+  "brief": {
+    "inputs": "Old and candidate response fixtures, offline consumer simulators, versioned contracts, pagination rules, stable IDs and expected terminal pages.",
+    "deliverable": "consumer-impact.json for the API owner, with a behavioral verdict and first divergent response for every consumer.",
+    "blocked_if": "a supported consumer skips a record, repeats a page indefinitely or changes meaning when a default is omitted."
+  },
+  "completion_nodes": [
+    "review-compatibility-impact"
+  ],
+  "nodes": {
+    "list-consumer-assumptions": {
+      "role": "solutions-architect",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map each consumer to ordering assumptions, omitted-field behavior, pagination limits and supported response versions."
+    },
+    "build-edge-responses": {
+      "role": "tech-automations",
+      "depends_on": [
+        "list-consumer-assumptions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Prepare synthetic empty, exact-size and final partial pages. Include null fields, omitted defaults and stable ordering ties."
+    },
+    "replay-consumer-contracts": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "build-edge-responses"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Run bounded offline consumer simulations against both fixture sets. Record ordered IDs, page counts, terminal conditions and decoded defaults."
+    },
+    "review-compatibility-impact": {
+      "role": "release-manager",
+      "depends_on": [
+        "replay-consumer-contracts"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconstruct one complete traversal per consumer and flag the earliest behavior change that requires a migration note."
+    }
+  }
+}

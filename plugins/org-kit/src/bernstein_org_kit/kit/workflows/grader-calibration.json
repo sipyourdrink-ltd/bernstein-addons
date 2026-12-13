@@ -1,0 +1,44 @@
+{
+  "name": "grader-calibration",
+  "brief": {
+    "inputs": "Blinded answer IDs, human reference labels, old and new grader verdicts, versioned rubric and error limits per class.",
+    "deliverable": "grader-delta.csv for the evaluation lead, with matched confusion counts, abstentions and adjudication IDs for changed verdicts.",
+    "blocked_if": "either grader skipped a required class or the new grader exceeds the agreed false-accept limit."
+  },
+  "completion_nodes": [
+    "recalculate-class-errors"
+  ],
+  "nodes": {
+    "partition-reference-labels": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Freeze eligible answer IDs and reference classes. Mark unresolved human labels separately from reference negatives."
+    },
+    "compare-grader-versions": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "partition-reference-labels"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join both grader verdicts to the same reference IDs and count false accepts, false rejects, abstentions and execution failures."
+    },
+    "examine-flipped-verdicts": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "compare-grader-versions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each flipped verdict to the exact rubric clause it invokes and flag ambiguous wording for blind human adjudication."
+    },
+    "recalculate-class-errors": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "compare-grader-versions",
+        "examine-flipped-verdicts"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Rebuild the confusion counts for each class, verify denominators and identify changes that require a hold on the grader update."
+    }
+  }
+}

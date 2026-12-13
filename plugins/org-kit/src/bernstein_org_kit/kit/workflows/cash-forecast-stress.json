@@ -1,0 +1,42 @@
+{
+  "name": "cash-forecast-stress",
+  "brief": {
+    "inputs": "Opening available cash, restricted balances, dated receivables and payables, aggregate payroll, reserve floor and approved delay scenarios.",
+    "deliverable": "cash-weeks.csv for treasury with 13 linked weekly balances per currency and the first reserve shortfall by scenario.",
+    "blocked_if": "opening available cash cannot be tied to source, a flow is counted twice or any scenario crosses its reserve floor."
+  },
+  "completion_nodes": [
+    "verify-rollforward"
+  ],
+  "nodes": {
+    "fix-opening-cash": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Reconcile available and restricted balances at the cutoff by entity and currency. Identify any unsettled transfers."
+    },
+    "bucket-flows": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Bucket committed outflows and expected receipts by week, currency and source ID. Separate overdue, disputed and unconfirmed amounts."
+    },
+    "model-delays": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "fix-opening-cash",
+        "bucket-flows"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Roll cash forward for 13 weeks with the approved delays. Retain receipts pushed past the horizon and list reserve gaps by date."
+    },
+    "verify-rollforward": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "model-delays"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute each closing balance from the prior close and signed flows. Trace the largest delayed receipt across scenarios and flag shortfalls without initiating transfers."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "shipment-document-check",
+  "brief": {
+    "inputs": "Masked commercial invoice, packing list, shipping instructions, transport document, approved route checklist, unit conversions and measurement tolerances.",
+    "deliverable": "shipment-mismatches.csv for the logistics coordinator matching package references, quantities, weights and destinations across documents.",
+    "blocked_if": "shipping instructions conflict with the destination, mandatory documentation is unavailable or package totals cannot be reconciled."
+  },
+  "completion_nodes": [
+    "verify-route-checklist"
+  ],
+  "nodes": {
+    "index-doc-versions": {
+      "role": "legal-assistant",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record each document type, revision, shipment reference, issue date and page locator. Identify superseded copies and missing attachments."
+    },
+    "align-packages": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "index-doc-versions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join package and line IDs across the packing list, invoice and transport record. Retain partial cartons and consolidate only documented bundles."
+    },
+    "recheck-measures": {
+      "role": "bi-automations",
+      "depends_on": [
+        "align-packages"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute carton and unit counts, converted weights and gross versus net differences. Compare each discrepancy with provided tolerances."
+    },
+    "verify-route-checklist": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "align-packages",
+        "recheck-measures"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check origin, destination and document identifiers against the approved route checklist. Flag gaps for a qualified broker without classifying, filing or clearing goods."
+    }
+  }
+}

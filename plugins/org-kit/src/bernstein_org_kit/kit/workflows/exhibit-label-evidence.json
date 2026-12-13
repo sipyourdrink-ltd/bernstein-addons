@@ -1,0 +1,51 @@
+{
+  "name": "exhibit-label-evidence",
+  "brief": {
+    "inputs": "Authorized object records, public catalogue references, approved display restrictions, audience brief, display dimensions and word limit.",
+    "deliverable": "label-draft.md for the exhibition lead with sourced object text, visible uncertainty and a fitting alternate description.",
+    "blocked_if": "a disputed attribution becomes an unqualified fact or a restricted location appears in visitor copy."
+  },
+  "completion_nodes": [
+    "review-visitor-access"
+  ],
+  "nodes": {
+    "trace-custody": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Create a dated object timeline with a source per interval. Separate acquisition, creation, restoration and attribution dates and leave custody gaps visible."
+    },
+    "collect-readings": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Compare public scholarly interpretations, distinguish independent accounts and note whose interpretation remains undocumented."
+    },
+    "flag-restrictions": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "trace-custody"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match sensitive descriptions, locations, credits and display conditions to supplied rules. Route unresolved wording to the collection steward."
+    },
+    "write-label": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "trace-custody",
+        "collect-readings",
+        "flag-restrictions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft a short object label and alternate description. Attribute competing accounts, retain date ranges and attach a line-by-line source key outside the display text."
+    },
+    "review-visitor-access": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "write-label"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check length and legibility at the given display size. Verify descriptive text stands alone and no qualifier disappears in the shortened version."
+    }
+  }
+}

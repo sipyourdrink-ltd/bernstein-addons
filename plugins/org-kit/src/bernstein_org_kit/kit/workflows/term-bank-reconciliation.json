@@ -1,0 +1,52 @@
+{
+  "name": "term-bank-reconciliation",
+  "brief": {
+    "inputs": "Approved glossary versions, concept IDs, source and translated strings, locale owners and an exclusion list for historical names.",
+    "deliverable": "term-changes.csv for the language lead with a decision proposal per concept and an exception list by locale.",
+    "blocked_if": "one preferred term maps to conflicting concepts in context or an immutable citation would be changed."
+  },
+  "completion_nodes": [
+    "review-replacements"
+  ],
+  "nodes": {
+    "bind-concepts": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Identify renamed features, unaffected concepts and dates of use by product version. Distinguish semantic changes from a new display name."
+    },
+    "locate-variants": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "bind-concepts"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Collect inflections, abbreviations, deprecated spellings and ambiguous matches by concept ID, string key and locale."
+    },
+    "isolate-fixed-text": {
+      "role": "heritage-curator",
+      "depends_on": [
+        "bind-concepts"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Mark historical quotations, bibliographic titles and other immutable text by source ID. Document variants that must remain searchable."
+    },
+    "propose-terms": {
+      "role": "localization-editor",
+      "depends_on": [
+        "locate-variants",
+        "isolate-fixed-text"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft preferred terms with context, forbidden substitutions and exceptions. Demonstrate a positive and false-positive example per disputed concept."
+    },
+    "review-replacements": {
+      "role": "communications-controller",
+      "depends_on": [
+        "propose-terms"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check source scope and target examples against exceptions. Highlight collisions and request native-language signoff without editing the production glossary."
+    }
+  }
+}

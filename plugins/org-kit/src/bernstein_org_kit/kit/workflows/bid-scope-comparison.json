@@ -1,0 +1,53 @@
+{
+  "name": "bid-scope-comparison",
+  "brief": {
+    "inputs": "Frozen request and evaluation criteria, masked bids, service horizon, demand bands, cost assumptions and approved currency basis.",
+    "deliverable": "bid-comparison.csv for the sourcing panel with common-scope totals, exclusions and clarification questions per offer.",
+    "blocked_if": "a mandatory requirement is missing, an exclusion is priced at zero without evidence or evaluation criteria changed after intake."
+  },
+  "completion_nodes": [
+    "challenge-comparability"
+  ],
+  "nodes": {
+    "freeze-lots": {
+      "role": "chief-of-staff",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record requested lots, mandatory deliverables, units, service levels and volumes from the issued specification before opening offer details."
+    },
+    "match-bid-lines": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "freeze-lots"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map offer lines to each lot and volume tier. Mark bundled fees, conditional discounts, exclusions and unanswered requirements."
+    },
+    "extract-deviations": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "freeze-lots"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare renewal, liability, minimum commitment and exit language with the request. Cite each deviation by bidder ID and section."
+    },
+    "normalize-costs": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "match-bid-lines",
+        "extract-deviations"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Calculate one-time, recurring, usage and exit totals per demand band in original and approved comparison currency. Leave missing amounts unknown."
+    },
+    "challenge-comparability": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "extract-deviations",
+        "normalize-costs"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute one full lot per bid and check that terms and omissions remain visible alongside cost. Reserve supplier selection for the human panel."
+    }
+  }
+}

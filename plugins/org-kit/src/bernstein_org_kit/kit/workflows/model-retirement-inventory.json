@@ -1,0 +1,50 @@
+{
+  "name": "model-retirement-inventory",
+  "brief": {
+    "inputs": "A dated retirement notice, configuration snapshot, alias definitions, job schedules and run history, candidate alternatives and service owners.",
+    "deliverable": "retirement-register.csv for the platform lead, with one disposition and verification date per affected route.",
+    "blocked_if": "an alias cannot be resolved or a scheduled job lacks an owner before the cutoff."
+  },
+  "completion_nodes": [
+    "recount-exposed-routes"
+  ],
+  "nodes": {
+    "resolve-model-references": {
+      "role": "tech-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Expand aliases, inherited defaults and fallback chains into concrete model IDs with configuration locations."
+    },
+    "list-batch-consumers": {
+      "role": "swarm-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List scheduled and dormant jobs with last execution, next due date and owning team."
+    },
+    "join-retirement-window": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "resolve-model-references",
+        "list-batch-consumers"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join jobs and interactive routes to the retiring IDs. Flag uses on or after the notice cutoff in UTC."
+    },
+    "draft-transition-options": {
+      "role": "rnd",
+      "depends_on": [
+        "join-retirement-window"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Propose a replacement trial, temporary hold or retirement for each use with a parity test and rollback constraint."
+    },
+    "recount-exposed-routes": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "draft-transition-options"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile the register to both input inventories. Trace an indirect fallback and verify that no proposed replacement is marked approved."
+    }
+  }
+}

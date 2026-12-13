@@ -1,0 +1,43 @@
+{
+  "name": "evaluation-transfer-gap",
+  "brief": {
+    "inputs": "Matched synthetic task pairs, fixed outcome rubric, recorded model responses, pair identifiers and the allowed difference in success rates.",
+    "deliverable": "transfer-gap.md for the research lead, with matched outcomes, discordant pairs and a bounded statement of applicability.",
+    "blocked_if": "a pair changes the required result or the observed difference exceeds the predeclared tolerance."
+  },
+  "completion_nodes": [
+    "review-transfer-claim"
+  ],
+  "nodes": {
+    "freeze-pairing-rule": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Define which context cues may vary within a pair and lock the expected result, sample size, exclusions and tolerance."
+    },
+    "blind-and-check-prompts": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "freeze-pairing-rule"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Hide arm names and review both prompts against the same expected task. List extra hints or changed obligations."
+    },
+    "score-paired-outcomes": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "blind-and-check-prompts"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Score the recorded answers while blinded, restore pair labels and count both directions of disagreement and joint outcomes."
+    },
+    "review-transfer-claim": {
+      "role": "rnd",
+      "depends_on": [
+        "score-paired-outcomes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute the signed difference over complete pairs and limit the conclusion to these fixtures. Flag any inference about live users."
+    }
+  }
+}

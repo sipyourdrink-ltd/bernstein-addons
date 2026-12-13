@@ -1,0 +1,43 @@
+{
+  "name": "dataset-impact-lineage",
+  "brief": {
+    "inputs": "Old and new field contracts, column lineage export, conversion rules, job run IDs, report inventory, unaffected control report and responsible teams.",
+    "deliverable": "impact-map.csv for data consumers, with every affected field traced to its first incompatible transformation and report owner.",
+    "blocked_if": "a critical report has an unexplained source gap or mixes two units without conversion."
+  },
+  "completion_nodes": [
+    "verify-impact-boundary"
+  ],
+  "nodes": {
+    "isolate-semantic-delta": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Compare unit, scale, null semantics and effective dates even when the storage type is unchanged."
+    },
+    "enumerate-derived-columns": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "isolate-semantic-delta"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Follow column dependencies from each changed field to materialized outputs. Deduplicate paths and mark unknown transformations."
+    },
+    "recompute-example-metrics": {
+      "role": "bi-automations",
+      "depends_on": [
+        "enumerate-derived-columns"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Apply each documented conversion to synthetic boundary values and compare the resulting report figures with the old definition."
+    },
+    "verify-impact-boundary": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "recompute-example-metrics"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace one affected and one unaffected report backward to source columns. Reconcile the count of reachable reports to the inventory."
+    }
+  }
+}

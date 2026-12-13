@@ -1,0 +1,51 @@
+{
+  "name": "matter-chronology",
+  "brief": {
+    "inputs": "Redacted exhibit manifest, approved redacted exhibit texts, permitted metadata, time-zone register, matter scope and original page locators.",
+    "deliverable": "event-timeline.csv for litigation counsel with source-linked events, disputed intervals and explicit gaps.",
+    "blocked_if": "a timestamp lacks a defensible time basis or a contradiction is hidden by selecting a single account."
+  },
+  "completion_nodes": [
+    "audit-disputes"
+  ],
+  "nodes": {
+    "index-exhibits": {
+      "role": "legal-compliance",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Match exhibit IDs to hashes and pages. Label versions and duplicate copies without modifying the originals."
+    },
+    "extract-event-times": {
+      "role": "legal-assistant",
+      "depends_on": [
+        "index-exhibits"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Capture event time, document creation time and receipt time in separate columns. Preserve original offsets and precision."
+    },
+    "compare-accounts": {
+      "role": "legal-counsel",
+      "depends_on": [
+        "extract-event-times"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Group events by shared reference and subject. Mark firsthand statements, quotations and competing accounts with citation pairs."
+    },
+    "assemble-timeline": {
+      "role": "legal-assistant",
+      "depends_on": [
+        "compare-accounts"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Order supported intervals and retain overlaps. Attach unresolved assertions to both sources without guessing their sequence."
+    },
+    "audit-disputes": {
+      "role": "legal-director",
+      "depends_on": [
+        "assemble-timeline"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace a disputed pair from the timeline to both pages and check every date-only entry for invented precision. Record discrepancies."
+    }
+  }
+}

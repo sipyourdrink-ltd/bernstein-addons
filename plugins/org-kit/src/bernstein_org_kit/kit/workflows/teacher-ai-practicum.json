@@ -1,0 +1,50 @@
+{
+  "name": "teacher-ai-practicum",
+  "brief": {
+    "inputs": "Learning objective, lesson duration, permitted tool policy, teacher-approved reference pack and a fictional AI response.",
+    "deliverable": "practicum.md for the teaching lead with a timed activity, source key, offline alternative and an observable success check.",
+    "blocked_if": "a planted error has no checkable source or the exercise requires learner data or an external account."
+  },
+  "completion_nodes": [
+    "trial-answer-key"
+  ],
+  "nodes": {
+    "define-observable-skill": {
+      "role": "learning-designer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "State what a learner should demonstrate and the evidence required. Reserve time for checking a claim and explaining a correction."
+    },
+    "check-reference-pack": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Check each public reference against its original passage. Label which claims are supported, contradicted or absent and document any disagreement."
+    },
+    "screen-tool-boundaries": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "define-observable-skill"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map proposed learner actions to supplied rules for tool use, disclosure and data handling. Identify a no-account path for the same objective."
+    },
+    "build-activity": {
+      "role": "learning-designer",
+      "depends_on": [
+        "check-reference-pack",
+        "screen-tool-boundaries"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Construct a source-comparison activity around the fictional response. Include one plausible false claim, one uncertainty and a facilitator key with document locations."
+    },
+    "trial-answer-key": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "build-activity"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Attempt the task using only the provided materials. Verify both delivery paths support the same evidence-based correction and fit the declared time budget."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "cycle-count-variance",
+  "brief": {
+    "inputs": "Bin-level stock snapshot, masked count sheets, physical count times, movement log, unit conversions and recount rules.",
+    "deliverable": "count-bridge.csv for inventory control separating timing, conversion and unresolved differences for every counted bin.",
+    "blocked_if": "a bin has conflicting counts, goods moved during an unbounded interval or unexplained differences exceed the recount rule."
+  },
+  "completion_nodes": [
+    "verify-bin-bridge"
+  ],
+  "nodes": {
+    "freeze-count-basis": {
+      "role": "procurement-analyst",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record count start and end by bin, item revision, unit and stock status. Flag duplicate sheets and missing bins."
+    },
+    "roll-stock-to-count": {
+      "role": "bi-automations",
+      "depends_on": [
+        "freeze-count-basis"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Move the snapshot forward or backward to each count time using signed receipts, issues and transfers. Isolate movements during the count."
+    },
+    "normalize-counts": {
+      "role": "bi-automations",
+      "depends_on": [
+        "freeze-count-basis"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Convert cases and loose units with the approved pack size. Preserve damaged, quarantined and available quantities separately."
+    },
+    "derive-recounts": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "roll-stock-to-count",
+        "normalize-counts"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare like-for-like units and quantify timing, conversion and unexplained residuals. Apply the supplied recount threshold without booking adjustments."
+    },
+    "verify-bin-bridge": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "derive-recounts"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace a transfer across both bins and recompute the largest unexplained difference. Flag recount candidates for the inventory owner without altering stock."
+    }
+  }
+}

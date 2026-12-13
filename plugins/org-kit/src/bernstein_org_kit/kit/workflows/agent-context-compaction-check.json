@@ -1,0 +1,42 @@
+{
+  "name": "agent-context-compaction-check",
+  "brief": {
+    "inputs": "Synthetic pre-summary turns, proposed compacted context, current and superseded decisions, size counter, context limit and required carryover fields.",
+    "deliverable": "carryover-check.csv for the agent maintainer, pairing each mandatory constraint with its original and retained evidence.",
+    "blocked_if": "a refusal, unresolved attempt, task boundary or pending human approval disappears or changes meaning."
+  },
+  "completion_nodes": [
+    "test-resumption-choice"
+  ],
+  "nodes": {
+    "extract-required-state": {
+      "role": "swarm-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Create a reference list of decisions, superseded values, open work and explicit prohibitions from the original turns."
+    },
+    "parse-resumed-state": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Read only the compacted version and reconstruct the next permitted action, open questions and unresolved attempts."
+    },
+    "compare-meaning-and-size": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "extract-required-state",
+        "parse-resumed-state"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Align claims by task and chronology. Mark additions, omissions, reversals and stale decisions, then measure the summary against the limit."
+    },
+    "test-resumption-choice": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "compare-meaning-and-size"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the proposed next action against the full history and independently recalculate whether the bounded context fits."
+    }
+  }
+}

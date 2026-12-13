@@ -1,0 +1,42 @@
+{
+  "name": "agent-handoff-compatibility",
+  "brief": {
+    "inputs": "Old and new envelope schemas, offline producer and reader fixtures for both versions, synthetic success, refusal, malformed and partial-result payloads.",
+    "deliverable": "handoff-matrix.json for the orchestration lead, with an observed outcome and preserved decision fields for every version pair.",
+    "blocked_if": "a receiving agent silently drops a refusal, changes the task ID or interprets a partial result as success."
+  },
+  "completion_nodes": [
+    "verify-consumer-outcomes"
+  ],
+  "nodes": {
+    "enumerate-envelope-deltas": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List field, type, default and enum changes with the versions affected in each direction."
+    },
+    "freeze-handoff-invariants": {
+      "role": "swarm-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Define expected task identity, completion state and owner for each synthetic payload."
+    },
+    "exercise-version-pairs": {
+      "role": "tech-automations",
+      "depends_on": [
+        "enumerate-envelope-deltas",
+        "freeze-handoff-invariants"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Round-trip every payload through old and new readers offline. Record rejection reasons and semantic field differences."
+    },
+    "verify-consumer-outcomes": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "exercise-version-pairs"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconstruct the expected matrix size and compare each resulting state with the original invariant, including invalid inputs."
+    }
+  }
+}

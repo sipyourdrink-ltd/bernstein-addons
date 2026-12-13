@@ -1,0 +1,52 @@
+{
+  "name": "service-credit-review",
+  "brief": {
+    "inputs": "Masked service intervals, customer scope, maintenance calendar, signed service levels, claim dates, eligible charges and prior credits.",
+    "deliverable": "service-credit.md for the account owner tracing measured downtime and any candidate credit to exact terms and prior offsets.",
+    "blocked_if": "the measurement window is ambiguous, outage coverage is incomplete or the same interval may already have been credited."
+  },
+  "completion_nodes": [
+    "review-credit-basis"
+  ],
+  "nodes": {
+    "bound-claim": {
+      "role": "vp-sales",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record covered products, claim period, prior case IDs and the customer's stated issue separately from verified events."
+    },
+    "rebuild-availability": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "bound-claim"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Normalize service events to one time zone, merge overlapping intervals and list maintenance intersections. Preserve the raw union."
+    },
+    "map-credit-terms": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "bound-claim"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Capture the defined denominator, exclusions, threshold boundaries, notice conditions, stacking rules and cap with source references."
+    },
+    "estimate-credit": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "rebuild-availability",
+        "map-credit-terms"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply documented exclusions once, calculate the service measure, then reconcile candidate amounts to eligible charges and prior credits."
+    },
+    "review-credit-basis": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "estimate-credit"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute the threshold result and cap from the interval union. Return exceptions for finance and counsel without promising or issuing credits."
+    }
+  }
+}

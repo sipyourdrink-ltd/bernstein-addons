@@ -1,0 +1,51 @@
+{
+  "name": "agent-budget-exhaustion",
+  "brief": {
+    "inputs": "A task DAG, call and token budgets, per-branch ceilings, queue policy, critical outputs, concurrency bound and synthetic usage histories.",
+    "deliverable": "budget-stress.json for the run owner, covering worst-case usage, deferred branches and a bounded stop plan.",
+    "blocked_if": "the critical path alone exceeds the budget or a fan-out admits calls after the remaining allowance reaches zero."
+  },
+  "completion_nodes": [
+    "audit-cutoff-results"
+  ],
+  "nodes": {
+    "classify-essential-branches": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Label required outputs and optional enrichment. Record a useful partial result and its limitations for each early stop."
+    },
+    "price-branch-limits": {
+      "role": "finops-controller",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Calculate maximum call and token consumption per branch from the supplied ceilings, including allowed repeat trials."
+    },
+    "simulate-budget-contention": {
+      "role": "swarm-coordinator",
+      "depends_on": [
+        "classify-essential-branches",
+        "price-branch-limits"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Walk competing dispatch orders with reserved in-flight calls. Record headroom before each simulated admission and stop."
+    },
+    "check-concurrency-extremes": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "simulate-budget-contention"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reconstruct peak outstanding calls and verify that slow completions do not prematurely release capacity."
+    },
+    "audit-cutoff-results": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "simulate-budget-contention",
+        "check-concurrency-extremes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute usage from the synthetic ledger and check both exact-limit and one-over-limit cases against the promised partial result."
+    }
+  }
+}

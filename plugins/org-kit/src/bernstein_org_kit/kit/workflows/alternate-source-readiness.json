@@ -1,0 +1,53 @@
+{
+  "name": "alternate-source-readiness",
+  "brief": {
+    "inputs": "Component specification, approved substitution rules, supplied supplier maps, weekly demand, dated capacity and prior commitments, qualification records and required delivery horizon.",
+    "deliverable": "source-gaps.md for the sourcing lead identifying shared dependencies, qualification gaps and the first uncovered demand interval.",
+    "blocked_if": "a common dependency is unresolved, evidence of qualification has expired or confirmed capacity falls below the stated minimum."
+  },
+  "completion_nodes": [
+    "review-independence"
+  ],
+  "nodes": {
+    "bound-substitution": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Freeze required item revision, approved equivalents, demand profile and allowed sites. Identify attributes that cannot be substituted."
+    },
+    "map-common-inputs": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "bound-substitution"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Trace declared factories, upstream inputs and transport lanes by corporate ID. Mark shared nodes and unknown branches explicitly."
+    },
+    "profile-capacity": {
+      "role": "bi-automations",
+      "depends_on": [
+        "bound-substitution"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Subtract documented prior commitments from dated capacity by site and compare with weekly demand after lead time. Keep unconfirmed volume separate."
+    },
+    "check-qualification": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "bound-substitution"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each supplied qualification record to item revision, site, expiry and named criteria. Log missing coverage without certifying the supplier."
+    },
+    "review-independence": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "map-common-inputs",
+        "profile-capacity",
+        "check-qualification"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace the earliest uncovered interval and challenge the fallback under loss of each shared dependency. List evidence owners without approving a substitution."
+    }
+  }
+}

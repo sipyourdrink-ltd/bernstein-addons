@@ -1,0 +1,50 @@
+{
+  "name": "training-transfer-evaluation",
+  "brief": {
+    "inputs": "Predeclared team-level outcome, aggregate before and after counts, exposure denominators, program dates, comparison series and reporting thresholds.",
+    "deliverable": "training-evaluation.md for the learning committee with normalized outcome rates, limitations and a repeatable follow-up measure.",
+    "blocked_if": "groups fall below the disclosure threshold or the report claims causality from an uncontrolled comparison."
+  },
+  "completion_nodes": [
+    "review-program-options"
+  ],
+  "nodes": {
+    "define-transfer": {
+      "role": "learning-designer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Translate the lesson goal into one observable workflow outcome and a time window. Distinguish the intended behavior from attendance or satisfaction."
+    },
+    "check-cohort-totals": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Reconcile aggregate periods and exposure counts. List suppressed cells, definition changes, missing periods and differences in workload mix."
+    },
+    "estimate-change": {
+      "role": "rnd",
+      "depends_on": [
+        "define-transfer",
+        "check-cohort-totals"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compute rates on comparable denominators and compare movement with the reference series. Document alternate explanations and unavailable uncertainty estimates."
+    },
+    "challenge-result": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "estimate-change"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Recompute the summary from approved totals and test a changed time window as a labelled sensitivity check. Flag conclusions that depend on rounding or exclusions."
+    },
+    "review-program-options": {
+      "role": "hr-director",
+      "depends_on": [
+        "challenge-result"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify the outcome maps to the original learning objective. Frame continue, revise or pause options for the program only and preserve aggregation in the report."
+    }
+  }
+}

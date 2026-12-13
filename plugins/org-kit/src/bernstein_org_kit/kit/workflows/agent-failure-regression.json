@@ -1,0 +1,51 @@
+{
+  "name": "agent-failure-regression",
+  "brief": {
+    "inputs": "Synthetic failing and passing reference traces, approved expected behavior, prompt revisions, an offline replay harness and deterministic tool stubs.",
+    "deliverable": "regression-case.json for the test owner, with a reproducing failure, a passing control and assertions on both the handoff and final answer.",
+    "blocked_if": "the old failure cannot be reproduced or the check depends on an irrelevant exact phrase."
+  },
+  "completion_nodes": [
+    "verify-regression-sensitivity"
+  ],
+  "nodes": {
+    "identify-first-divergence": {
+      "role": "qa-eval-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Compare the reference and failing traces and mark the earliest observable deviation by step and expected action."
+    },
+    "strip-unrelated-context": {
+      "role": "data-steward",
+      "depends_on": [
+        "identify-first-divergence"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Minimize the fixture to synthetic fields needed to preserve that deviation. Record the removed field classes."
+    },
+    "encode-behavior-checks": {
+      "role": "tech-automations",
+      "depends_on": [
+        "strip-unrelated-context"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Define assertions on the intermediate action, payload semantics and final outcome. Use fixed local responses for all dependencies."
+    },
+    "replay-failure-and-control": {
+      "role": "rnd",
+      "depends_on": [
+        "encode-behavior-checks"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Run the case locally against recorded bad and good paths and store the assertion result for each revision."
+    },
+    "verify-regression-sensitivity": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "replay-failure-and-control"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Change only irrelevant wording in the control and confirm it still passes. Check the first meaningful error still fails."
+    }
+  }
+}

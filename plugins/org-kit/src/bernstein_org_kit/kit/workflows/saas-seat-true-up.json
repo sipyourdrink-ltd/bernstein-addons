@@ -1,0 +1,50 @@
+{
+  "name": "saas-seat-true-up",
+  "brief": {
+    "inputs": "Aggregate seat snapshots by product tier, entitlement schedule, billed quantities and amounts, dated unit rates, exclusions, reconciliation dates and renewal quote.",
+    "deliverable": "seat-variance.csv for the license owner linking licensed, measured, billed and quoted quantities to each tier's measurement rule.",
+    "blocked_if": "a tier lacks a counting rule, snapshots miss part of the measurement period or a discrepancy remains unexplained."
+  },
+  "completion_nodes": [
+    "review-seat-window"
+  ],
+  "nodes": {
+    "capture-seat-basis": {
+      "role": "legal-contracts",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record per-tier measurement dates, peak or average rules, excluded classes and true-up terms from the signed schedule."
+    },
+    "profile-seat-snapshots": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Check snapshot coverage and aggregate counts by tier, status and date. Exclude user names and preserve inactive seat totals."
+    },
+    "rebuild-chargeable-count": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "capture-seat-basis",
+        "profile-seat-snapshots"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the specified measurement rule to eligible counts. Reconcile entitlements, overages and migrations between tiers."
+    },
+    "price-difference": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "rebuild-chargeable-count"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Bridge observed overages to billed amounts and the proposed quote at the correct unit rates. Separate seat growth from price changes."
+    },
+    "review-seat-window": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "price-difference"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recalculate the peak or average independently for the largest variance. Flag disputed units without changing assignments or renewing the plan."
+    }
+  }
+}

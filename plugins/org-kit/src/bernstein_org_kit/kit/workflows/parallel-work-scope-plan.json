@@ -1,0 +1,51 @@
+{
+  "name": "parallel-work-scope-plan",
+  "brief": {
+    "inputs": "A fixed revision, requested changes, read and write scopes, file ownership, generated-file dependencies and a concurrency ceiling.",
+    "deliverable": "work-partitions.json for the engineering lead, with single-writer scopes, integration order and a coverage check per request.",
+    "blocked_if": "two simultaneous writers share an output or a generated artifact has no responsible producer."
+  },
+  "completion_nodes": [
+    "review-request-coverage"
+  ],
+  "nodes": {
+    "outline-change-footprints": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map each requested change to source paths, generated outputs and required consumer updates on the fixed revision."
+    },
+    "derive-conflict-edges": {
+      "role": "tech-automations",
+      "depends_on": [
+        "outline-change-footprints"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Intersect write scopes and generator outputs. Separate true conflicts from shared read-only dependencies."
+    },
+    "schedule-independent-batches": {
+      "role": "swarm-coordinator",
+      "depends_on": [
+        "derive-conflict-edges"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Group disjoint changes up to the declared ceiling. Order conflicting writers and reserve an integration step for shared fixtures."
+    },
+    "simulate-batch-completion": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "schedule-independent-batches"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Walk each proposed batch in both member orders and check that no result depends on an uncommitted sibling change."
+    },
+    "review-request-coverage": {
+      "role": "technical-supervisor",
+      "depends_on": [
+        "simulate-batch-completion"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile all requested edits to the partition list and verify an explicit integration owner for every conflict edge."
+    }
+  }
+}

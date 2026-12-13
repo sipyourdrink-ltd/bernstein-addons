@@ -1,0 +1,52 @@
+{
+  "name": "canary-rollback-decision",
+  "brief": {
+    "inputs": "Recorded canary and control counts, regional latency histograms, traffic mix, matched windows, minimum volumes, error budgets, stop rules and current and prior release IDs.",
+    "deliverable": "canary-decision.md for the release owner, showing per-region evidence and a draft hold, continue or rollback recommendation.",
+    "blocked_if": "sample volume is insufficient, cohorts are incomparable or an exceeded threshold has no explicit hold or rollback recommendation."
+  },
+  "completion_nodes": [
+    "challenge-global-conclusion"
+  ],
+  "nodes": {
+    "freeze-rollout-criteria": {
+      "role": "release-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record control and candidate revisions, decision windows, required regions, minimum volume and stop rules."
+    },
+    "calculate-error-budget-impact": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "freeze-rollout-criteria"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Recompute request-weighted error rates and budget consumption per region from counts. Mark gaps in observation."
+    },
+    "check-comparable-traffic": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "freeze-rollout-criteria"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare traffic mix and latency distributions within matched cohorts. Flag sparse regions and avoid averaging percentiles."
+    },
+    "draft-rollout-disposition": {
+      "role": "technical-supervisor",
+      "depends_on": [
+        "calculate-error-budget-impact",
+        "check-comparable-traffic"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each threshold to a recommendation and identify the rollback target and human decision point. Do not change traffic."
+    },
+    "challenge-global-conclusion": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "draft-rollout-disposition"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check each region against its own stop rule and verify the aggregate recommendation preserves a local failure."
+    }
+  }
+}

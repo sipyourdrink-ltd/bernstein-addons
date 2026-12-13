@@ -1,0 +1,44 @@
+{
+  "name": "assistive-status-feedback",
+  "brief": {
+    "inputs": "Synthetic streaming states, expected status text, local accessibility tree snapshots, focus traces and human-provided assistive technology transcripts.",
+    "deliverable": "status-evidence.md for the product lead, matching each meaningful transition to its announcement, timing and focus behavior.",
+    "blocked_if": "a terminal state goes unannounced, an update steals focus or a required human transcript is missing."
+  },
+  "completion_nodes": [
+    "verify-notice-quality"
+  ],
+  "nodes": {
+    "define-meaningful-events": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Separate progress, partial output, completion, failure and cancellation. Specify which transitions require notice and which can be grouped."
+    },
+    "map-accessible-updates": {
+      "role": "tech-automations",
+      "depends_on": [
+        "define-meaningful-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Locate each status element and record its role, accessible text, update order and focus target in the supplied snapshots."
+    },
+    "align-listener-transcripts": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "define-meaningful-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Align observed announcements to synthetic events by time and platform. Mark silence, repeated fragments and interruptions separately."
+    },
+    "verify-notice-quality": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "map-accessible-updates",
+        "align-listener-transcripts"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the cancellation and failure paths against the transcripts. Distinguish observed speech from semantics inferred from the tree."
+    }
+  }
+}

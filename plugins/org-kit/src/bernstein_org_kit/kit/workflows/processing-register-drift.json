@@ -1,0 +1,42 @@
+{
+  "name": "processing-register-drift",
+  "brief": {
+    "inputs": "Previous and current catalog snapshots, processing register, approved exceptions, business purpose keys and retention schedule.",
+    "deliverable": "register-gaps.csv for the records owner with every live pipeline matched, excluded by evidence or flagged for review.",
+    "blocked_if": "a live flow lacks a purpose or an exception expired before the snapshot date."
+  },
+  "completion_nodes": [
+    "sample-edges"
+  ],
+  "nodes": {
+    "enumerate-live-flows": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List active pipeline IDs, category-level sources, consumers and storage lifetimes. Identify replacement IDs without reading records."
+    },
+    "index-declarations": {
+      "role": "legal-assistant",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index register versions, purpose identifiers, stated recipients, retention references and exception expiry dates."
+    },
+    "reconcile-register": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "enumerate-live-flows",
+        "index-declarations"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Perform a two-way comparison. Distinguish renamed, newly active, retired and unmatched flows from retention or recipient changes."
+    },
+    "sample-edges": {
+      "role": "legal-director",
+      "depends_on": [
+        "reconcile-register"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recheck the oldest exception and each unmatched flow against dated snapshots. Mark any updates as proposals for the register owner."
+    }
+  }
+}

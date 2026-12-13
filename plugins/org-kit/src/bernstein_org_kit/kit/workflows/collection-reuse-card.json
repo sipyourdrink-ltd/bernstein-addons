@@ -1,0 +1,50 @@
+{
+  "name": "collection-reuse-card",
+  "brief": {
+    "inputs": "Permitted item metadata, selection criteria, transformation log, rights and community restrictions, proposed uses and exclusions.",
+    "deliverable": "reuse-card.md for the collection steward with traceable inclusion counts, scope and explicit use exclusions.",
+    "blocked_if": "a derivative has lost its source identifier or a proposed use conflicts with recorded restrictions."
+  },
+  "completion_nodes": [
+    "review-ai-limits"
+  ],
+  "nodes": {
+    "profile-coverage": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Tabulate items by period, language, medium and source collection. Describe selection effects and whose material is absent without inferring personal attributes."
+    },
+    "map-transforms": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Trace each derivative to an input ID and transformation version. Reconcile dropped, duplicated, split and merged records."
+    },
+    "check-reuse-scope": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "profile-coverage"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare proposed use cases with supplied rights evidence and cultural restrictions per subset. Mark unclear permissions for the steward and counsel."
+    },
+    "assemble-card": {
+      "role": "heritage-curator",
+      "depends_on": [
+        "map-transforms",
+        "check-reuse-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Describe source coverage, transformation history, known errors, excluded subsets and a way to request corrections. Keep the proposal separate from the collection."
+    },
+    "review-ai-limits": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "assemble-card"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Test a proposed retrieval use and a training use against the documented scope independently. Check retained counts and flag any unsupported generalization."
+    }
+  }
+}

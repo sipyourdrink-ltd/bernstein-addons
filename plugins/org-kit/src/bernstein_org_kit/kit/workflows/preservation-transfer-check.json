@@ -1,0 +1,42 @@
+{
+  "name": "preservation-transfer-check",
+  "brief": {
+    "inputs": "Read-only source inventory, expected checksums and algorithms, isolated delivery copy, transfer log and documented exceptions.",
+    "deliverable": "fixity-report.csv for the preservation officer reconciling expected and received objects and package counts.",
+    "blocked_if": "an expected digest differs, a path is ambiguous or an unlisted object remains unexplained."
+  },
+  "completion_nodes": [
+    "review-custody"
+  ],
+  "nodes": {
+    "inventory-transfer": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Capture accession ID, source path, expected size, declared algorithm and package membership. Preserve original path spelling and declared exceptions."
+    },
+    "calculate-fixity": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "On the isolated copy enumerate regular files without following links or executing contents. Record byte counts and hashes using the approved algorithms."
+    },
+    "reconcile-objects": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "inventory-transfer",
+        "calculate-fixity"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join by package and path. List missing, unexpected, duplicate, case-colliding, unreadable and changed objects separately. Recompute package totals."
+    },
+    "review-custody": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "reconcile-objects"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare discrepancies to the transfer log and verify each exception has an owner and next check. Distinguish byte integrity from renderability and defer custody acceptance."
+    }
+  }
+}

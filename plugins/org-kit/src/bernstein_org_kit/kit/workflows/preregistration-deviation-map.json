@@ -1,0 +1,42 @@
+{
+  "name": "preregistration-deviation-map",
+  "brief": {
+    "inputs": "Timestamped public protocol, dated amendments, published methods and results, outcome dictionary and analysis cutoff.",
+    "deliverable": "deviation-map.csv for the study editor with predeclared, amended, missing and exploratory analyses separately accounted for.",
+    "blocked_if": "an amendment is treated as prior without timing evidence or a reported primary outcome cannot be traced."
+  },
+  "completion_nodes": [
+    "review-differences"
+  ],
+  "nodes": {
+    "freeze-commitments": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract registered endpoints, time windows, populations, exclusions and planned comparisons with section locators. Identify amendments and their dates."
+    },
+    "inventory-results": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record the reported endpoints, models, exclusions and time windows independently of the registry. Preserve null findings and missing comparisons."
+    },
+    "align-outcomes": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "freeze-commitments",
+        "inventory-results"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match outcomes by construct, unit, window and population. Flag changed definitions, ambiguous synonyms and unmatched entries in either direction."
+    },
+    "review-differences": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "align-outcomes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check each proposed difference against both passages. Separate documented amendments from unexplained discrepancies and prepare neutral questions for the investigator."
+    }
+  }
+}

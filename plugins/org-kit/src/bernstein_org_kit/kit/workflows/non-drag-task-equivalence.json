@@ -1,0 +1,44 @@
+{
+  "name": "non-drag-task-equivalence",
+  "brief": {
+    "inputs": "A local board fixture, supported movement and undo rules, alternate pointer controls and expected card order after each move.",
+    "deliverable": "move-parity.csv for the interaction designer, comparing final order, feedback and undo behavior across drag and non-drag paths.",
+    "blocked_if": "an operation in scope requires dragging or its alternate control changes a different card or destination."
+  },
+  "completion_nodes": [
+    "compare-board-invariants"
+  ],
+  "nodes": {
+    "specify-move-outcomes": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List valid moves across and within columns, invalid destinations, undo behavior and the expected final order per case."
+    },
+    "capture-drag-baseline": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "specify-move-outcomes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Record the resulting card IDs, destination, position and undo state for each supported drag operation on synthetic boards."
+    },
+    "exercise-pointer-alternative": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "specify-move-outcomes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Repeat the same moves through single-pointer controls without dragging. Record labels, feedback, reachability and blocked states."
+    },
+    "compare-board-invariants": {
+      "role": "rnd",
+      "depends_on": [
+        "capture-drag-baseline",
+        "exercise-pointer-alternative"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare ordered IDs and undo results on matched cases. Verify no card is lost or duplicated and list unsupported movements explicitly."
+    }
+  }
+}

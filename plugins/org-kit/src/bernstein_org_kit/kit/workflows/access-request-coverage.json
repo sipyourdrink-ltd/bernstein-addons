@@ -1,0 +1,52 @@
+{
+  "name": "access-request-coverage",
+  "brief": {
+    "inputs": "Masked case ID, verified authority status, scope and deadline from privacy counsel, system inventory, aggregate search receipts, masked response and withholding manifests and redaction log.",
+    "deliverable": "search-coverage.csv for the privacy officer matching each scoped store to a search receipt or named exception.",
+    "blocked_if": "authority is unresolved, any scoped store lacks a receipt or third-party information remains uncleared."
+  },
+  "completion_nodes": [
+    "test-omissions"
+  ],
+  "nodes": {
+    "bound-request": {
+      "role": "legal-assistant",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record the case reference, supplied authority check, time range and deadline. Exclude identity documents and record contents."
+    },
+    "trace-searches": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "bound-request"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match active, archived and retired systems to receipt IDs, search intervals and counts. Separate zero results from searches never run."
+    },
+    "check-redactions": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "bound-request"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each redaction category to a review reference. List unresolved third-party interests and pending human decisions by ID only."
+    },
+    "reconcile-coverage": {
+      "role": "legal-counsel",
+      "depends_on": [
+        "trace-searches",
+        "check-redactions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare receipt counts with response and withholding manifests. Explain duplicates and partial coverage using masked references."
+    },
+    "test-omissions": {
+      "role": "legal-director",
+      "depends_on": [
+        "reconcile-coverage"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify a zero-hit store and a redaction exception where present. Account for all scoped systems and flag deadline risk without releasing records."
+    }
+  }
+}

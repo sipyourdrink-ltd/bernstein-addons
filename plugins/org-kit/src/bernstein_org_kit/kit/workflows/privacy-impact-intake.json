@@ -1,0 +1,52 @@
+{
+  "name": "privacy-impact-intake",
+  "brief": {
+    "inputs": "Feature brief, approved purpose inventory, category-level flow diagram, risk rubric, proposed safeguards and test evidence.",
+    "deliverable": "impact-intake.md for the privacy officer with every new purpose linked to alternatives, harms and residual questions.",
+    "blocked_if": "a secondary purpose has no owner or a claimed safeguard lacks an evidence reference."
+  },
+  "completion_nodes": [
+    "challenge-necessity"
+  ],
+  "nodes": {
+    "separate-purposes": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Compare current and proposed uses. Record affected groups, field categories and a reduced-data alternative for each new purpose."
+    },
+    "map-new-flows": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "separate-purposes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Trace new collection, storage, recipients and retention at the category level. Flag derived fields and onward copies."
+    },
+    "identify-impacts": {
+      "role": "legal-counsel",
+      "depends_on": [
+        "separate-purposes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the supplied rubric to potential harms and contestability gaps. Distinguish observed effects from hypothetical outcomes."
+    },
+    "tie-safeguards": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "map-new-flows",
+        "identify-impacts"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Pair each impact with a flow, control owner, dated test and residual uncertainty. Mark untested mitigations as proposed."
+    },
+    "challenge-necessity": {
+      "role": "legal-director",
+      "depends_on": [
+        "tie-safeguards"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare each new use with its lower-data alternative. Flag unsupported necessity claims and leave the assessment decision to human reviewers."
+    }
+  }
+}

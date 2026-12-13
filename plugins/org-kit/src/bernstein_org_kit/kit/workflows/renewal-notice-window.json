@@ -1,0 +1,43 @@
+{
+  "name": "renewal-notice-window",
+  "brief": {
+    "inputs": "Executed agreement and extensions, human-confirmed date conventions, holiday calendar, time zone, as-of timestamp, delivery lead time and internal review lead time.",
+    "deliverable": "notice-calendar.csv for the contract owner with a reproducible internal decision date and cited delivery conditions.",
+    "blocked_if": "receipt and dispatch rules conflict, the applicable calendar is unknown or the calculated review window has elapsed."
+  },
+  "completion_nodes": [
+    "test-boundaries"
+  ],
+  "nodes": {
+    "capture-terms": {
+      "role": "legal-assistant",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract term end, renewal length, notice bounds and designated channels with page references. Record the calendar version."
+    },
+    "map-notice-clocks": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "capture-terms"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Record each start event, day basis, boundary convention and delivery condition exactly as supplied. Identify superseding extensions."
+    },
+    "work-backward": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "map-notice-clocks"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Derive candidate earliest and latest dates under those conventions, reserving delivery and review time. Mark each assumption."
+    },
+    "test-boundaries": {
+      "role": "legal-counsel",
+      "depends_on": [
+        "work-backward"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the days immediately inside and outside the proposed window and any intervening holiday. Leave delivery and interpretation to counsel."
+    }
+  }
+}

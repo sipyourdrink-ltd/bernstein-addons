@@ -1,0 +1,52 @@
+{
+  "name": "consultation-response-map",
+  "brief": {
+    "inputs": "Approved de-identified submission excerpts with stable IDs, question set, coding guide, exclusion rules and release threshold.",
+    "deliverable": "response-map.csv for a public analyst with source offsets, questions, dissent and an explicit human review column.",
+    "blocked_if": "a mapped passage cannot be found at its stated offset or a small group could be identified in the proposed summary."
+  },
+  "completion_nodes": [
+    "review-disclosure"
+  ],
+  "nodes": {
+    "freeze-question-set": {
+      "role": "chief-of-staff",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Version the question IDs and definitions. Record the handling of multipart answers, repeated campaigns and material outside scope."
+    },
+    "align-answer-spans": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "freeze-question-set"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each eligible passage to zero or more questions using source ID and start and end offsets. Keep ambiguous and off-topic spans visible."
+    },
+    "validate-extraction": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "align-answer-spans"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reconstruct each span from the original redacted source and confirm exact equality. Flag boundary errors, hallucinated text and duplicated assignments."
+    },
+    "retain-minority-views": {
+      "role": "rnd",
+      "depends_on": [
+        "align-answer-spans"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare candidate themes against contrary passages and uncoded text. Keep minority arguments distinct and avoid treating submissions as a representative poll."
+    },
+    "review-disclosure": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "validate-extraction",
+        "retain-minority-views"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check suppression and disclosure rules for the review copy. Require analyst accept, amend or reject fields and hold any identifying fragments."
+    }
+  }
+}

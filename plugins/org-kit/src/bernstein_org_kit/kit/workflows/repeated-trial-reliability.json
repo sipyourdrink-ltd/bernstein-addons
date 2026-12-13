@@ -1,0 +1,43 @@
+{
+  "name": "repeated-trial-reliability",
+  "brief": {
+    "inputs": "A fixed case list, predetermined trial count k, completed synthetic trial records, failure policy and reliability floor.",
+    "deliverable": "trial-reliability.csv for the model owner, with case counts, any-success and all-success rates and the agreed decision metric.",
+    "blocked_if": "a required trial is missing, attempts were selectively rerun or the declared reliability floor is missed."
+  },
+  "completion_nodes": [
+    "check-reliability-ordering"
+  ],
+  "nodes": {
+    "freeze-trial-denominators": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record eligible cases, k, the acceptance metric and handling of timeouts before inspecting any result."
+    },
+    "validate-attempt-multiplicity": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "freeze-trial-denominators"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Group by case and unique attempt ID. Identify missing slots, repeated IDs and records outside the fixed trial budget."
+    },
+    "score-any-and-all": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "validate-attempt-multiplicity"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "For each complete case record whether at least one and whether all k attempts passed. Aggregate both over the same cases."
+    },
+    "check-reliability-ordering": {
+      "role": "rnd",
+      "depends_on": [
+        "score-any-and-all"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconstruct a mixed case from trial IDs. Verify all-success never exceeds any-success and that both coincide at k equal to one."
+    }
+  }
+}

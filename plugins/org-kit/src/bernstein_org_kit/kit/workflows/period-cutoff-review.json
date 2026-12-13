@@ -1,0 +1,52 @@
+{
+  "name": "period-cutoff-review",
+  "brief": {
+    "inputs": "Close calendar, approved recognition policy, service evidence, invoice register, prior accruals and reversal history.",
+    "deliverable": "cutoff-workpaper.csv for the close lead tracing each boundary item to service dates, evidence and prior accrual status.",
+    "blocked_if": "service dates conflict, allocation rules are missing or an item is covered by both an invoice and an unreversed accrual."
+  },
+  "completion_nodes": [
+    "recheck-boundary"
+  ],
+  "nodes": {
+    "select-boundary-items": {
+      "role": "accounting-analyst",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Select records inside the supplied cutoff window plus open prior accruals. Retain source counts and totals by currency."
+    },
+    "locate-performance": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "select-boundary-items"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match each line to delivery acceptance or a service interval. Distinguish invoice date from evidence of performance."
+    },
+    "trace-prior-accruals": {
+      "role": "bi-automations",
+      "depends_on": [
+        "select-boundary-items"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Follow prior accruals to reversal and invoice references. Mark partial coverage and rows without a clearing event."
+    },
+    "calculate-cutoff": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "locate-performance",
+        "trace-prior-accruals"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the supplied period split to documented service intervals. Separate already recorded amounts, proposed differences and unsupported lines."
+    },
+    "recheck-boundary": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "calculate-cutoff"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute an interval spanning two periods and test each duplicate warning. Route proposed adjustments to the human controller without posting."
+    }
+  }
+}

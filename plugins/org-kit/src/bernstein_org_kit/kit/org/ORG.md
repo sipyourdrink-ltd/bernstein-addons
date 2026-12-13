@@ -20,9 +20,14 @@ The kit runs on Bernstein, the open-source engine that schedules tasks, tracks a
 owner
 ├── ceo
 │   ├── ai-governance-officer
+│   │   ├── data-steward
+│   │   └── model-evaluation-scientist
 │   ├── chief-of-staff
 │   ├── communications-controller
+│   │   ├── localization-editor
+│   │   └── newsroom-editor
 │   ├── deep-research
+│   │   └── heritage-curator
 │   ├── vp-product
 │   │   ├── product-manager
 │   │   └── ux-design-reviewer
@@ -43,6 +48,8 @@ owner
 │   │   └── technical-duty
 │   └── upstream
 ├── cfo-finance
+│   ├── accounting-analyst
+│   ├── procurement-analyst
 │   ├── bi-automations
 │   └── finops-controller
 ├── legal-director
@@ -53,6 +60,7 @@ owner
 ├── vp-sales
 │   └── solutions-architect
 ├── hr-director
+│   └── learning-designer
 └── advisor
 ```
 
@@ -98,8 +106,16 @@ The owner is the human operator. The owner is the root of the tree and the final
 | legal-compliance | Legal Compliance Reviewer | legal | legal-director |
 | legal-assistant | Legal Assistant | legal | legal-director |
 | solutions-architect | Solutions Architect and Customer Escalations | sales | vp-sales |
+| accounting-analyst | Accounting and Reconciliation Analyst | finance | cfo-finance |
+| data-steward | Data Steward | data | ai-governance-officer |
+| heritage-curator | Heritage Collections Curator | heritage | deep-research |
+| learning-designer | Learning Designer | education | hr-director |
+| localization-editor | Localization Editor | localization | communications-controller |
+| model-evaluation-scientist | Model Evaluation Scientist | research | ai-governance-officer |
+| newsroom-editor | Newsroom Editor | editorial | communications-controller |
+| procurement-analyst | Procurement and Supply Chain Analyst | procurement | cfo-finance |
 
-Span check: owner has 7 reports. cto-tech has 7. ceo has 6. technical-supervisor has 5. legal-director has 4. vp-product has 2. security-review has 2. cfo-finance has 2. vp-sales has 1. No role exceeds 7.
+The catalog test checks that no manager exceeds seven direct reports.
 
 ## Span of control and unity of command
 

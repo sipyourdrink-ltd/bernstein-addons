@@ -1,0 +1,52 @@
+{
+  "name": "model-route-quality-frontier",
+  "brief": {
+    "inputs": "Matched offline trial exports by model and task class, versioned cost units, latency caps, quality floors and minimum sample sizes.",
+    "deliverable": "routing-options.csv for the platform owner, showing eligible routes, cost per accepted outcome and a fallback for each supported class.",
+    "blocked_if": "a selected route misses a class threshold, hides failures in its cost basis or lacks an eligible fallback."
+  },
+  "completion_nodes": [
+    "verify-route-exceptions"
+  ],
+  "nodes": {
+    "lock-class-constraints": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Define mandatory skills, latency percentile, quality floor and minimum complete cases for each task class."
+    },
+    "count-paired-outcomes": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "lock-class-constraints"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match the same task IDs across models and tabulate successes, errors and latency at the specified percentile by class."
+    },
+    "attribute-total-cost": {
+      "role": "finops-controller",
+      "depends_on": [
+        "lock-class-constraints"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Normalize supplied charges to one unit and include failed calls and repetitions in the class total."
+    },
+    "rank-feasible-routes": {
+      "role": "swarm-coordinator",
+      "depends_on": [
+        "count-paired-outcomes",
+        "attribute-total-cost"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Exclude routes failing constraints before ranking total cost per accepted outcome. Mark zero-success and undersampled rows ineligible."
+    },
+    "verify-route-exceptions": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "rank-feasible-routes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reproduce a cutoff decision, inspect the fallback for each supported class and confirm that no live routing configuration changed."
+    }
+  }
+}

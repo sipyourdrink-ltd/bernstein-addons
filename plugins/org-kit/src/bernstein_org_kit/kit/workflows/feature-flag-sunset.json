@@ -1,0 +1,50 @@
+{
+  "name": "feature-flag-sunset",
+  "brief": {
+    "inputs": "A flag snapshot, rollout history, read-site inventory, supported client fixtures, fallback defaults and the experiment decision record.",
+    "deliverable": "flag-sunset.md for the feature owner, listing dependency order, retained behavior and rollback checkpoints before proposed removal.",
+    "blocked_if": "an active version requires a different default or the rollback path depends on a switch scheduled for removal."
+  },
+  "completion_nodes": [
+    "review-fallback-continuity"
+  ],
+  "nodes": {
+    "identify-intended-variant": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract the chosen experience, remaining exceptions and end date from the decision record."
+    },
+    "trace-flag-readers": {
+      "role": "tech-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map each read site, implicit default, nested flag and supported client version from the supplied snapshot."
+    },
+    "simulate-missing-flag": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "identify-intended-variant",
+        "trace-flag-readers"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Evaluate synthetic clients with the flag present and absent, including offline startup. Compare observed behavior with the chosen variant."
+    },
+    "stage-removal-plan": {
+      "role": "release-manager",
+      "depends_on": [
+        "simulate-missing-flag"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Order proposed reader and configuration cleanup by version support. Specify a rollback checkpoint before each irreversible step."
+    },
+    "review-fallback-continuity": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "stage-removal-plan"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace the oldest supported client through the plan and verify recovery remains possible at every checkpoint without changing live flags."
+    }
+  }
+}

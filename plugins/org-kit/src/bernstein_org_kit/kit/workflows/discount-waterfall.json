@@ -1,0 +1,43 @@
+{
+  "name": "discount-waterfall",
+  "brief": {
+    "inputs": "Dated catalog, proposed order lines, discount stacking policy, term schedule, approved cost basis and authority thresholds.",
+    "deliverable": "deal-waterfall.csv for the deal desk tracing list-to-net changes and exception owners for each product and period.",
+    "blocked_if": "concessions lack an application order, required cost data is missing or a threshold is crossed without documented review."
+  },
+  "completion_nodes": [
+    "verify-deal-floor"
+  ],
+  "nodes": {
+    "catalog-concessions": {
+      "role": "vp-sales",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map proposed SKUs to list prices, terms, volumes and concession IDs. Separate conditional rebates from guaranteed discounts."
+    },
+    "check-stacking": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "catalog-concessions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Identify mutually exclusive terms and timing conditions in the supplied playbook. Cite exceptions requiring individual review."
+    },
+    "calculate-list-to-net": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "check-stacking"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply each allowed concession in sequence. Spread free periods over the stated term and display net units, amounts and contribution before overhead."
+    },
+    "verify-deal-floor": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "calculate-list-to-net"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute a line with stacked concessions and compare against the approved authority matrix. Flag exceptions without setting or quoting prices."
+    }
+  }
+}

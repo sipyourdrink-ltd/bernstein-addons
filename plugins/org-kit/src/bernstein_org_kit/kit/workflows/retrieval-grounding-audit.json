@@ -1,0 +1,52 @@
+{
+  "name": "retrieval-grounding-audit",
+  "brief": {
+    "inputs": "A versioned public document snapshot, synthetic answerable and unanswerable questions, ranked results, retrieval cutoff, answers and reference passages.",
+    "deliverable": "grounding-ledger.csv for the search lead, distinguishing retrieval misses, unsupported statements, invalid citations and correct abstentions.",
+    "blocked_if": "a material claim has no supporting passage or an unanswerable case is answered as fact."
+  },
+  "completion_nodes": [
+    "inspect-unanswerable-cases"
+  ],
+  "nodes": {
+    "locate-reference-passages": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "For each answerable question locate the supporting document version and passage range. Tag questions with no answer in scope."
+    },
+    "measure-retrieval-coverage": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "locate-reference-passages"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check whether supporting passages appear in the supplied top results at the fixed cutoff. Record rank and version mismatches."
+    },
+    "link-claims-to-evidence": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "locate-reference-passages"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Split each answer into atomic assertions and label quoted support, inference, contradiction and missing evidence with passage IDs."
+    },
+    "separate-failure-causes": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "measure-retrieval-coverage",
+        "link-claims-to-evidence"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Build a matrix of retrieval success versus answer support. Keep missing citations distinct from absent evidence."
+    },
+    "inspect-unanswerable-cases": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "separate-failure-causes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Independently trace one case per observed failure class and verify that abstention is scored against the reference answerability label."
+    }
+  }
+}

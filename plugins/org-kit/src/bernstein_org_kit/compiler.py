@@ -6,6 +6,7 @@ import hashlib
 import heapq
 import json
 import re
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -36,14 +37,42 @@ def _validate_id(value: Any, label: str) -> str:
     return value
 
 
-def _validate_workflow(data: Any) -> tuple[str, dict[str, dict[str, Any]], list[str]]:
+def _require_text(value: Any, label: str) -> str:
+    if not isinstance(value, str) or not value.strip() or len(value) > 2000:
+        raise CompileError(f"{label} must be non-blank text of at most 2000 characters")
+    if "\x00" in value or re.search(r"[\ud800-\udfff]", value):
+        raise CompileError(f"{label} must be valid UTF-8 text without NUL")
+    return value
+
+
+def checked_plan(plan: Mapping[str, Any]) -> dict[str, Any]:
+    """Detect stale supplied plans. This integrity check is not authentication."""
+    copied = dict(plan)
+    digest = copied.pop("plan_hash", None)
+    if digest != _sha256_json(copied):
+        raise CompileError("compiled plan hash mismatch, recompile the workflow")
+    return {**copied, "plan_hash": digest}
+
+
+def _validate_workflow(
+    data: Any,
+) -> tuple[str, dict[str, dict[str, Any]], list[str], dict[str, str] | None]:
     if not isinstance(data, dict):
         raise CompileError("workflow must be a JSON object")
-    extra_top = set(data) - {"name", "nodes", "completion_nodes"}
+    extra_top = set(data) - {"name", "nodes", "completion_nodes", "brief"}
     if extra_top:
         raise CompileError(f"unexpected top-level workflow keys: {sorted(extra_top)}")
 
     name = _validate_id(data.get("name"), "workflow name")
+    brief = None
+    node_fields = {"role", "depends_on", "timeout_seconds"}
+    if "brief" in data:
+        fields = ("inputs", "deliverable", "blocked_if")
+        raw = data["brief"]
+        if not isinstance(raw, dict) or set(raw) != set(fields):
+            raise CompileError("brief requires exactly inputs, deliverable and blocked_if")
+        brief = {k: _require_text(raw[k], f"brief.{k}") for k in fields}
+        node_fields.add("instruction")
     raw_nodes = data.get("nodes")
     if not isinstance(raw_nodes, dict) or not raw_nodes:
         raise CompileError("workflow 'nodes' must be a non-empty object")
@@ -55,7 +84,7 @@ def _validate_workflow(data: Any) -> tuple[str, dict[str, dict[str, Any]], list[
         node_id = _validate_id(raw_id, "node id")
         if not isinstance(raw_spec, dict):
             raise CompileError(f"node {node_id!r} must be an object")
-        extra_node = set(raw_spec) - {"role", "depends_on", "timeout_seconds"}
+        extra_node = set(raw_spec) - node_fields
         if extra_node:
             raise CompileError(f"node {node_id!r} has unexpected keys: {sorted(extra_node)}")
         role = _validate_id(raw_spec.get("role"), f"node {node_id!r} role")
@@ -82,6 +111,10 @@ def _validate_workflow(data: Any) -> tuple[str, dict[str, dict[str, Any]], list[
             "depends_on": sorted(cleaned_deps),
             "timeout_seconds": timeout,
         }
+        if brief is not None:
+            nodes[node_id]["instruction"] = _require_text(
+                raw_spec.get("instruction"), f"node {node_id!r} instruction"
+            )
 
     for node_id, spec in nodes.items():
         for dep_id in spec["depends_on"]:
@@ -102,7 +135,7 @@ def _validate_workflow(data: Any) -> tuple[str, dict[str, dict[str, Any]], list[
         seen_comp.add(comp_id)
         completion_nodes.append(comp_id)
 
-    return name, nodes, sorted(completion_nodes)
+    return name, nodes, sorted(completion_nodes), brief
 
 
 def _toposort(nodes: dict[str, dict[str, Any]]) -> tuple[list[str], dict[str, list[str]], dict[str, int]]:
@@ -143,7 +176,7 @@ def compile_workflow_data(
     require_known_roles: bool = False,
 ) -> dict[str, Any]:
     """Compile a validated workflow dict into a deterministic plan with SHA-256 hashes."""
-    name, nodes, completion_nodes = _validate_workflow(data)
+    name, nodes, completion_nodes, brief = _validate_workflow(data)
     order, dependents, wave_of = _toposort(nodes)
 
     canonical_workflow = {
@@ -151,6 +184,8 @@ def compile_workflow_data(
         "completion_nodes": completion_nodes,
         "nodes": {nid: nodes[nid] for nid in sorted(nodes)},
     }
+    if brief is not None:
+        canonical_workflow["brief"] = brief
     workflow_sha256 = _sha256_json(canonical_workflow)
 
     roles_map = roles_by_name or {}
@@ -190,6 +225,9 @@ def compile_workflow_data(
             "model_tier": role_doc.model_tier if role_doc is not None else None,
             "approval_gates": list(role_doc.approval_gates) if role_doc is not None else [],
         }
+        if brief is not None:
+            stage_core["instruction"] = spec["instruction"]
+            stage_core["brief_sha256"] = _sha256_json(brief)
         stage_core["stage_sha256"] = _sha256_json(stage_core)
         stages.append(stage_core)
 
@@ -202,6 +240,8 @@ def compile_workflow_data(
         "waves": waves,
         "stages": stages,
     }
+    if brief is not None:
+        plan_body["brief"] = brief
     plan_body["plan_hash"] = _sha256_json(plan_body)
     return plan_body
 

@@ -1,0 +1,52 @@
+{
+  "name": "returns-custody-reconciliation",
+  "brief": {
+    "inputs": "Masked return authorizations, parcel handoff events, warehouse receipts, inspection records, approved unit map and exception time limit.",
+    "deliverable": "returns-custody.csv for the reverse logistics lead tracing each authorized unit to its last documented custody event and inspection status.",
+    "blocked_if": "a parcel has incompatible custody events, received units exceed authorization or an overdue unlocated unit has no exception owner."
+  },
+  "completion_nodes": [
+    "check-missing-parcels"
+  ],
+  "nodes": {
+    "map-return-units": {
+      "role": "procurement-analyst",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index authorization lines, eligible quantities, split parcels and replacement labels. Keep voided labels linked to their replacements."
+    },
+    "order-handoffs": {
+      "role": "bi-automations",
+      "depends_on": [
+        "map-return-units"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Sequence carrier acceptance, transfers and delivery scans by event time. Flag duplicates and events predating dispatch."
+    },
+    "match-receiving": {
+      "role": "bi-automations",
+      "depends_on": [
+        "map-return-units"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Connect warehouse receipts and inspection categories to authorization lines. Distinguish delivered parcels from verified item quantities."
+    },
+    "reconcile-custody": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "order-handoffs",
+        "match-receiving"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reconcile authorized units across outstanding, in-transit, delivered, received and inspected states without double counting. Age exceptions from the last verified handoff."
+    },
+    "check-missing-parcels": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "reconcile-custody"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Retrace split returns and ensure each overdue gap has evidence and a named owner. Reserve claims, inventory changes and refunds for separate human action."
+    }
+  }
+}

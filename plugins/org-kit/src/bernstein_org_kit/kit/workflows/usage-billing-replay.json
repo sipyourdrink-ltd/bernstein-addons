@@ -1,0 +1,51 @@
+{
+  "name": "usage-billing-replay",
+  "brief": {
+    "inputs": "Masked meter events, period boundaries, entitlement history, versioned rate card, rounding rules and billed lines.",
+    "deliverable": "meter-bridge.csv for billing operations tying accepted event counts to rated units, charges and disputed line differences.",
+    "blocked_if": "a meter ID has contradictory payloads, a unit has no effective rate or the invoice delta cannot be explained."
+  },
+  "completion_nodes": [
+    "verify-dispute"
+  ],
+  "nodes": {
+    "bound-meter-window": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Separate event time from arrival time and isolate retries, reversals and late data. Reconcile accepted and excluded counts to input."
+    },
+    "map-rate-periods": {
+      "role": "legal-contracts",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map each contract interval to included units, tier method, rates, credits and rounding terms. Flag gaps and overlaps."
+    },
+    "reprice-units": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "bound-meter-window",
+        "map-rate-periods"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Aggregate accepted units at the specified grain. Apply allowances and tier rules in contract order with decimal arithmetic. Trace each line to events."
+    },
+    "probe-tier-edges": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "reprice-units"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check synthetic quantities immediately below, at and above each threshold and events on both sides of a rate change. Report rounding differences."
+    },
+    "verify-dispute": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "reprice-units",
+        "probe-tier-edges"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recalculate the largest disputed line using original rates and accepted units. Reconcile invoice totals without rebilling or offering credits."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "agent-trace-continuity",
+  "brief": {
+    "inputs": "A synthetic trace export, expected branch manifest, span field definitions, sampling policy and allowed clock skew.",
+    "deliverable": "trace-gaps.csv for the observability lead, with expected versus observed branches, orphan IDs and explicit sampling exclusions.",
+    "blocked_if": "a required completion cannot be connected to its root or an absent span is silently counted as zero duration."
+  },
+  "completion_nodes": [
+    "verify-fanout-counts"
+  ],
+  "nodes": {
+    "enumerate-expected-spans": {
+      "role": "swarm-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List expected dispatch, handoff and completion spans per task, including intentionally sampled-out events."
+    },
+    "normalize-trace-clocks": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Normalize time units, retain source clock offsets and identify duplicate IDs and intervals outside the allowed skew."
+    },
+    "link-branches-to-roots": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "enumerate-expected-spans",
+        "normalize-trace-clocks"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Rebuild parent paths from stable IDs. Classify missing, sampled, orphaned and duplicated events independently of timestamps."
+    },
+    "verify-fanout-counts": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "link-branches-to-roots"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare expected and observed leaf sets, then inspect one parallel branch to ensure overlapping work was not summed as elapsed time."
+    }
+  }
+}

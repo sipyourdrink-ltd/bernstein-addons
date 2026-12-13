@@ -1,0 +1,52 @@
+{
+  "name": "model-claim-substantiation",
+  "brief": {
+    "inputs": "Proposed claims, frozen comparison runs, baseline versions, sample definitions and audience scope.",
+    "deliverable": "claim-register.md for the communications lead, pairing every comparison with its denominator, caveat and supporting result.",
+    "blocked_if": "a superiority claim depends on a changed denominator, cherry-picked trial or unsupported population."
+  },
+  "completion_nodes": [
+    "audit-claim-links"
+  ],
+  "nodes": {
+    "split-comparative-claims": {
+      "role": "writer-prompter",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract one measurable assertion per row. Preserve qualifiers, comparison targets and implied scope."
+    },
+    "recalculate-headline-results": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "split-comparative-claims"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Recompute each stated gain on matched cases. Distinguish percentage points from relative changes and retain failures."
+    },
+    "locate-counterexamples": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "split-comparative-claims"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check failed cases and omitted slices for reversals of the headline ranking. Cite the affected run IDs."
+    },
+    "narrow-unsupported-wording": {
+      "role": "product-manager",
+      "depends_on": [
+        "recalculate-headline-results",
+        "locate-counterexamples"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft the narrowest defensible comparison for each supported row and identify claims to withdraw."
+    },
+    "audit-claim-links": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "narrow-unsupported-wording"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace every retained number to raw counts and verify that limitations are visible in the proposed wording."
+    }
+  }
+}

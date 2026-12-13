@@ -1,0 +1,50 @@
+{
+  "name": "volunteer-service-capacity",
+  "brief": {
+    "inputs": "Public program hours, aggregate demand by interval, approved capacity by role, supervision rules, accessibility needs and disruption scenario.",
+    "deliverable": "coverage-options.csv for the volunteer coordinator with interval deficits, assumptions and a fallback for each essential service.",
+    "blocked_if": "the plan double-counts a shared capacity pool or requires an unsupervised shift against the supplied rules."
+  },
+  "completion_nodes": [
+    "review-continuity"
+  ],
+  "nodes": {
+    "define-coverage": {
+      "role": "hr-director",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List role requirements, shift lengths, supervision ratios, breaks and task restrictions. Use capacity pools only and exclude names or personal schedules."
+    },
+    "normalize-demand": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Align aggregate demand and service time to the same interval and units. Separate observed peaks from projected demand and mark missing periods."
+    },
+    "simulate-shortfall": {
+      "role": "rnd",
+      "depends_on": [
+        "define-coverage",
+        "normalize-demand"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compute seat-hours and simultaneous coverage under normal and disrupted conditions. Constrain shared pools once and identify unmet service windows."
+    },
+    "draft-contingencies": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "simulate-shortfall"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare reduced hours, alternate formats and referral options per uncovered interval. Keep commitments and individual allocations outside the proposal."
+    },
+    "review-continuity": {
+      "role": "advisor",
+      "depends_on": [
+        "draft-contingencies"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recheck peak-hour assumptions and the supplied disruption against the alternatives. Identify the first failing constraint and an explicit decision for the coordinator."
+    }
+  }
+}

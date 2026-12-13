@@ -1,0 +1,52 @@
+{
+  "name": "regulatory-change-crosswalk",
+  "brief": {
+    "inputs": "Official current and prior texts, jurisdiction and scope selected by counsel, effective dates, control register and exceptions.",
+    "deliverable": "rule-delta.md for qualified counsel with a disposition and evidence owner for each changed provision.",
+    "blocked_if": "a draft is presented as binding, a cited version is unavailable or a changed provision has no disposition."
+  },
+  "completion_nodes": [
+    "challenge-coverage"
+  ],
+  "nodes": {
+    "pin-authorities": {
+      "role": "legal-assistant",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record issuer, jurisdiction, publication and effective dates, status and stable section links for both texts."
+    },
+    "align-provisions": {
+      "role": "legal-counsel",
+      "depends_on": [
+        "pin-authorities"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match moved and renumbered provisions before labeling additions and removals. Note ambiguous scope and transition dates."
+    },
+    "index-controls": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "pin-authorities"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "List existing control IDs, evidence dates, owners and expiring exceptions within the supplied scope."
+    },
+    "map-changes": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "align-provisions",
+        "index-controls"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join provisions to controls with evidence links. Record gaps, apparent coverage and out-of-scope reasons separately."
+    },
+    "challenge-coverage": {
+      "role": "legal-director",
+      "depends_on": [
+        "map-changes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check that each change traces to the primary text and that no expired exception implies coverage. Reserve applicability for human counsel."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "quote-context-review",
+  "brief": {
+    "inputs": "Authorized transcript with timecodes, surrounding questions, draft headline and body containing the quotation, target locale, supplied speaker labels and desk style rules.",
+    "deliverable": "quotation-note.md for the copy desk with time ranges and a justified choice of quotation, paraphrase or omission.",
+    "blocked_if": "the speaker or qualifier is ambiguous, or the proposed quote joins noncontiguous speech without disclosure."
+  },
+  "completion_nodes": [
+    "review-use"
+  ],
+  "nodes": {
+    "locate-utterance": {
+      "role": "newsroom-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Align the draft to speaker turns and exact time ranges. Preserve the question, nearby negation, hedges and whether the speaker quotes someone else."
+    },
+    "align-translation": {
+      "role": "localization-editor",
+      "depends_on": [
+        "locate-utterance"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Pair each phrase with its original. Mark idioms and competing readings, note omitted material and offer a labelled paraphrase where literal meaning shifts."
+    },
+    "test-extraction": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "locate-utterance",
+        "align-translation"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare headline and body against the turn map. Flag lost conditions, reversed agency, merged speakers and unsupported certainty."
+    },
+    "review-use": {
+      "role": "communications-controller",
+      "depends_on": [
+        "test-extraction"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the proposed treatment against the attribution policy and translation notes. Reserve contested readings for a qualified bilingual reviewer."
+    }
+  }
+}
