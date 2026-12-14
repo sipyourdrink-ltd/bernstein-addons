@@ -8,7 +8,7 @@ Role charters, standard operating procedures, domain-scoped organisation presets
 
 ## Try the kit in a minute
 
-With the plugin installed from this checkout, start with a problem. These four commands only read local files.
+With the plugin installed using the pinned command below, start with a problem. These four commands only read local files.
 
 ```sh
 bernstein-org-kit find "bank reconciliation" --limit 1
@@ -25,7 +25,7 @@ A maintainer can [export the packaged workflows as versioned JSON](guides/catalo
 
 ## Start with an outcome
 
-The [catalog](CATALOG.md) links situations to inputs, deliverables and specific reasons to stop. Use a local checkout for these additions. The pinned release below predates the expanded catalog.
+The [catalog](CATALOG.md) links situations to inputs, deliverables and specific reasons to stop. The expanded catalog and discovery commands are included in 0.3.0; see the [release notes](../../docs/releases/org-kit-0.3.0.md).
 
 ```sh
 bernstein-org-kit workflows show seed-to-news-draft
@@ -98,7 +98,7 @@ python3.12 -m venv .venv
 pip install "bernstein>=4.0.1,<5"
 pip install \
   "bernstein-role-pack @ git+https://github.com/sipyourdrink-ltd/bernstein-addons@role-pack-v0.1.0#subdirectory=plugins/role-pack" \
-  "bernstein-org-kit @ git+https://github.com/sipyourdrink-ltd/bernstein-addons@org-kit-v0.2.0#subdirectory=plugins/org-kit"
+  "bernstein-org-kit @ git+https://github.com/sipyourdrink-ltd/bernstein-addons@org-kit-v0.3.0#subdirectory=plugins/org-kit"
 bernstein-org-kit demo
 ```
 
