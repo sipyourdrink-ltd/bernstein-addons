@@ -1,5 +1,5 @@
 {
   "case": "Synthetic abstract E7 covers revision A for setting X. The headline extends the same statement to revision B and setting Y.",
-  "gap": "The library contains no evidence for the new revision or setting.",
+  "gap": "Abstract E7 does not support extending the headline to revision B or setting Y.",
   "check": "The human clinical reviewer and evidence owner independently check both scope dimensions and withhold the unsupported extension."
 }

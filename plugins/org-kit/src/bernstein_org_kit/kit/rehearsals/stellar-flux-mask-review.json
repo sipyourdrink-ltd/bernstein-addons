@@ -1,5 +1,5 @@
 {
   "case": "An invented star has baseline flux 100 and two in-window values of 80 and 100. The first value carries a flagged cadence. The fixture specifies arithmetic means.",
-  "gap": "All samples give a 10 percent dip. Excluding the flagged sample gives zero. The summary omits mask dependence.",
+  "gap": "The two samples average 90, a 10 percent dip. Excluding the flagged sample leaves one value of 100 and zero dip. The estimate depends on the mask.",
   "check": "Ask the photometry reviewer to verify the flag definition, show both estimates and withhold a feature claim."
 }

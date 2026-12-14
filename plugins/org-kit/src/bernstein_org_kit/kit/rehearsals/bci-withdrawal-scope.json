@@ -1,5 +1,5 @@
 {
-  "case": "Synthetic memo W stops future analysis on day 20. A reporting copy already existed on day 18 and a new use is pencilled in for day 22.",
+  "case": "Synthetic memo W stops future analysis on day 20. Clause R allows the day 18 reporting copy to be kept through day 30 for recordkeeping only. A new use is pencilled in for day 22.",
   "gap": "A retention clause covers the earlier copy but gives no authority for the later use.",
   "check": "The clinical investigator and privacy counsel separately examine the earlier record and the proposed new use with the ethics board."
 }
