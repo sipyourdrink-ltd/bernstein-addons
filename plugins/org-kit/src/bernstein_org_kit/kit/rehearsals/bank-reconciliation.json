@@ -1,0 +1,5 @@
+{
+  "case": "A fictional statement has two credits of 80 units, S1 and S2. The ledger has two credits of 80, L1 and L2. The proposed matches are S1 to L1 and S2 to L1. Both totals equal 160.",
+  "gap": "The totals agree but L1 is reused and L2 is unmatched. Equal amounts alone do not identify the corresponding rows.",
+  "check": "Ask the controller for independent reference evidence for both rows and repeat the one-to-one check without posting an entry."
+}

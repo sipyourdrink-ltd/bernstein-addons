@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from bernstein_org_kit import OrgKitError, __version__
+from bernstein_org_kit import rehearse
 from bernstein_org_kit.compiler import compile_workflow
 from bernstein_org_kit.kit import (
     DEFAULT_PRESET,
@@ -53,6 +54,8 @@ def _parser() -> argparse.ArgumentParser:
         help="Show package version and exit.",
     )
     sub = p.add_subparsers(dest="cmd", required=True, metavar="COMMAND", help="Subcommand to run.")
+
+    rehearse.register(sub)
 
     # init
     s_init = sub.add_parser(
@@ -452,6 +455,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 def run(argv: list[str]) -> int:
     args = _parser().parse_args(argv)
+    if hasattr(args, "handler"):
+        return args.handler(args)
     if args.cmd == "demo":
         from bernstein_org_kit.demo import main as demo_main
 

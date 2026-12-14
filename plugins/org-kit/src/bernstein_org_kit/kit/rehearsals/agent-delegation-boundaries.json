@@ -1,0 +1,5 @@
+{
+  "case": "In a fictional trace a coordinator may read a catalog until 09:30 UTC. It delegates read access until 09:20. The child assigns a read-only subtask until 09:25. All three reference the same catalog.",
+  "gap": "The last interval fits the root mandate but extends five minutes beyond the immediate parent. The effective chain ends at 09:20.",
+  "check": "Have the workflow owner compare the proposed interval with every ancestor and require a corrected trace before proceeding."
+}
