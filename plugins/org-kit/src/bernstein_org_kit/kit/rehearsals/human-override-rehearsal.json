@@ -1,0 +1,5 @@
+{
+  "case": "The simulator stops new dispatch at 40 ms. The stop acknowledgment arrives at 45 ms against a 10 ms deadline. A queued job starts at 42 ms.",
+  "gap": "The acknowledgment took only 5 ms, but the queued job began 2 ms after the effective stop.",
+  "check": "Ask the operator to mark the stop and start events on one timeline and hold the restart decision pending a corrected simulation."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "In fictional case C8 the review policy requires a person to reconsider disputed facts. The appeal button opens queue Q. Q routes the case to the same automated scorer, which closes it.",
+  "gap": "The documented appeal route ends at the original automated scorer. The record does not show human reconsideration.",
+  "check": "Ask the case owner for a simulated handoff receipt naming the responsible human reviewer and leave the merits undecided."
+}

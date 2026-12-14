@@ -1,0 +1,5 @@
+{
+  "case": "Scans in volume V should appear as 1r, 1v, 2r, 2v. Four canvas references resolve to 1r, 1v, 2r, 2r.",
+  "gap": "Equal counts hide a duplicate 2r and a missing 2v. The fourth canvas is misbound.",
+  "check": "The digital librarian checks the fourth reference against the 2v scan ID and verifies the page order."
+}

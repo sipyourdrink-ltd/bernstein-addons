@@ -1,0 +1,5 @@
+{
+  "case": "A fictional editorial packet contains an approved bulletin and an unapproved translation with a different availability date. The public calendar includes both language editions.",
+  "gap": "The editions disagree on the date and only the bulletin has documented approval. The evidence cannot support a simultaneous announcement.",
+  "check": "The communications owner reconciles the dates with the release record and requests fresh approval for each final text. Keep publication pending."
+}

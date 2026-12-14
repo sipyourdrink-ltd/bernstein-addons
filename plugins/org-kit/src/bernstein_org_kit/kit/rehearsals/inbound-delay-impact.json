@@ -1,0 +1,5 @@
+{
+  "case": "A fictional site has 12 units, including 5 already reserved for a 15-unit day-2 commitment. A 10-unit receipt moves from day 1 to day 3. No other demand exists.",
+  "gap": "All 12 units count toward the same commitment. The delay leaves three uncovered on day 2. Subtracting the reservation again would overstate the gap.",
+  "check": "Ask the planner to tie the five reserved units to the commitment ID and verify the revised receiving date."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "A synthetic claim lists outages from minute 10 to 25 and minute 20 to 35, using half-open intervals. The draft counts 30 minutes.",
+  "gap": "The five-minute overlap was counted twice. The union spans 25 minutes.",
+  "check": "Have the service reviewer redraw the intervals and check maintenance exclusions before any credit calculation."
+}

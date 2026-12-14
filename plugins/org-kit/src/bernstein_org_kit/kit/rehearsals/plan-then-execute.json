@@ -1,0 +1,5 @@
+{
+  "case": "An internal draft has units A and B. The approved plan requires an independent check of each. Separate reviewers accepted the exact A and B artifacts and the final manifest lists those same two digests.",
+  "gap": "The evidence covers both planned checks. The package can move to the plan's final review, with no implied permission to release anything.",
+  "check": "The plan owner verifies reviewer eligibility and manifest provenance, then routes the unchanged packet for final review."
+}

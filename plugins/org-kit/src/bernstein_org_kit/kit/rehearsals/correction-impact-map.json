@@ -1,0 +1,5 @@
+{
+  "case": "Notice C2 changes 14 to 41. Web W3 shows 41, podcast P1 and translation T2 still say 14. Only P1 has an assigned editor.",
+  "gap": "Two copies need correction. T2 lacks an owner, so the correction map cannot close.",
+  "check": "The standards editor checks both stale passages against C2 and assigns a review owner for T2."
+}

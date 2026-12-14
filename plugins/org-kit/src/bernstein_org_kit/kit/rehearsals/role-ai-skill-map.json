@@ -1,0 +1,5 @@
+{
+  "case": "Role R may use AI to draft summaries but a human lead must approve them. Proposed lesson L awards completion once the model marks its own draft ready.",
+  "gap": "L omits the required human decision. The missing skill is preparing evidence for independent review.",
+  "check": "The learning lead walks a fictional draft through R and verifies that only a human can complete the approval step."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "For a question about weekend service, the top result states that weekday trains run hourly. The reference collection contains no weekend timetable. The answer cites that page for hourly Sunday trains.",
+  "gap": "The citation resolves to a real page but supplies no evidence about Sunday service.",
+  "check": "Ask the search reviewer to check the scope of the cited passage and record an abstention on the weekend question."
+}

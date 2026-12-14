@@ -1,0 +1,5 @@
+{
+  "case": "A fictional clause applies the full index change, capped at 5 percent. The base price is 200. The index rises from 100 to 110. The proposed price is 220.",
+  "gap": "The uncapped change is 10 percent. Applying the cap gives 210, leaving 10 to explain.",
+  "check": "Ask the contract manager to verify the index vintage and cap sequence with the signed mock schedule."
+}

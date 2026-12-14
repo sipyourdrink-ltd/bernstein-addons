@@ -6,6 +6,19 @@ Role charters, standard operating procedures, domain-scoped organisation presets
 
 `bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 50 roles, 16 SOPs, 161 workflows, 173 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
 
+## Try the kit in a minute
+
+With the plugin installed from this checkout, start with a problem. These four commands only read local files.
+
+```sh
+bernstein-org-kit find "bank reconciliation" --limit 1
+bernstein-org-kit rehearse bank-reconciliation
+bernstein-org-kit rehearse bank-reconciliation --reveal
+bernstein-org-kit next bank-reconciliation
+```
+
+Decide whether the proposed matches are supported before revealing the answer. Every packaged workflow has one fictional practice case. Some cases have enough evidence for a narrow conclusion. Keep that conclusion separate from permission to act.
+
 ## Start with an outcome
 
 The [catalog](CATALOG.md) links situations to inputs, deliverables and specific reasons to stop. Use a local checkout for these additions. The pinned release below predates the expanded catalog.
@@ -34,7 +47,7 @@ bernstein-org-kit rehearse seed-to-news-draft
 bernstein-org-kit rehearse seed-to-news-draft --reveal
 ```
 
-First write down what the evidence supports, the missing check and the human owner. Then reveal the reference answer. These fictional cases are read directly from the installed package. The exercise does not read your workspace, call a model, grade a person or grant approval. Use `--json` to show the two views in another interface.
+First write down what the evidence supports, any missing check and the human owner. Then reveal the reference answer. These fictional cases are read directly from the installed package. The exercise does not read your workspace, call a model, grade a person or grant approval. Use `--json` to show the two views in another interface.
 
 ### Research and simulation guides
 

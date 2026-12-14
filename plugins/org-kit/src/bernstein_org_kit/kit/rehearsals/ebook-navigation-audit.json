@@ -1,0 +1,5 @@
+{
+  "case": "Contents links point to c1, c2 and c3. The export contains c1, c2 and c03. The third chapter has no other incoming link or spine entry.",
+  "gap": "Chapter three exists but is unreachable. The c3 link misses c03 and the spine omits it.",
+  "check": "The production editor checks both navigation routes after the proposed fix and compares the chapter text to the original."
+}

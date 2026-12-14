@@ -1,0 +1,5 @@
+{
+  "case": "A purchase order lists 12 boxes of 10 units. An invoice lists 120 individual units. The receipt lists 11 complete boxes and a loose count of 10. All use the same item and unit price.",
+  "gap": "The three quantities reconcile at 120 units. This establishes quantity parity only. It cannot authorize payment.",
+  "check": "The controller verifies the unit conversion, duplicate checks and remaining approval conditions before a human payment decision."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "Correctness and policy reviews cover revision A. A test naming change creates revision B. CI passes on B and the merge summary links both reviews of A.",
+  "gap": "The reviewed and tested revisions differ. The claim that the current revision has both reviews is unsupported.",
+  "check": "The maintainer verifies the change set and requests the appropriate independent reviews against the exact proposed revision."
+}

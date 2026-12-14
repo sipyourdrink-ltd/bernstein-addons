@@ -1,0 +1,5 @@
+{
+  "case": "A dialog closes and focus returns to button B. Its rectangle spans vertical pixels 12 through 35. An opaque sticky header covers the entire width from pixel 0 through 47.",
+  "gap": "The expected button has keyboard focus but is fully hidden behind the header.",
+  "check": "Have the accessibility reviewer replay dismissal using the keyboard and check that the returned target is visible at the recorded viewport."
+}

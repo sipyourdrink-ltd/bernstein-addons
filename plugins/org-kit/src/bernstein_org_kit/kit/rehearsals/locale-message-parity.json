@@ -1,0 +1,5 @@
+{
+  "case": "Bundle L requires a translated 'few' branch for count 3. Preview 3 looks correct in English because the missing target key silently falls back to en.",
+  "gap": "The string renders but the required target branch is absent. The English fallback conceals the gap.",
+  "check": "The localization lead verifies the selected branch and effective locale for count 3 with fallback disabled in the fixture."
+}

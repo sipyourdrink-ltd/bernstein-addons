@@ -1,0 +1,5 @@
+{
+  "case": "At 12:00 UTC, the newest represented event is from 10:10 UTC. A dashboard refreshed at 11:59 and displays current. The event-age limit is 60 minutes.",
+  "gap": "The cache is one minute old, but the latest event is 110 minutes old and exceeds the limit by 50 minutes.",
+  "check": "Ask the dashboard owner to inspect the source and load clocks, then review an as-of label tied to the last represented event."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "Root R expects children C1 and C2 with no sampling. C1 completes under R. A completion labeled C2 appears under missing parent P. The dashboard shows both children complete under R.",
+  "gap": "Only C1 has a verified path to R. The matching C2 label alone cannot establish its parentage.",
+  "check": "Ask the observability lead to locate the missing link from P to R or classify the second completion as unresolved."
+}

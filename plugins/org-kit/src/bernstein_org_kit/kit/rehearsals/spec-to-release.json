@@ -1,0 +1,5 @@
+{
+  "case": "A feature brief requires keyboard and pointer completion. The recording shows a pointer selecting a field, then a keyboard submitting it. Both boxes are marked complete.",
+  "gap": "The recording demonstrates one mixed route. It does not establish end-to-end completion with either method alone.",
+  "check": "The accessibility reviewer requests two independent recordings from a fresh state and compares each against the written criterion."
+}

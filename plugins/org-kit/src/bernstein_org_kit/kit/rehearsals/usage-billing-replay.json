@@ -1,0 +1,5 @@
+{
+  "case": "A fictional meter grants 10 free units, then charges 2 per unit. Records are A=8, B=5 and an identical retry of B. The draft bills 16.",
+  "gap": "Unique usage is 13 units, of which 3 are chargeable. The reconstructed charge is 6. Counting the retry explains the extra 10.",
+  "check": "Have billing verify B's event identity and reproduce the allowance calculation before reviewing the disputed line."
+}

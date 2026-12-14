@@ -1,0 +1,5 @@
+{
+  "case": "Rule D requires a speaker label after every handoff. Screen 1 labels the bot. Screen 2 labels the human. On reopening the chat, the bot replies beneath the retained human label.",
+  "gap": "The resumed conversation misattributes the new reply despite correct labels on both earlier screens.",
+  "check": "Have the product reviewer replay the reopen transition and check the visible and accessible speaker names before the first resumed reply."
+}

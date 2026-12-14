@@ -1,0 +1,5 @@
+{
+  "case": "Witness A reads 'grey' and B reads 'gray' at line 7. An editor proposes 'silver' and attributes it to B.",
+  "gap": "Neither witness attests 'silver'. Preserve both original readings and mark any proposed 'silver' as conjecture.",
+  "check": "The scholarly editor reconstructs line 7 for A and B and verifies that the proposal is stored separately."
+}

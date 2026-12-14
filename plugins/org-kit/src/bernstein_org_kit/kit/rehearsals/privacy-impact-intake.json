@@ -1,0 +1,5 @@
+{
+  "case": "A fictional feature brief adds analytics purpose P2 to a support form. Its only safeguard cites test T1, which covers the original support purpose P1.",
+  "gap": "T1 supplies no evidence that the safeguard applies to P2.",
+  "check": "Ask the privacy reviewer for a P2-specific control test and a named owner for any remaining gap."
+}

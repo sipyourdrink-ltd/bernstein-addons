@@ -1,0 +1,5 @@
+{
+  "case": "A fictional invoice lists 24 items. Packing list P shows four cartons of six. Shipping record S shows three cartons under the same shipment ID with no split listed.",
+  "gap": "P agrees with the invoice, yet S leaves one carton unaccounted for.",
+  "check": "Have the logistics coordinator compare carton IDs and revisions and look for a documented split shipment."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "The chosen variant is enabled. With flag F absent, current client v3 defaults to enabled while supported offline client v2 defaults to disabled. The plan removes F from both.",
+  "gap": "The proposed removal preserves v3 behavior but changes the experience for v2.",
+  "check": "Ask the feature owner to replay v2 offline startup with and without F and keep the older reader in the migration plan."
+}

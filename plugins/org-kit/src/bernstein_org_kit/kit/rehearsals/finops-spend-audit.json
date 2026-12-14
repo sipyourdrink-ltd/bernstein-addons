@@ -1,0 +1,5 @@
+{
+  "case": "Route A spends 20 units for 100 accepted tasks. Route B spends 15 for 60 accepted tasks. The report calls B cheaper per accepted result.",
+  "gap": "A costs 0.20 per accepted result and B costs 0.25. B is 25 percent more expensive on that denominator.",
+  "check": "The budget owner checks comparable task difficulty, retries and reviewer cost before considering any routing change."
+}

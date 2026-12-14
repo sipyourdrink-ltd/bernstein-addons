@@ -1,0 +1,5 @@
+{
+  "case": "At 00:12 speaker A says 'If funding arrives, we can open in May.' A translated headline quotes A as promising a May opening.",
+  "gap": "The condition and uncertainty are lost. The source supports a conditional paraphrase, never the proposed promise.",
+  "check": "A bilingual editor checks the condition and modal verb against the full turn at 00:12 before clearing the wording."
+}

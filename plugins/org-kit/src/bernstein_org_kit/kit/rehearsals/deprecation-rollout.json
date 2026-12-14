@@ -1,0 +1,5 @@
+{
+  "case": "An endpoint shows no calls for seven days. Its final listed customer runs a monthly reconciliation and last ran ten days ago.",
+  "gap": "The quiet window excludes the remaining customer's normal schedule. It cannot demonstrate completed migration.",
+  "check": "The product owner checks the next complete usage cycle or obtains evidence that the customer has already migrated."
+}

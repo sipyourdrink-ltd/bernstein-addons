@@ -1,0 +1,5 @@
+{
+  "case": "One mock unit reports 100 then 120 local units. Conversion rates are 2 then 3 reporting units per local unit. The report attributes all 160 of growth to operations.",
+  "gap": "At baseline rates, local growth contributes 40. The rate change contributes 120 on the current amount. Together they bridge 200 to 360.",
+  "check": "Have the planning lead verify the rate direction and independently recompute both components."
+}

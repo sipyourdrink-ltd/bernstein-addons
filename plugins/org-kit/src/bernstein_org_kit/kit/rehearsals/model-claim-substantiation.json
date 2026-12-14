@@ -1,0 +1,5 @@
+{
+  "case": "The baseline solved 80 of 100 cases. The candidate solved 76, failed 14 and timed out on 10 of those same cases. A draft calls its 76 of 90 a gain.",
+  "gap": "The draft dropped 10 timeouts. Over all assigned cases the rate fell from 80% to 76%, a four percentage point decline.",
+  "check": "Have the editor reconcile all 100 IDs and replace the gain claim with the matched counts and timeout policy."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "The required behavior is a handoff to queue Q. A bad trace routed to Z. A good trace routed to Q. A new assertion checks only the phrase sent for review, present in both.",
+  "gap": "The assertion passes the recorded failure and never checks the routing decision.",
+  "check": "Have the test owner assert the destination ID and verify the bad trace fails while a paraphrased valid handoff passes."
+}

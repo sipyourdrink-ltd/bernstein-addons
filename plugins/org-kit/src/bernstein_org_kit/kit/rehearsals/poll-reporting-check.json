@@ -1,0 +1,5 @@
+{
+  "case": "Survey S1 recorded 80 of 200 and S2 recorded 90 of 200 for the same question, population and method. The headline says support doubled.",
+  "gap": "The observed shares are 40% and 45%. Evidence is sufficient for a five-percentage-point difference only.",
+  "check": "The data editor recomputes both shares and checks that the revised headline makes no significance claim."
+}

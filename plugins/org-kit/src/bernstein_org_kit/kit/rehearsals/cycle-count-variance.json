@@ -1,0 +1,5 @@
+{
+  "case": "Mock bins A and B contain 30 and 10 units at noon. A documented transfer of 4 from A to B completes at 12:05. At 12:10 counts are 26 and 14. No other moves occur.",
+  "gap": "The transfer reconciles both bins and the total stays 40. Evidence is sufficient for this count-time comparison.",
+  "check": "Have inventory control check the same transfer ID on both sides and confirm both counts followed completion."
+}

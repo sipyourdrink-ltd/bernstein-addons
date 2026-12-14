@@ -1,0 +1,5 @@
+{
+  "case": "Fictional suppliers A and B each promise 80 units a week. Both rely on plant P, whose shared documented capacity is 90. Required volume is 120.",
+  "gap": "The two promises share one constraint. Even 90 leaves at least 30 weekly units uncovered.",
+  "check": "Have the sourcing lead verify each site's upstream mapping and ask for independent capacity evidence."
+}

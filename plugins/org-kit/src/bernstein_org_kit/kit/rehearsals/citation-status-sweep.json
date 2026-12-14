@@ -1,0 +1,5 @@
+{
+  "case": "Draft D bases its main estimate on paper P. The metadata feed has no update for P, but publisher notice N retracts the cited version.",
+  "gap": "An empty feed entry cannot overrule N. Hold the estimate and identify every direct dependence on P.",
+  "check": "The research editor verifies the version named by N and distinguishes the estimate from a historical mention of P."
+}

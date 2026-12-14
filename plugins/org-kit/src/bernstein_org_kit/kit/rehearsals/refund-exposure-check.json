@@ -1,0 +1,5 @@
+{
+  "case": "Fictional capture C5 settled for 100. Separate refunds of 40 completed and 30 pending already reference C5. A new request asks for 50. The policy reserves pending amounts.",
+  "gap": "Only 30 remains unreserved. Including the new request brings combined exposure to 120, exceeding capture by 20.",
+  "check": "Have the refund supervisor verify the pending reference and reconcile offsets without submitting another transaction."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "Two simultaneous desks each need three staffed places from 10 to 11. The shared pool provides five places and both desks count the same backup.",
+  "gap": "Six places are required and five are available. The one-hour gap is one staffed place.",
+  "check": "The coordinator reconciles the shared pool once and checks a reduced-coverage proposal against supervision requirements."
+}

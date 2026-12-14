@@ -1,0 +1,5 @@
+{
+  "case": "The only supported move takes C before A in list A, B, C. Both dragging and a single-pointer button produce C, A, B, announce the new position and undo to A, B, C.",
+  "gap": "Evidence is sufficient for the one tested move. The final order, feedback and undo state agree across both paths.",
+  "check": "Ask the interaction reviewer to repeat the button path without dragging, verify each ID occurs once and keep the conclusion limited to this move."
+}

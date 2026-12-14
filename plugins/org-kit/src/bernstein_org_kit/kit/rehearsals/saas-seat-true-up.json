@@ -1,0 +1,5 @@
+{
+  "case": "A mock contract bills the highest of three daily seat counts. They are 9, 15 and 12. The renewal worksheet uses 12.",
+  "gap": "Twelve is the average. The stated peak rule yields 15, a difference of three seats.",
+  "check": "Have the license owner verify all three snapshots and the exact measurement rule before reviewing the quote."
+}

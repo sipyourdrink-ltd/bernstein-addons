@@ -2,6 +2,12 @@
 
 Choose a scenario, open its graph and inspect the brief before commissioning work. The deliverables below are drafts for independent review. See [how to run a stage](README.md#start-with-an-outcome).
 
+Try a case before running a stage. Replace the workflow name in the example with any name below. Add `--reveal` after you have made your decision.
+
+```sh
+bernstein-org-kit rehearse agent-delegation-boundaries
+```
+
 ## Accessibility
 
 | Situation | Workflow | Draft file |
@@ -22,7 +28,7 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | Two agents return contradictory conclusions from apparently independent sources | [`agent-result-arbitration`](src/bernstein_org_kit/kit/workflows/agent-result-arbitration.json) | `disagreement-table.md` |
 | A fan-out dashboard loses links between parent requests and worker results | [`agent-trace-continuity`](src/bernstein_org_kit/kit/workflows/agent-trace-continuity.json) | `trace-gaps.csv` |
 
-## Ai governance
+## AI governance
 
 | Situation | Workflow | Draft file |
 |---|---|---|
@@ -45,7 +51,7 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | An exported galaxy spectrum changes shape when plotted on another spectral axis | [`galaxy-spectrum-unit-parity`](src/bernstein_org_kit/kit/workflows/galaxy-spectrum-unit-parity.json) | `spectral-parity.csv` |
 | A mock survey release changes a reported galaxy count without a clear explanation | [`astronomy-result-lineage`](src/bernstein_org_kit/kit/workflows/astronomy-result-lineage.json) | `survey-lineage.json` |
 
-## Bci research
+## BCI research
 
 | Situation | Workflow | Draft file |
 |---|---|---|
@@ -282,3 +288,28 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | A proposed deal combines free months, volume discounts and a reseller rebate | [`discount-waterfall`](src/bernstein_org_kit/kit/workflows/discount-waterfall.json) | `deal-waterfall.csv` |
 | An order form and the last approved quote disagree before signature | [`quote-to-contract-diff`](src/bernstein_org_kit/kit/workflows/quote-to-contract-diff.json) | `order-discrepancies.csv` |
 | A customer requests a managed exit with open invoices and export obligations | [`customer-exit-handoff`](src/bernstein_org_kit/kit/workflows/customer-exit-handoff.json) | `exit-dependencies.md` |
+
+## Original workflows
+
+These graphs also have practice cases. Their original format omits the brief.
+
+- [`ai-governance-review`](src/bernstein_org_kit/kit/workflows/ai-governance-review.json)
+- [`audit-evidence-pack`](src/bernstein_org_kit/kit/workflows/audit-evidence-pack.json)
+- [`code-review-merge`](src/bernstein_org_kit/kit/workflows/code-review-merge.json)
+- [`deprecation-rollout`](src/bernstein_org_kit/kit/workflows/deprecation-rollout.json)
+- [`disaster-recovery-drill`](src/bernstein_org_kit/kit/workflows/disaster-recovery-drill.json)
+- [`document-review`](src/bernstein_org_kit/kit/workflows/document-review.json)
+- [`executive-teammate`](src/bernstein_org_kit/kit/workflows/executive-teammate.json)
+- [`finops-spend-audit`](src/bernstein_org_kit/kit/workflows/finops-spend-audit.json)
+- [`incident-postmortem`](src/bernstein_org_kit/kit/workflows/incident-postmortem.json)
+- [`it-service-desk-request`](src/bernstein_org_kit/kit/workflows/it-service-desk-request.json)
+- [`legal-adversarial-review`](src/bernstein_org_kit/kit/workflows/legal-adversarial-review.json)
+- [`mcp-plugin-vetting`](src/bernstein_org_kit/kit/workflows/mcp-plugin-vetting.json)
+- [`plan-then-execute`](src/bernstein_org_kit/kit/workflows/plan-then-execute.json)
+- [`procure-to-pay-3way`](src/bernstein_org_kit/kit/workflows/procure-to-pay-3way.json)
+- [`release-pipeline`](src/bernstein_org_kit/kit/workflows/release-pipeline.json)
+- [`security-advisory-hotfix`](src/bernstein_org_kit/kit/workflows/security-advisory-hotfix.json)
+- [`spec-to-release`](src/bernstein_org_kit/kit/workflows/spec-to-release.json)
+- [`support-resolution`](src/bernstein_org_kit/kit/workflows/support-resolution.json)
+- [`vendor-security-rfp`](src/bernstein_org_kit/kit/workflows/vendor-security-rfp.json)
+- [`zero-downtime-migration`](src/bernstein_org_kit/kit/workflows/zero-downtime-migration.json)

@@ -1,0 +1,5 @@
+{
+  "case": "Analyst A cites reports R1 and R2 for a count of 70. Both reprint table X. Analyst B cites independent table Y for 65. The rubric requires two independent origins to settle a disagreement.",
+  "gap": "Each count has one independent origin. A two-to-one vote over documents would count X twice.",
+  "check": "Have the decision owner compare the underlying populations of X and Y and abstain until independent evidence resolves the difference."
+}

@@ -1,0 +1,5 @@
+{
+  "case": "Mock return R permits six units in two parcels of three. Both show a delivery scan. Warehouse receipt W lists the first parcel only. The second is past the review limit with no owner.",
+  "gap": "Three units have a carrier delivery record but no warehouse receipt. Delivery alone cannot establish inspection or receipt.",
+  "check": "Have the returns coordinator trace the second parcel to its last documented handoff and name an exception owner."
+}

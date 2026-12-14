@@ -1,0 +1,5 @@
+{
+  "case": "A five-call budget counts completed and outstanding calls. Three calls finished, two are still running and a coordinator proposes one optional enrichment call.",
+  "gap": "All five slots are committed. Starting the optional call would raise total use to six.",
+  "check": "Ask the run owner to reconstruct the reservation ledger and mark enrichment deferred in the partial-result plan."
+}

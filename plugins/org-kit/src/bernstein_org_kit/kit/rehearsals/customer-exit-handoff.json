@@ -1,0 +1,5 @@
+{
+  "case": "A fictional exit plan marks archive A for disposal on day 10. A preservation instruction names A through day 20. Export completion is recorded on day 8.",
+  "gap": "Finishing the export does not resolve the overlapping preservation instruction.",
+  "check": "Have records counsel verify the scope and duration of the hold before the service owner considers sequencing."
+}

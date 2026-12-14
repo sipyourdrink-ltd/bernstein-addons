@@ -1,0 +1,5 @@
+{
+  "case": "Package P expects files a and b. The transfer contains both at the expected sizes. The digest comparison reports a matched and b mismatched.",
+  "gap": "Matching file counts and sizes cannot clear b. Hold custody acceptance for the package.",
+  "check": "The preservation officer checks the declared algorithm and compares b against the original manifest on a read-only copy."
+}

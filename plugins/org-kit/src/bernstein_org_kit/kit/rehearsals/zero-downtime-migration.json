@@ -1,0 +1,5 @@
+{
+  "case": "A synthetic before snapshot contains row keys 11, 12 and 13. The after snapshot contains 11, 12 and 12. Both dashboards report three rows.",
+  "gap": "Row totals match despite the duplicate 12 and missing 13. Key parity fails.",
+  "check": "The migration reviewer requests a corrected offline rehearsal with key and value comparisons and retains both snapshots for the independent check."
+}

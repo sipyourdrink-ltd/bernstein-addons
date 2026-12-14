@@ -1,0 +1,5 @@
+{
+  "case": "The meter receives E1 for 4 units twice and E2 for 4 units once, all at the same instant. Only identical repeats of the same ID are duplicates. The independent total is 8.",
+  "gap": "Evidence is sufficient to classify one E1 repeat. Keeping one E1 and E2 yields 8 units. Grouping by time alone would yield 4.",
+  "check": "Ask the metering lead to trace both retained IDs to the control total and preserve the repeat in the draft reconciliation ledger."
+}

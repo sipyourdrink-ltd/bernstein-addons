@@ -1,0 +1,5 @@
+{
+  "case": "For ten matched cases, route A costs 6 credits and solves six. B costs 8 credits and solves eight. Both meet latency limits. The quality floor is eight successes and each selected route needs an eligible fallback.",
+  "gap": "Both cost one credit per success. Only B meets the floor, leaving it without an eligible fallback.",
+  "check": "Have the platform owner check failed-call charges and request evidence for another eligible route before recommending a switch."
+}

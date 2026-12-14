@@ -1,0 +1,5 @@
+{
+  "case": "A mock tender requires installation. Bid A offers 90 units excluding installation. Bid B offers 105 including it. The worksheet ranks A cheaper by 15.",
+  "gap": "The apparent difference excludes a required service. A's comparable total is unknown.",
+  "check": "Ask the sourcing panel to verify the installation line and keep the ranking open until comparable evidence exists."
+}
