@@ -1,0 +1,52 @@
+{
+  "name": "refund-exposure-check",
+  "brief": {
+    "inputs": "Masked capture IDs, settled amounts and currencies by item, prior refund states, dispute ledger, returned items, requested amount and approved refund policy.",
+    "deliverable": "refund-exposure.csv for the refund supervisor showing captured value, prior offsets, pending amounts and disputed overlap by item.",
+    "blocked_if": "a transaction state is unknown, a dispute overlaps the request or combined offsets would exceed the captured amount."
+  },
+  "completion_nodes": [
+    "review-overlap"
+  ],
+  "nodes": {
+    "trace-captures": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Link order items to settled capture IDs and original currencies. Separate failed authorizations and split captures from settled funds."
+    },
+    "match-offsets": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "trace-captures"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Link completed, pending and reversed refunds and disputes to original items. Identify duplicate claims without retrying an operation."
+    },
+    "check-return-evidence": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "trace-captures"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare requested quantities with documented returns and previously credited quantities. Preserve exceptions by item and receipt ID."
+    },
+    "compute-exposure": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "match-offsets",
+        "check-return-evidence"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Calculate remaining undisputed exposure after completed and reserved offsets using the supplied policy. List unresolved amounts separately."
+    },
+    "review-overlap": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "compute-exposure"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile each proposed amount to its original capture and trace all open states. Record holds for manual review without authorizing or issuing a refund."
+    }
+  }
+}

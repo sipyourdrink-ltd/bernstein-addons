@@ -1,0 +1,42 @@
+{
+  "name": "preservation-scope-conflict",
+  "brief": {
+    "inputs": "Counsel-approved hold register, retention schedule, masked repository inventory, disposal queue snapshot and prior releases.",
+    "deliverable": "hold-conflicts.csv for records counsel with every queued collection mapped to a hold status and evidence reference.",
+    "blocked_if": "a potentially held collection is queued for disposal or a purported release lacks a matching signed scope."
+  },
+  "completion_nodes": [
+    "verify-releases"
+  ],
+  "nodes": {
+    "map-holds": {
+      "role": "legal-assistant",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index hold IDs, date bounds, collection labels, extensions and release references. Keep overlapping instructions separate."
+    },
+    "map-collections": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Enumerate collection aliases, replicas, scheduled expiry and queue IDs from metadata only. Mark unmapped stores."
+    },
+    "join-hold-scope": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "map-holds",
+        "map-collections"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Cross-check aliases and inclusive boundaries against each hold. Preserve all overlapping hits and list unknowns for urgent review."
+    },
+    "verify-releases": {
+      "role": "legal-director",
+      "depends_on": [
+        "join-hold-scope"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace each claimed release to the same hold and collection. Highlight remaining conflicts to human counsel without changing retention or deleting anything."
+    }
+  }
+}

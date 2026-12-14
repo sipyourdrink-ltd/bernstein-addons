@@ -1,0 +1,44 @@
+{
+  "name": "ebook-navigation-audit",
+  "brief": {
+    "inputs": "Approved ebook export, print contents and page map, link inventory, reading order and accessibility brief.",
+    "deliverable": "ebook-repairs.csv for the production editor linking each navigation defect to a reproducible location and retest.",
+    "blocked_if": "a chapter is unreachable or the proposed correction silently changes the cited edition's text."
+  },
+  "completion_nodes": [
+    "review-repairs"
+  ],
+  "nodes": {
+    "map-spine": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Crosswalk print sections, illustrations, notes and page anchors to the ebook spine. Preserve duplicate labels and deliberate omissions."
+    },
+    "check-references": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "map-spine"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Resolve internal links and note return paths in the local export. Record orphan IDs, duplicate targets, loops and broken page references."
+    },
+    "walk-reading-order": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "map-spine"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Trace keyboard navigation from contents to a nested section, image description and endnote. Mark focus traps, out-of-order headings and missing landmarks."
+    },
+    "review-repairs": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "check-references",
+        "walk-reading-order"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Prioritize text-preserving fixes by blocked reading task. Check coverage of chapters and require a path to reproduce and retest each finding."
+    }
+  }
+}

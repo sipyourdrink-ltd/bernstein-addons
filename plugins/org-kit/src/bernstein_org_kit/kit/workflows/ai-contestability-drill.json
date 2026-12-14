@@ -1,0 +1,52 @@
+{
+  "name": "ai-contestability-drill",
+  "brief": {
+    "inputs": "A synthetic dispute, versioned decision inputs, stated reason codes, escalation policy and available human review channels.",
+    "deliverable": "appeal-brief.md for the designated human reviewer, tying each disputed reason to a source, correction route and unresolved question.",
+    "blocked_if": "a reason cannot be reproduced or the only review route returns to the original automated decision."
+  },
+  "completion_nodes": [
+    "check-contestability"
+  ],
+  "nodes": {
+    "isolate-disputed-facts": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List each disputed fact, requested correction and expected human response using fictional case IDs."
+    },
+    "trace-reason-inputs": {
+      "role": "data-steward",
+      "depends_on": [
+        "isolate-disputed-facts"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match reason codes to input versions and effective dates. Identify stale or missing evidence without re-evaluating the individual."
+    },
+    "walk-review-channel": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "isolate-disputed-facts"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Follow the simulated review request through acknowledgment, human assignment and response. Document any loop or inaccessible step."
+    },
+    "assemble-neutral-brief": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "trace-reason-inputs",
+        "walk-review-channel"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Present original evidence and proposed corrections side by side with their sources. Leave the merits for the human reviewer."
+    },
+    "check-contestability": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "assemble-neutral-brief"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify the brief against the supplied procedure and confirm that the review path reaches a person with authority to reconsider."
+    }
+  }
+}

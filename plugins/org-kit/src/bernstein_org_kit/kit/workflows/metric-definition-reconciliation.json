@@ -1,0 +1,44 @@
+{
+  "name": "metric-definition-reconciliation",
+  "brief": {
+    "inputs": "Versioned metric definitions, cohort filters, reporting zone, aggregate counts, rounding policy and synthetic event fixtures.",
+    "deliverable": "metric-bridge.csv for the analytics owner, attributing the discrepancy to specific rule changes with an explicit residual.",
+    "blocked_if": "the residual exceeds the stated rounding precision or a zero denominator is presented as a measured rate."
+  },
+  "completion_nodes": [
+    "check-bridge-arithmetic"
+  ],
+  "nodes": {
+    "normalize-metric-contracts": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Write both definitions as inclusion, exclusion, identity, denominator and time-window rules."
+    },
+    "rebuild-baseline-cohort": {
+      "role": "bi-automations",
+      "depends_on": [
+        "normalize-metric-contracts"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Calculate baseline numerator, denominator and rate from the fixture. Retain counts before rounding."
+    },
+    "isolate-rule-effects": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "normalize-metric-contracts",
+        "rebuild-baseline-cohort"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Switch one rule at a time in a recorded order, tracking additions, removals and interactions between filters."
+    },
+    "check-bridge-arithmetic": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "isolate-rule-effects"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Rebuild the final ratio independently. Verify the bridge closes to the supplied precision and label order-dependent contributions."
+    }
+  }
+}

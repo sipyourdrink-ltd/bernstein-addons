@@ -1,0 +1,52 @@
+{
+  "name": "lot-trace-reconstruction",
+  "brief": {
+    "inputs": "Source lot IDs, event export, site and location map, transformation records, pack conversions, shipment manifest and declared losses.",
+    "deliverable": "lot-lineage.csv for the quality lead connecting source lots to destination quantities and explicit unresolved branches.",
+    "blocked_if": "a transfer lacks a counterpart, a transformation cycle appears or quantities fail to balance after recorded losses."
+  },
+  "completion_nodes": [
+    "challenge-lineage"
+  ],
+  "nodes": {
+    "normalize-lot-events": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Key events by object, business step, site and event time. Resolve correction references and preserve original units and offsets."
+    },
+    "trace-descendants": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "normalize-lot-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Follow splits, merges and repacks forward to each destination. Retain other parent lots at merges and label uncertain attribution."
+    },
+    "trace-ancestors": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "normalize-lot-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Work backward from shipment IDs to inputs through parent-child and transformation references. Record orphan events and repeat visits."
+    },
+    "balance-quantities": {
+      "role": "bi-automations",
+      "depends_on": [
+        "trace-descendants",
+        "trace-ancestors"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare forward and reverse paths. Reconcile inputs to outputs, remaining stock and documented losses at each transformation in common units."
+    },
+    "challenge-lineage": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "balance-quantities"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Retrace a multi-parent shipment and check all unresolved branches have owners. Leave release, recall and external notifications to authorized humans."
+    }
+  }
+}

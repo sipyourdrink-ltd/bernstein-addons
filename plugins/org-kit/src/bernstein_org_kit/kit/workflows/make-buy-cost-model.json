@@ -1,0 +1,52 @@
+{
+  "name": "make-buy-cost-model",
+  "brief": {
+    "inputs": "Service specification, planning horizon, demand scenarios, aggregate staffing rates, vendor estimates, transition and exit assumptions.",
+    "deliverable": "service-options.csv for the budget owner comparing whole-life costs and break-even assumptions for three equivalent service models.",
+    "blocked_if": "service levels differ across options, a cost is double-counted or an option omits transition or exit assumptions."
+  },
+  "completion_nodes": [
+    "verify-crossover"
+  ],
+  "nodes": {
+    "define-service-unit": {
+      "role": "chief-of-staff",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record service units, minimum coverage, performance targets, volumes and assessment horizon. Freeze shared assumptions across options."
+    },
+    "model-internal": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "define-service-unit"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Build internal fixed, variable and ramp costs using aggregate capacity and dated rates. Show idle capacity separately."
+    },
+    "model-outsourced": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "define-service-unit"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Build vendor costs using minimums, retained oversight, onboarding, change fees and exit obligations. Cite any conditional estimate."
+    },
+    "combine-hybrid": {
+      "role": "bi-automations",
+      "depends_on": [
+        "model-internal",
+        "model-outsourced"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Allocate each activity to one provider in the hybrid model and account for interface costs. Recompute all three cases at each demand level."
+    },
+    "verify-crossover": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "combine-hybrid"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Test the volumes bracketing any cost crossover and check shared overhead treatment. Report when no crossover occurs and leave procurement to the owner."
+    }
+  }
+}

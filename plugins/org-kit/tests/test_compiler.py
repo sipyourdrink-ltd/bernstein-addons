@@ -28,6 +28,7 @@ class CompilerTests(unittest.TestCase):
             # Reversed node key ordering produces the exact same plan_hash.
             raw = show_workflow(summary.name).data
             reversed_data = {
+                **raw,
                 "completion_nodes": list(reversed(raw["completion_nodes"])),
                 "nodes": dict(reversed(list(raw["nodes"].items()))),
                 "name": raw["name"],

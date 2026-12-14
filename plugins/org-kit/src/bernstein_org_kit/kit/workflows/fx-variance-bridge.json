@@ -1,0 +1,42 @@
+{
+  "name": "fx-variance-bridge",
+  "brief": {
+    "inputs": "Baseline and current local figures on the same perimeter, reporting currency, dated rate tables, conversion policy and published totals.",
+    "deliverable": "fx-bridge.csv for financial planning with separate local performance, translation effects and rounding residuals by currency.",
+    "blocked_if": "the reporting perimeter changed, a quotation direction is ambiguous or bridge components fail to reproduce reported totals."
+  },
+  "completion_nodes": [
+    "verify-additivity"
+  ],
+  "nodes": {
+    "check-perimeter": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Match entities and metric definitions across periods. Isolate additions, disposals and missing local measures before comparison."
+    },
+    "pin-fx-basis": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Normalize approved rates to reporting units per local unit with dates and source IDs. Identify inverted pairs and missing rates."
+    },
+    "split-effects": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "check-perimeter",
+        "pin-fx-basis"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Value the local change at baseline rates and the rate change at current local amounts. Track policy rounding separately."
+    },
+    "verify-additivity": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "split-effects"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Rebuild the current reporting total from baseline plus both effects and rounding. Check a negative local balance if present and preserve residuals."
+    }
+  }
+}

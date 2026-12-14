@@ -1,0 +1,42 @@
+{
+  "name": "caption-track-review",
+  "brief": {
+    "inputs": "Permitted media excerpt, exact edit ID, caption track, time base, approved reference transcript, local synchronized player and caption style thresholds.",
+    "deliverable": "caption-fixes.vtt for the accessibility editor with a cue-level defect log and verified timings.",
+    "blocked_if": "track and edit IDs differ or a meaningful sound, speaker change or negation remains unresolved."
+  },
+  "completion_nodes": [
+    "check-playback"
+  ],
+  "nodes": {
+    "map-audio-events": {
+      "role": "newsroom-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index speech turns, simultaneous voices, important sounds and silence by timecode. Use neutral speaker labels and mark unintelligible spans."
+    },
+    "audit-cue-timing": {
+      "role": "qa-eval-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Parse cue starts and ends, compute durations and reading rates, and flag malformed, out-of-bounds or unintended overlapping cues against the supplied limits."
+    },
+    "edit-cues": {
+      "role": "localization-editor",
+      "depends_on": [
+        "map-audio-events",
+        "audit-cue-timing"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Propose a revised same-language track preserving meaningful sounds, speaker labels and negation. Split lines at phrase boundaries and keep uncertain words flagged."
+    },
+    "check-playback": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "edit-cues"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recheck cue durations, reading rates, bounds and overlaps on the revised VTT against the exact edit. Play the local synchronized preview muted. Check text collisions, event alignment and untested cues."
+    }
+  }
+}

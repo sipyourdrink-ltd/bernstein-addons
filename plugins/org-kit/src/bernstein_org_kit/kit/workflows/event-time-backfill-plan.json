@@ -1,0 +1,52 @@
+{
+  "name": "event-time-backfill-plan",
+  "brief": {
+    "inputs": "Synthetic events with occurrence and arrival times, event identity rule, watermark policy, fixture partitions, reporting zone, correction window and daily control totals.",
+    "deliverable": "backfill-plan.json for the pipeline owner, with proposed partitions, exact expected deltas and double-run parity checks.",
+    "blocked_if": "the proposed correction crosses an unapproved partition or a second simulation changes a corrected total."
+  },
+  "completion_nodes": [
+    "reconcile-affected-windows"
+  ],
+  "nodes": {
+    "freeze-window-semantics": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record the reporting zone, half-open interval boundaries, lateness rule and allowed correction window."
+    },
+    "partition-late-events": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "freeze-window-semantics"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Assign each late event to its occurrence partition. Separate duplicates, out-of-window rows and ambiguous timestamps."
+    },
+    "establish-control-totals": {
+      "role": "bi-automations",
+      "depends_on": [
+        "freeze-window-semantics"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compute independent expected totals from the complete synthetic event set after applying the supplied event identity rule."
+    },
+    "simulate-two-backfills": {
+      "role": "tech-automations",
+      "depends_on": [
+        "partition-late-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the proposed merge twice to isolated fixture copies and capture row counts, totals and sorted digests after each pass."
+    },
+    "reconcile-affected-windows": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "establish-control-totals",
+        "simulate-two-backfills"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare both passes with the controls. Verify stable keys, unchanged adjacent partitions and explicit treatment of excluded rows."
+    }
+  }
+}

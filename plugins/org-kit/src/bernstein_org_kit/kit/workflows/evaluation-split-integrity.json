@@ -1,0 +1,50 @@
+{
+  "name": "evaluation-split-integrity",
+  "brief": {
+    "inputs": "Synthetic training and held-out manifests, parent-example IDs, frozen normalization, similarity metric, threshold and required evaluation slices.",
+    "deliverable": "split-overlap.csv for the dataset owner, with overlap groups, affected split counts and a proposed quarantine list.",
+    "blocked_if": "a shared parent crosses splits, an exact duplicate remains or an above-threshold pair lacks disposition."
+  },
+  "completion_nodes": [
+    "check-split-boundaries"
+  ],
+  "nodes": {
+    "inventory-example-families": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Group original cases and their translations, paraphrases and synthetic derivatives by declared parent ID."
+    },
+    "compute-normalized-matches": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Apply the supplied normalization to both splits and collect exact content matches with their original IDs."
+    },
+    "flag-near-neighbors": {
+      "role": "rnd",
+      "depends_on": [
+        "inventory-example-families",
+        "compute-normalized-matches"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Use the fixed similarity measure on remaining cross-split pairs and separate shared family evidence from lexical resemblance."
+    },
+    "draft-quarantine-manifest": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "flag-near-neighbors"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Assign a proposed disposition per group and recalculate remaining held-out coverage by evaluation slice without editing any source."
+    },
+    "check-split-boundaries": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "draft-quarantine-manifest"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify the proposed retained IDs against exact and family matches. Recount losses in each required slice."
+    }
+  }
+}

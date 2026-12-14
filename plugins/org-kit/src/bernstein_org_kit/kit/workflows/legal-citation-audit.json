@@ -1,0 +1,52 @@
+{
+  "name": "legal-citation-audit",
+  "brief": {
+    "inputs": "Draft with numbered claims, authorized primary texts, jurisdiction, as-of date and counsel-supplied subsequent history.",
+    "deliverable": "citation-report.md for licensed counsel with one tested source locator and status per asserted proposition.",
+    "blocked_if": "a material citation is missing, a passage contradicts the proposition or subsequent history is unverified."
+  },
+  "completion_nodes": [
+    "verify-memo-support"
+  ],
+  "nodes": {
+    "enumerate-propositions": {
+      "role": "legal-counsel",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Assign IDs to factual and legal propositions, quoted spans, citations and pinpoint references. Preserve uncited statements."
+    },
+    "resolve-citations": {
+      "role": "legal-assistant",
+      "depends_on": [
+        "enumerate-propositions"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Match each citation to the supplied document ID, issuing body, date and page. Log absent or ambiguous matches without inventing substitutes."
+    },
+    "compare-passages": {
+      "role": "legal-counsel",
+      "depends_on": [
+        "resolve-citations"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Read the passage and surrounding qualifications. Separate quoted language, paraphrase, procedural posture and inference."
+    },
+    "cross-check-history": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "resolve-citations"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match subsequent-history entries to the exact cited version and flag stale or incomplete records at the cutoff."
+    },
+    "verify-memo-support": {
+      "role": "legal-director",
+      "depends_on": [
+        "compare-passages",
+        "cross-check-history"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recount all propositions. Check omitted words and contrary passages against originals, then list mandatory corrections for counsel without filing."
+    }
+  }
+}

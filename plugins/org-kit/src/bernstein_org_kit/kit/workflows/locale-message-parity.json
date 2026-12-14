@@ -1,0 +1,42 @@
+{
+  "name": "locale-message-parity",
+  "brief": {
+    "inputs": "Source and target bundles, pinned locale data, placeholder signatures, runtime fallback rules and synthetic format values.",
+    "deliverable": "message-parity.json for the localization lead with a result per key, locale and tested branch.",
+    "blocked_if": "a required branch is unreachable, a variable changes type or fallback hides a missing translation."
+  },
+  "completion_nodes": [
+    "review-visible-output"
+  ],
+  "nodes": {
+    "index-message-contracts": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Parse message keys, named arguments, types, selectors and fallback paths. Compare structural identifiers before rendered text."
+    },
+    "choose-locale-cases": {
+      "role": "localization-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Derive examples for required plural categories, decimal values and date boundaries from the specified locale data. Mark intentional regional variants."
+    },
+    "exercise-formatting": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "index-message-contracts",
+        "choose-locale-cases"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Render local fixtures with sentinels for each variable. Record the actual selected branch, formatting and fallback locale. Include absent and zero cases."
+    },
+    "review-visible-output": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "exercise-formatting"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Compare rendered values against expected units and label context. Check that truncation or fallback never hides the action, currency or count."
+    }
+  }
+}

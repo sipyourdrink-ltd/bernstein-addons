@@ -1,0 +1,53 @@
+{
+  "name": "course-resource-refresh",
+  "brief": {
+    "inputs": "Current syllabus and reading list, public resource links, stated reuse conditions, target formats and weekly workload limits.",
+    "deliverable": "reading-list-delta.csv for the course lead with objective coverage, access constraints and a justified fallback per replacement.",
+    "blocked_if": "a mandatory outcome loses its only resource or a substitute requires an undisclosed fee or permission."
+  },
+  "completion_nodes": [
+    "review-substitutions"
+  ],
+  "nodes": {
+    "index-objectives": {
+      "role": "learning-designer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map each reading to its week, purpose, prerequisite and expected study time. Mark unique coverage and required versus optional resources."
+    },
+    "check-editions": {
+      "role": "deep-research",
+      "depends_on": [
+        "index-objectives"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check public edition dates, superseding corrections and genuinely available alternatives. Record links and distinguish missing access from an absent resource."
+    },
+    "test-reading-options": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "check-editions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Review the supplied alternative formats for navigable headings, text equivalents and readable order. List formats without a tested route."
+    },
+    "compare-usage": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "check-editions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Separate linking, excerpting and adaptation under supplied rights statements. Identify unknown permissions for human review."
+    },
+    "review-substitutions": {
+      "role": "heritage-curator",
+      "depends_on": [
+        "index-objectives",
+        "test-reading-options",
+        "compare-usage"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify edition and attribution for each proposed substitution. Reconcile weekly workload and objective coverage and retain a dated fallback for each gap."
+    }
+  }
+}

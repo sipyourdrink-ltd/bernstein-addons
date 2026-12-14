@@ -1,0 +1,52 @@
+{
+  "name": "ai-disclosure-inventory",
+  "brief": {
+    "inputs": "Versioned journey screens, synthetic chat transcripts, automation states and the supplied disclosure policy.",
+    "deliverable": "disclosure-matrix.md for product and counsel, with an evidence locator and draft wording for each applicable transition.",
+    "blocked_if": "users cannot tell who is responding at a required transition or a policy exception is undocumented."
+  },
+  "completion_nodes": [
+    "replay-disclosure-path"
+  ],
+  "nodes": {
+    "map-speaker-changes": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Mark transitions into automated responses, assisted human replies and generated summaries in the journey."
+    },
+    "identify-notice-points": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "map-speaker-changes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Attach the relevant supplied policy clause to each transition or flag it for human interpretation."
+    },
+    "inspect-notice-visibility": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "map-speaker-changes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Record visible and accessible labels before and after each transition, including resumed conversations."
+    },
+    "draft-state-specific-copy": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "identify-notice-points",
+        "inspect-notice-visibility"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Propose concise labels that reflect actual authorship and available human help. Link each change to a screen ID."
+    },
+    "replay-disclosure-path": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "draft-state-specific-copy"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace a complete journey including handback to a human. Reject labels that claim oversight absent from the transcript."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "poll-reporting-check",
+  "brief": {
+    "inputs": "Public survey releases for both waves, questionnaires, field dates, weighting notes, published uncertainty and proposed headline.",
+    "deliverable": "poll-brief.md for the data editor with a reproducible comparison or a documented reason to withhold it.",
+    "blocked_if": "a numeric trend relies on incompatible population bases or the proposed significance claim lacks a suitable test."
+  },
+  "completion_nodes": [
+    "verify-headline"
+  ],
+  "nodes": {
+    "compare-instruments": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Align exact question wording, order, survey mode, sampling frame, field dates and exclusions. Flag changes affecting comparability."
+    },
+    "recalculate-deltas": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record denominators and weighting for each wave. Compute percentage-point differences on like bases and identify unavailable uncertainty inputs."
+    },
+    "bound-inference": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "compare-instruments",
+        "recalculate-deltas"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft wording that preserves field dates and scope. Distinguish observed differences from inference, explain relevant breaks and avoid causal language."
+    },
+    "verify-headline": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "bound-inference"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reproduce every stated delta from the tables. Test whether reversing wave order or replacing the denominator exposes unsupported claims in the headline."
+    }
+  }
+}

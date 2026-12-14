@@ -1,0 +1,52 @@
+{
+  "name": "intercompany-breaks",
+  "brief": {
+    "inputs": "Reciprocal subledgers, entity map, invoice and reversal references, cutoff policy and approved translation table.",
+    "deliverable": "intercompany-breaks.csv for group accounting preserving both gross sides and a reason for each residual by pair.",
+    "blocked_if": "entity aliases are ambiguous, a rate is unsupported or netting hides an unexplained counterparty difference."
+  },
+  "completion_nodes": [
+    "retest-pair"
+  ],
+  "nodes": {
+    "standardize-pairs": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map legal entities to ordered counterparty pairs and normalize debit and credit signs. Preserve source currency and source row IDs."
+    },
+    "match-reciprocals": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "standardize-pairs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match opposite entries on pair, reference and transaction currency. Separate timing and reversal mismatches before translation."
+    },
+    "isolate-translation": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "standardize-pairs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Recalculate reporting amounts with the supplied rate date, quotation direction and precision. Keep translation differences by reference."
+    },
+    "build-break-list": {
+      "role": "bi-automations",
+      "depends_on": [
+        "match-reciprocals",
+        "isolate-translation"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Join matched and unmatched IDs to rate effects. Reconcile gross receivables and payables per entity before reporting net breaks."
+    },
+    "retest-pair": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "build-break-list"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the largest gross exposure and any zero-net pair with unmatched lines. Leave eliminations and journals to group accounting."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "feature-time-parity",
+  "brief": {
+    "inputs": "Synthetic observations, prediction cutoffs, event and availability timestamps, training join rules, serving snapshot, default rules and per-feature tolerances.",
+    "deliverable": "feature-parity.csv for the ML platform owner, with matched values, timestamp provenance and the first divergent transformation per feature.",
+    "blocked_if": "a training value became available only after prediction or an unexplained difference exceeds its feature tolerance."
+  },
+  "completion_nodes": [
+    "verify-no-future-input"
+  ],
+  "nodes": {
+    "set-point-in-time-contract": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Define prediction cutoffs, missing-value behavior and equality tolerance per feature before comparing snapshots."
+    },
+    "rebuild-as-of-features": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "set-point-in-time-contract"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reconstruct offline values using only events available by the cutoff. Include a late arrival with an earlier event timestamp."
+    },
+    "decode-serving-snapshot": {
+      "role": "tech-automations",
+      "depends_on": [
+        "set-point-in-time-contract"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map returned features to observation IDs, default rules and transformation versions. Preserve nulls and explicit zeros separately."
+    },
+    "classify-parity-deltas": {
+      "role": "data-steward",
+      "depends_on": [
+        "rebuild-as-of-features",
+        "decode-serving-snapshot"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Attribute differences to temporal joins, defaults, stale values or transformation versions and list unexplained discrepancies."
+    },
+    "verify-no-future-input": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "classify-parity-deltas"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute one boundary observation and the late arrival from source times. Confirm both training and serving obey the recorded cutoff."
+    }
+  }
+}

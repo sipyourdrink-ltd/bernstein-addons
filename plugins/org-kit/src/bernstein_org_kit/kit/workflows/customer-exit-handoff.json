@@ -1,0 +1,53 @@
+{
+  "name": "customer-exit-handoff",
+  "brief": {
+    "inputs": "Masked account brief, executed exit terms, service map, masked export authority record, export inventory, retention instructions, unresolved tickets and balances.",
+    "deliverable": "exit-dependencies.md for the service owner mapping each proposed handoff to evidence, dependencies, deadline and human owner.",
+    "blocked_if": "an export depends on unverified authority, a retention instruction conflicts with proposed disposal or a critical handoff is unowned."
+  },
+  "completion_nodes": [
+    "challenge-sequence"
+  ],
+  "nodes": {
+    "index-exit-scope": {
+      "role": "vp-sales",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List covered services, requested dates, documented commitments and open cases. Isolate disputed dates and unconfirmed requests."
+    },
+    "trace-portability": {
+      "role": "solutions-architect",
+      "depends_on": [
+        "index-exit-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check the supplied authority record against the proposed export scope and dates. Map documented formats, dependencies and unsupported fields without exporting content."
+    },
+    "locate-exit-terms": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "index-exit-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Cite applicable delivery, notice, preservation and return provisions and flag competing obligations for human counsel."
+    },
+    "reconcile-final-period": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "index-exit-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare billed periods, credits and outstanding amounts with supplied cutoff dates. Label estimates and contested amounts separately."
+    },
+    "challenge-sequence": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "trace-portability",
+        "locate-exit-terms",
+        "reconcile-final-period"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify dependencies and owners for each proposed action. Highlight irreversible steps requiring separate authorization. Do not transfer, delete or terminate anything."
+    }
+  }
+}

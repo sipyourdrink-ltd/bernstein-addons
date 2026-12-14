@@ -4,7 +4,27 @@
 
 Role charters, standard operating procedures, domain-scoped organisation presets, a deterministic workflow DAG compiler, and a fail-closed stage runner built on [Bernstein](https://pypi.org/project/bernstein/) and [`bernstein-role-pack`](https://github.com/sipyourdrink-ltd/bernstein-addons/blob/main/plugins/role-pack/README.md).
 
-`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 36 roles, 16 SOPs, 20 workflows, 32 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
+`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 44 roles, 16 SOPs, 125 workflows, 137 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
+
+## Start with an outcome
+
+The [catalog](CATALOG.md) links situations to inputs, deliverables and specific reasons to stop. Use a local checkout for these additions. The pinned release below predates the expanded catalog.
+
+```sh
+bernstein-org-kit workflows show seed-to-news-draft
+bernstein-org-kit workflows compile agent-delegation-boundaries
+bernstein-org-kit scenarios --department finance
+```
+
+Use a **fresh** `init --preset full` directory to install the complete catalog. Existing files are preserved by default. For upgrades, compare and merge custom roles, policy, scenarios and templates before use. The smaller presets retain their original scope.
+
+A workflow can opt into a `brief` with `inputs`, `deliverable` and `blocked_if`. Every node in such a graph needs an `instruction`. These fields enter the prompt and deterministic hashes. The original graphs keep their previous shape and hashes. The workflow brief is trusted configuration. Treat incoming records as untrusted data and redact sensitive fields before use.
+
+- Roles exchange evidence. A brief's dependencies never silently grant organization-wide review rights. Use an independent reviewer allowed by the active role policy, such as the producer's manager. A final check in the graph does not itself accept an artifact.
+- For workflows with a `brief`, `run --execute` requires one `--predecessor STAGE=SHA256` per direct dependency. Previews can omit digests. The runner checks only the identifiers and digest syntax of these declarations. Verify artifact bytes and independent acceptance separately against role-pack receipts. Never infer acceptance from a subprocess exit code.
+- Textual stop conditions guide reviewers. They are not machine-executed business rules. Keep spending, sending, live changes and professional decisions with the designated human.
+
+Design references include [NIST on agent standards](https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure), [repeated agent evaluations](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [public procurement](https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/the-sourcing-playbook-html), [professional services](https://www.thomsonreuters.com/en/institute/reports/2026-ai-in-professional-services-report), [Crossref corrections](https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/) and [accessible media](https://www.w3.org/WAI/media/av/captions/). These are examples of real tasks and checks. No certification or market ranking is implied.
 
 ## Proof in one command
 
@@ -56,7 +76,7 @@ Choose a preset sized to your team so you do not load unused departments into `r
 | `secops` | 12 | 3 | 5 | Vulnerability/CVE hotfixes, MCP & plugin supply-chain vetting, OWASP Agentic & ISO 42001 review |
 | `product` | 14 | 2 | 6 | Spec-to-release PRD/UX/a11y gates, deprecations, incident follow-through |
 | `compliance` | 19 | 5 | 6 | AI governance, SOC2 audit packs, FinOps cloud + token spend, 3-way P2P, legal review, enterprise RFPs |
-| `full` | 36 | 16 | 20 | Complete multi-department organisation (+ 32 scenarios, 9 authoring templates, 6 starter tasks) |
+| `full` | 44 | 16 | 125 | Complete multi-department organisation (+ 137 scenarios, 9 authoring templates, 6 starter tasks) |
 
 ```sh
 # Minimal developer workspace (default)
@@ -144,12 +164,13 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 ## Starter kit catalog
 
 <details>
-<summary>Full catalog: 36 roles, 16 SOPs, 20 workflows, and 32 scenarios (<code>--preset full</code>)</summary>
+<summary>Full catalog: 44 roles, 16 SOPs, 125 workflows, and 137 scenarios (<code>--preset full</code>)</summary>
 
-### All 36 roles (`--preset full`, every manager ≤ 7 direct reports)
+### All 44 roles (`--preset full`, every manager ≤ 7 direct reports)
 
 | Role | Reports to | Tier | Human approval gates |
 |---|---|---|---|
+| `accounting-analyst` | `cfo-finance` | `tier-1-reasoning` | `money`, `legal-commitment`, `personal-data`, `external-send` |
 | `advisor` | `owner` | `tier-1-reasoning` | `money`, `external-send`, `public-post`, `deletion`, `credentials`, `legal-commitment`, `production-change`, `personal-data` |
 | `ai-governance-officer` | `ceo` | `tier-1-reasoning` | `legal-commitment`, `personal-data`, `production-change`, `public-post` |
 | `ai-red-teamer` | `security-review` | `tier-1-reasoning` | `credentials`, `production-change`, `personal-data` |
@@ -161,14 +182,21 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 | `communications-controller` | `ceo` | `tier-1-reasoning` | `external-send`, `public-post`, `personal-data` |
 | `cto-tech` | `owner` | `tier-1-reasoning` | `money`, `deletion`, `credentials`, `production-change`, `personal-data` |
 | `data-platform-engineer` | `technical-supervisor` | `tier-2-coding` | `production-change`, `deletion`, `personal-data`, `credentials` |
+| `data-steward` | `ai-governance-officer` | `tier-1-reasoning` | `personal-data`, `deletion`, `production-change`, `external-send` |
 | `deep-research` | `ceo` | `tier-1-reasoning` | `external-send`, `personal-data`, `money` |
 | `finops-controller` | `cfo-finance` | `tier-2-coding` | `money`, `production-change` |
+| `heritage-curator` | `deep-research` | `tier-1-reasoning` | `personal-data`, `legal-commitment`, `public-post`, `deletion` |
 | `hr-director` | `owner` | `tier-1-reasoning` | `personal-data`, `credentials`, `deletion`, `legal-commitment`, `external-send` |
+| `learning-designer` | `hr-director` | `tier-1-reasoning` | `personal-data`, `external-send`, `public-post` |
 | `legal-assistant` | `legal-director` | `tier-3-extraction` | `external-send`, `personal-data`, `deletion` |
 | `legal-compliance` | `legal-director` | `tier-1-reasoning` | `legal-commitment`, `personal-data`, `public-post` |
 | `legal-contracts` | `legal-director` | `tier-1-reasoning` | `legal-commitment`, `money`, `external-send`, `personal-data` |
 | `legal-counsel` | `legal-director` | `tier-1-reasoning` | `legal-commitment`, `external-send`, `personal-data` |
 | `legal-director` | `owner` | `tier-1-reasoning` | `legal-commitment`, `external-send`, `personal-data`, `public-post` |
+| `localization-editor` | `communications-controller` | `tier-1-reasoning` | `personal-data`, `external-send`, `public-post` |
+| `model-evaluation-scientist` | `ai-governance-officer` | `tier-1-reasoning` | `personal-data`, `money`, `production-change` |
+| `newsroom-editor` | `communications-controller` | `tier-1-reasoning` | `public-post`, `external-send`, `personal-data` |
+| `procurement-analyst` | `cfo-finance` | `tier-1-reasoning` | `money`, `legal-commitment`, `personal-data`, `external-send` |
 | `product-manager` | `vp-product` | `tier-1-reasoning` | `external-send`, `public-post`, `personal-data` |
 | `qa-eval-engineer` | `technical-supervisor` | `tier-2-coding` | `production-change`, `personal-data` |
 | `release-manager` | `technical-supervisor` | `tier-2-coding` | `production-change`, `public-post`, `credentials` |
@@ -208,7 +236,9 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 | `SOP-SEC-02` | `security-review` | `mcp-plugin-vetting` | MCP server and third-party plugin security vetting |
 | `SOP-SUPPORT-01` | `cto-tech` | `support-resolution` | Support resolution |
 
-### All 20 workflows (`--preset full`)
+### Original 20 graphs
+
+See the [catalog by outcome](CATALOG.md) for workflows with detailed briefs.
 
 | Workflow | Stages | Completion node |
 |---|---:|---|
@@ -241,7 +271,7 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 python -m unittest discover -s plugins/org-kit/tests -v
 ```
 
-Tested on Python 3.12 against Bernstein `3.24.1` and `4.0.0`.
+The CI matrix covers Python 3.12 with Bernstein `3.24.1`, `4.0.0` and `4.0.1`.
 
 ## Licence
 

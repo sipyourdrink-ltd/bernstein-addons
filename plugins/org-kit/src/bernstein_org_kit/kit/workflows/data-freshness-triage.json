@@ -1,0 +1,49 @@
+{
+  "name": "data-freshness-triage",
+  "brief": {
+    "inputs": "Scheduled runs, source event timestamps, load and refresh clocks, newest displayed event per partition, reporting calendar including a closure and freshness objective.",
+    "deliverable": "freshness-timeline.md for the dashboard owner, locating the first stale boundary with measured delay and a scoped display warning.",
+    "blocked_if": "a critical timestamp lacks a timezone or the proposed display still labels stale data as current."
+  },
+  "completion_nodes": [
+    "check-freshness-verdict"
+  ],
+  "nodes": {
+    "derive-expected-delivery": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Calculate the latest required event window from the business calendar and freshness objective, including planned closures."
+    },
+    "measure-pipeline-lag": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Align source, ingestion and transformation clocks in UTC. Record latest event time separately from the time each job ran."
+    },
+    "inspect-cache-age": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Compare the dashboard refresh stamp with its newest represented event and list stale partitions hidden by a fresh cache timestamp."
+    },
+    "localize-first-delay": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "derive-expected-delivery",
+        "measure-pipeline-lag",
+        "inspect-cache-age"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Order missed deadlines by stage, identify the first stale boundary and draft an as-of warning with the affected window."
+    },
+    "check-freshness-verdict": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "localize-first-delay"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recalculate the deadline for an ordinary day and a closure. Verify a successful empty refresh cannot reset event freshness."
+    }
+  }
+}

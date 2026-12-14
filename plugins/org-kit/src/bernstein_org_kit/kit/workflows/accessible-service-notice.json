@@ -1,0 +1,52 @@
+{
+  "name": "accessible-service-notice",
+  "brief": {
+    "inputs": "Official public service change record, effective dates, approved contact routes, supported languages, channel limits and accessibility checklist.",
+    "deliverable": "service-notice.md for the service owner with aligned web, print and phone drafts and a verified fallback route.",
+    "blocked_if": "a deadline differs by channel or the only alternative requires the unavailable service."
+  },
+  "completion_nodes": [
+    "check-service-copy"
+  ],
+  "nodes": {
+    "pin-service-change": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract what changes, when, for whom and which exceptions remain from the official record. Cite local time zone and alternate contact routes."
+    },
+    "draft-channel-variants": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "pin-service-change"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft web, print and spoken versions in plain language. Give the next action first and preserve exceptions, costs, dates and a non-digital route."
+    },
+    "compare-locales": {
+      "role": "localization-editor",
+      "depends_on": [
+        "draft-channel-variants"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Draft each requested translation. Align action verbs, numbers, local dates and contact information across versions. Flag ambiguous deadlines and terms for qualified review."
+    },
+    "walk-alternative-route": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "draft-channel-variants"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Simulate an unavailable website and a screen-reader route from the supplied service information. Record dead ends and inaccessible instructions."
+    },
+    "check-service-copy": {
+      "role": "communications-controller",
+      "depends_on": [
+        "compare-locales",
+        "walk-alternative-route"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile all channel versions against the dated source. Mark unresolved exceptions for the service owner without publishing or contacting residents."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "duplicate-event-reconciliation",
+  "brief": {
+    "inputs": "Synthetic event payloads and IDs, replay metadata, business identity keys, permitted retransmission differences, state transitions and independent usage totals.",
+    "deliverable": "duplicate-ledger.csv for the metering lead, partitioning input rows into originals, safe repeats and unresolved conflicts.",
+    "blocked_if": "the same event ID has conflicting payloads or the proposed deduplication collapses distinct valid events."
+  },
+  "completion_nodes": [
+    "verify-usage-conservation"
+  ],
+  "nodes": {
+    "define-event-equivalence": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Separate transport identity from business identity and state which fields may vary across legitimate retransmissions."
+    },
+    "group-replayed-rows": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "define-event-equivalence"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Cluster matching IDs and payload fingerprints. Preserve conflicting payloads and distinct events with identical timestamps."
+    },
+    "rebuild-usage-by-period": {
+      "role": "bi-automations",
+      "depends_on": [
+        "group-replayed-rows"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Calculate current and proposed usage per period on fixture copies. Keep disputed events outside the confirmed adjustment."
+    },
+    "stress-test-event-identity": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "group-replayed-rows"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check two valid same-time events, an exact repeat and a conflicting reuse of an ID. Record expected and actual classes."
+    },
+    "verify-usage-conservation": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "rebuild-usage-by-period",
+        "stress-test-event-identity"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile all input rows to disjoint classes and check the adjustment against independent totals. Flag unresolved exposure without altering billing."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "uncertain-attempt-reconciliation",
+  "brief": {
+    "inputs": "Original attempt ID, synthetic event stream, acknowledgment records, artifact digests and reconciliation cutoff.",
+    "deliverable": "attempt-reconciliation.json for the duty lead, tying each proposed state to evidence for the original attempt only.",
+    "blocked_if": "receipts disagree, an artifact digest differs or the observed state remains UNKNOWN at the cutoff."
+  },
+  "completion_nodes": [
+    "challenge-retry-disposition"
+  ],
+  "nodes": {
+    "pin-original-attempt": {
+      "role": "technical-supervisor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Freeze the task ID, original attempt ID, submission time and expected artifact. Record a hold on further attempts in the draft."
+    },
+    "order-observed-events": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "pin-original-attempt"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Separate dispatch, receipt, report and acceptance events by ID and sequence. Mark gaps and clock disagreements."
+    },
+    "match-result-digests": {
+      "role": "tech-automations",
+      "depends_on": [
+        "pin-original-attempt"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare expected outputs against available artifact metadata and exact digests without reissuing the request."
+    },
+    "classify-attempt-state": {
+      "role": "swarm-coordinator",
+      "depends_on": [
+        "order-observed-events",
+        "match-result-digests"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Distinguish confirmed completion, confirmed failure and UNKNOWN. For unresolved cases list the missing receipt and responsible human."
+    },
+    "challenge-retry-disposition": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "classify-attempt-state"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify that a missing acknowledgment alone cannot establish failure and that no replacement attempt has been proposed."
+    }
+  }
+}

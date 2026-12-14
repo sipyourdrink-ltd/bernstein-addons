@@ -1,0 +1,50 @@
+{
+  "name": "bank-reconciliation",
+  "brief": {
+    "inputs": "Masked statement, cash ledger, prior open items, cutoff, currency precision and authorized matching rules.",
+    "deliverable": "bank-bridge.csv for the controller with a closing balance bridge and age for each outstanding item.",
+    "blocked_if": "either side fails its own opening-to-closing check, a match reuses a row or an unexplained residual remains."
+  },
+  "completion_nodes": [
+    "review-cash-bridge"
+  ],
+  "nodes": {
+    "normalize-statement": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Check statement sequence and opening plus signed activity against closing by masked account and currency. Preserve original transaction references."
+    },
+    "roll-forward-ledger": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Rebuild book activity from opening cash. Carry prior reconciling items separately and label reversals with their original IDs."
+    },
+    "pair-transactions": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "normalize-statement",
+        "roll-forward-ledger"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match exact references first and use only approved batch rules thereafter. Keep ambiguous pairs unmatched and track consumed rows."
+    },
+    "explain-residual": {
+      "role": "bi-automations",
+      "depends_on": [
+        "pair-transactions"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Bridge statement to book by signed timing differences, pending fees and unresolved entries. Date each exception from first appearance."
+    },
+    "review-cash-bridge": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "explain-residual"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Independently sum the bridge and test the oldest open item against prior periods. Identify any reused row and prohibit balancing entries."
+    }
+  }
+}

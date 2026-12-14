@@ -1,0 +1,52 @@
+{
+  "name": "contract-amendment-map",
+  "brief": {
+    "inputs": "Versioned master agreement, schedules, order forms, amendment history and counsel's precedence playbook.",
+    "deliverable": "clause-lineage.csv for counsel with every changed clause linked to its prior text and affected cross-references.",
+    "blocked_if": "a referenced schedule is absent or competing effective versions cannot be ordered under the playbook."
+  },
+  "completion_nodes": [
+    "check-precedence"
+  ],
+  "nodes": {
+    "index-instruments": {
+      "role": "legal-compliance",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Assign each signed instrument and draft a version ID. Record its date, status, hash and incorporated documents."
+    },
+    "trace-replacements": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "index-instruments"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Link each amendment to its exact clause and effective interval. Distinguish additions, partial edits and complete replacements."
+    },
+    "find-inbound-references": {
+      "role": "legal-assistant",
+      "depends_on": [
+        "index-instruments"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Index every cross-reference to a section number or defined term, including references in order forms. Retain source and target IDs."
+    },
+    "build-lineage": {
+      "role": "legal-counsel",
+      "depends_on": [
+        "trace-replacements",
+        "find-inbound-references"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join affected IDs to the reference index. Map previous and proposed text to each dependent clause. Flag dangling references and conflicting dates for counsel."
+    },
+    "check-precedence": {
+      "role": "legal-director",
+      "depends_on": [
+        "build-lineage"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Retrace each partial replacement from the signed base through the addenda. Flag any draft treated as effective and record open questions."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "subprocessor-change-trace",
+  "brief": {
+    "inputs": "Dated old and new processor lists, service dependency inventory, data categories, signed processing terms and notice record.",
+    "deliverable": "processor-delta.csv for the privacy lead tracing every changed entity to affected services, regions and review dates.",
+    "blocked_if": "an entity lacks a parent link, a processing location is unknown or the notice history cannot be verified."
+  },
+  "completion_nodes": [
+    "check-chain-ends"
+  ],
+  "nodes": {
+    "diff-entities": {
+      "role": "procurement-analyst",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Align legal entity identifiers and dated aliases. Distinguish additions, removals, renames and regional changes."
+    },
+    "trace-dependencies": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "diff-entities"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each changed entity through its parent service to affected data categories and destinations. Flag unknown downstream branches."
+    },
+    "extract-notice-terms": {
+      "role": "legal-contracts",
+      "depends_on": [
+        "diff-entities"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Cite notice channels, recorded dates, response windows and evidence requirements under the applicable agreement version."
+    },
+    "build-review-list": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "trace-dependencies",
+        "extract-notice-terms"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Link each service path to its terms, evidence gaps and responsible owner. Highlight unresolved onward transfers for human review."
+    },
+    "check-chain-ends": {
+      "role": "legal-director",
+      "depends_on": [
+        "build-review-list"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace each changed leaf to the contracting party. Verify the notice timeline and mark unanswered questions without accepting terms."
+    }
+  }
+}

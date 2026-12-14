@@ -1,0 +1,43 @@
+{
+  "name": "authority-record-split",
+  "brief": {
+    "inputs": "Approved public work and place authority exports, variant labels, language tags, historical dates and local catalogue references.",
+    "deliverable": "authority-proposals.csv for the cataloguer with supporting references and a reversible disposition for each heading.",
+    "blocked_if": "a proposed match rests on spelling alone or would combine incompatible historical entities."
+  },
+  "completion_nodes": [
+    "test-reversibility"
+  ],
+  "nodes": {
+    "cluster-labels": {
+      "role": "localization-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Group spelling and transliteration candidates while retaining original script, language, punctuation and source ID. Keep homographs as distinct candidates."
+    },
+    "trace-authorities": {
+      "role": "deep-research",
+      "depends_on": [
+        "cluster-labels"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare public authority references, date ranges, geographic context or edition relationships. Record conflicting IDs and citations for each candidate pair."
+    },
+    "draft-crosswalk": {
+      "role": "heritage-curator",
+      "depends_on": [
+        "trace-authorities"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Propose separate, linked or unresolved headings with explicit evidence for each. Preserve former IDs and identify affected catalogue references."
+    },
+    "test-reversibility": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "draft-crosswalk"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Apply the proposed crosswalk only to an isolated fixture. Check that reversing it restores every local reference and that unresolved records remain distinct."
+    }
+  }
+}

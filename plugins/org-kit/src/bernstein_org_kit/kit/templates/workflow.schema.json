@@ -3,8 +3,21 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "nodes", "completion_nodes"],
+  "if": {"required": ["brief"]},
+  "then": {"properties": {"nodes": {"additionalProperties": {"required": ["instruction"]}}}},
+  "else": {"properties": {"nodes": {"additionalProperties": {"not": {"required": ["instruction"]}}}}},
   "properties": {
     "name": {"$ref": "#/$defs/id"},
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inputs", "deliverable", "blocked_if"],
+      "properties": {
+        "inputs": {"$ref": "#/$defs/text"},
+        "deliverable": {"$ref": "#/$defs/text"},
+        "blocked_if": {"$ref": "#/$defs/text"}
+      }
+    },
     "completion_nodes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
     "nodes": {
       "type": "object",
@@ -17,11 +30,15 @@
         "required": ["role", "depends_on", "timeout_seconds"],
         "properties": {
           "role": {"$ref": "#/$defs/id"},
+          "instruction": {"$ref": "#/$defs/text"},
           "depends_on": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
           "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 3600}
         }
       }
     }
   },
-  "$defs": {"id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,79}$"}}
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,79}$"},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 2000, "not": {"pattern": "[\\u0000\\ud800-\\udfff]"}}
+  }
 }

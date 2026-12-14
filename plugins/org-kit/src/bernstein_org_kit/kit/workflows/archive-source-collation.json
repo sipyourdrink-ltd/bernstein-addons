@@ -1,0 +1,50 @@
+{
+  "name": "archive-source-collation",
+  "brief": {
+    "inputs": "Authorized witnesses with edition identifiers, page anchors, transcription conventions, chosen base text and editorial normalization rules.",
+    "deliverable": "variants.tsv for the scholarly editor with locus, witness, original reading, proposed interpretation and uncertainty.",
+    "blocked_if": "a conjectural reading is presented as attested or a normalization destroys a meaningful variant."
+  },
+  "completion_nodes": [
+    "review-apparatus"
+  ],
+  "nodes": {
+    "identify-witnesses": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Assign a stable siglum to each witness, identify dependent reprints and note missing leaves. Pin the base edition and citation scheme."
+    },
+    "define-normalization": {
+      "role": "localization-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Describe tokenization, punctuation, script and spelling rules for comparison. Preserve the diplomatic transcription alongside all normalized forms."
+    },
+    "align-passages": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "identify-witnesses",
+        "define-normalization"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Build a locus-to-page map across witnesses. Mark insertions, omissions and transpositions explicitly and report unmatched spans."
+    },
+    "annotate-variants": {
+      "role": "heritage-curator",
+      "depends_on": [
+        "align-passages"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Record each attested reading with its witness and location. Mark proposed emendations separately, preserving alternatives when evidence is tied."
+    },
+    "review-apparatus": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "annotate-variants"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconstruct each supplied passage from the base and variants. Compare it to the original transcription and list any irreversible loss."
+    }
+  }
+}

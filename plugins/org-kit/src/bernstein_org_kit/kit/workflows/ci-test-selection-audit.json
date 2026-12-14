@@ -1,0 +1,52 @@
+{
+  "name": "ci-test-selection-audit",
+  "brief": {
+    "inputs": "Test and CI job graphs, synthetic change sets, full-suite outcomes and durations, blocking test list, selection rules, fallback policy and time budget.",
+    "deliverable": "selection-audit.csv for the CI maintainer, with missed failures, retained suite coverage and estimated runtime savings.",
+    "blocked_if": "a known blocking failure is skipped or an unknown dependency has no full-suite fallback."
+  },
+  "completion_nodes": [
+    "check-selection-fallbacks"
+  ],
+  "nodes": {
+    "freeze-reference-runs": {
+      "role": "qa-eval-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Pair each change set with full-suite results, required blocking tests and observed job durations."
+    },
+    "replay-selection-rules": {
+      "role": "tech-automations",
+      "depends_on": [
+        "freeze-reference-runs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the proposed selector to each historical change without modifying CI. List chosen suites and reasons for exclusions."
+    },
+    "calculate-missed-failures": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "replay-selection-rules"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Intersect excluded tests with recorded failures. Count missed blocking cases and separate inconclusive runs."
+    },
+    "estimate-critical-path-savings": {
+      "role": "rnd",
+      "depends_on": [
+        "replay-selection-rules"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Rebuild job dependencies under selected and full runs. Compare elapsed critical paths separately from total worker time."
+    },
+    "check-selection-fallbacks": {
+      "role": "release-manager",
+      "depends_on": [
+        "calculate-missed-failures",
+        "estimate-critical-path-savings"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Inspect every missed case and verify that unknown paths or graph changes trigger the documented fallback before recommending use."
+    }
+  }
+}

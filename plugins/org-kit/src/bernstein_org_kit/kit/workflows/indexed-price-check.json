@@ -1,0 +1,43 @@
+{
+  "name": "indexed-price-check",
+  "brief": {
+    "inputs": "Signed price adjustment clause, base prices, supplied index vintages, eligible quantities, caps, floors, notice and proposed schedule.",
+    "deliverable": "index-calculation.csv for the contract manager reproducing each proposed rate with its source period and bounded adjustment.",
+    "blocked_if": "the clause names a different series, a base value is unusable or effective dates and notice evidence disagree."
+  },
+  "completion_nodes": [
+    "verify-schedule"
+  ],
+  "nodes": {
+    "parse-adjustment": {
+      "role": "legal-contracts",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Cite the index series, lag, revision rule, eligible cost share, adjustment date, caps, floors and rounding sequence."
+    },
+    "pin-vintages": {
+      "role": "procurement-analyst",
+      "depends_on": [
+        "parse-adjustment"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match base and comparison observations to the required publication vintage. Identify rebasing and unavailable observations."
+    },
+    "recalculate-prices": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "pin-vintages"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the documented formula in order, retaining raw and bounded changes. Multiply price differences by eligible units only."
+    },
+    "verify-schedule": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "recalculate-prices"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute the largest adjustment and check cap and floor treatment against the clause. List disputed effective dates without accepting new prices."
+    }
+  }
+}

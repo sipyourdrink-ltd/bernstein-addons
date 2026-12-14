@@ -1,0 +1,52 @@
+{
+  "name": "ocr-sampling-plan",
+  "brief": {
+    "inputs": "Permitted page images, OCR text, representative strata, verified sample transcripts, normalization policy and predeclared thresholds.",
+    "deliverable": "ocr-quality.csv for the archive lead with raw error counts, denominators and failures by stratum.",
+    "blocked_if": "a required script lacks reference text or normalization would hide distinctions needed by readers."
+  },
+  "completion_nodes": [
+    "review-search-impact"
+  ],
+  "nodes": {
+    "freeze-sample": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record the sampling rule and page IDs before inspecting errors. Include columns, marginalia and minority scripts. Keep calibration and evaluation pages separate."
+    },
+    "align-pages": {
+      "role": "heritage-curator",
+      "depends_on": [
+        "freeze-sample"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match each transcript and OCR output to its image region. Flag missing columns and uncertain readings without silently repairing them."
+    },
+    "define-equivalences": {
+      "role": "localization-editor",
+      "depends_on": [
+        "freeze-sample"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "List allowed Unicode, line-break and hyphenation rules for each script. Keep meaningful marks and historical spellings distinct."
+    },
+    "measure-error": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "align-pages",
+        "define-equivalences"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compute character edit distance divided by reference character count before and after permitted normalization. Report empty references separately and retain stratum counts."
+    },
+    "review-search-impact": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "measure-error"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check thresholds per stratum and inspect how errors affect named search tasks. Separate reprocessing, manual transcription and unresolved coverage decisions."
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "figure-data-reconciliation",
+  "brief": {
+    "inputs": "Figure exports, captions, approved aggregate tables, transformation notes, missing-value conventions and rounding tolerance.",
+    "deliverable": "figure-checks.csv for the journal editor with plotted values, recalculations, differences and source cells.",
+    "blocked_if": "an axis transformation is undocumented or a difference outside tolerance remains unexplained."
+  },
+  "completion_nodes": [
+    "review-figure-notes"
+  ],
+  "nodes": {
+    "bind-panels": {
+      "role": "newsroom-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record panel IDs, group labels, axis limits, units, legends, exclusions and error-bar descriptions from figures and captions."
+    },
+    "recompute-series": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Reproduce series from aggregate source tables using documented transformations. Log formula, denominator, missingness and uncertainty method per value."
+    },
+    "compare-points": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "bind-panels",
+        "recompute-series"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Align by panel, category and time. Compare exact underlying values where available, report digitization uncertainty separately and flag tolerance breaches."
+    },
+    "inspect-encoding": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "bind-panels"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Inspect scale breaks, legend ambiguity, color-only distinctions and whether corresponding text alternatives describe the actual comparison."
+    },
+    "review-figure-notes": {
+      "role": "communications-controller",
+      "depends_on": [
+        "compare-points",
+        "inspect-encoding"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check that each reported discrepancy has a source cell or visible feature and a proposed action. Mark uncheckable panels for author clarification."
+    }
+  }
+}

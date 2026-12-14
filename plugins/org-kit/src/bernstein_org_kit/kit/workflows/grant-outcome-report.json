@@ -1,0 +1,52 @@
+{
+  "name": "grant-outcome-report",
+  "brief": {
+    "inputs": "Approved award milestones, reporting and disclosure conditions, indicator dictionary, reporting interval, aggregate service counts, suppression rules and dated activity log.",
+    "deliverable": "grant-progress.md for the program director with a source table, variances and explanations of missing outcomes.",
+    "blocked_if": "repeat visits are counted as unique participants or a claimed outcome has only activity data."
+  },
+  "completion_nodes": [
+    "review-grant-claims"
+  ],
+  "nodes": {
+    "fix-reporting-basis": {
+      "role": "chief-of-staff",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List deliverables due this period, target definitions and cutoffs. Mark changed targets with their approval record and original baseline."
+    },
+    "reconcile-indicators": {
+      "role": "bi-automations",
+      "depends_on": [
+        "fix-reporting-basis"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recompute aggregate measures using the supplied definitions. Show numerator, denominator, period, suppressed cells and duplicates by indicator."
+    },
+    "test-attribution": {
+      "role": "rnd",
+      "depends_on": [
+        "fix-reporting-basis"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Separate delivered activities, observed changes and evidence of contribution. Identify rival explanations and missing follow-up intervals."
+    },
+    "draft-progress": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "reconcile-indicators",
+        "test-attribution"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Write a target-by-target narrative citing indicator IDs. Explain shortfalls and distinguish measured results from intended future benefits."
+    },
+    "review-grant-claims": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "draft-progress"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the narrative against written reporting and disclosure conditions. Confirm unsupported impact statements and identifying figures are absent before human review."
+    }
+  }
+}

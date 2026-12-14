@@ -1,0 +1,52 @@
+{
+  "name": "preference-sync-replay",
+  "brief": {
+    "inputs": "Synthetic duplicate, late, skewed and cross-channel events, approved state-transition rules, offline test sink, propagation limit and expected snapshots.",
+    "deliverable": "preference-replay.json for the privacy engineer comparing expected and observed states at every sink and checkpoint.",
+    "blocked_if": "a withdrawn preference is reactivated without valid evidence, event precedence is ambiguous or propagation exceeds the supplied limit."
+  },
+  "completion_nodes": [
+    "verify-withdrawal"
+  ],
+  "nodes": {
+    "pin-state-table": {
+      "role": "legal-compliance",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record allowed transitions, time precedence, purpose boundaries and unknown-state rules from the approved policy."
+    },
+    "build-replay": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "pin-state-table"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Encode the supplied cases as local replay fixtures with event and arrival times. Keep event IDs synthetic and traceable to the original rows."
+    },
+    "derive-expectations": {
+      "role": "bi-automations",
+      "depends_on": [
+        "pin-state-table"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Derive expected states by synthetic ID, purpose and checkpoint from the original fixture and policy. Tally active, suppressed and unknown states."
+    },
+    "compare-sinks": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "build-replay",
+        "derive-expectations"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Replay locally in time and arrival order. Compare states by synthetic ID even when totals match. Record count differences, lag and first divergent events."
+    },
+    "verify-withdrawal": {
+      "role": "technical-supervisor",
+      "depends_on": [
+        "compare-sinks"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Independently replay the late import after withdrawal and repeat a duplicate. Verify idempotence and isolation across purposes without changing live preferences."
+    }
+  }
+}

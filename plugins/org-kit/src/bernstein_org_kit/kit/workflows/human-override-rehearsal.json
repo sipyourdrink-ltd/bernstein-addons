@@ -1,0 +1,52 @@
+{
+  "name": "human-override-rehearsal",
+  "brief": {
+    "inputs": "An offline simulator, synthetic work queue, cancellation checkpoints, operator status displays, response deadline and expected terminal states.",
+    "deliverable": "override-timeline.json for the operations lead, reconciling every queued action to an observed terminal or held state.",
+    "blocked_if": "work starts after the stop boundary, an acknowledgment exceeds its deadline or a pending effect has no owner."
+  },
+  "completion_nodes": [
+    "review-stop-evidence"
+  ],
+  "nodes": {
+    "define-stop-boundary": {
+      "role": "product-manager",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Set the effective stop event and define how queued, running and completed tasks must be reported."
+    },
+    "rehearse-stop": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "define-stop-boundary"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Simulate a stop before dispatch, during execution and just before completion. Record ordered event IDs and elapsed times."
+    },
+    "account-for-residual-work": {
+      "role": "runtime-reliability-engineer",
+      "depends_on": [
+        "rehearse-stop"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reconcile queue entries with acknowledgments and list any in-flight effects that still require human attention."
+    },
+    "check-operator-feedback": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "rehearse-stop"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare the status shown to the operator with each trace, including delayed acknowledgments and pending effects."
+    },
+    "review-stop-evidence": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "account-for-residual-work",
+        "check-operator-feedback"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify that each status agrees with the queue and that restart requires an explicit decision. Record the worst measured delay."
+    }
+  }
+}

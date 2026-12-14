@@ -1,0 +1,51 @@
+{
+  "name": "fundraising-appeal-proof",
+  "brief": {
+    "inputs": "Draft appeal, approved public program facts, aggregate cost model, campaign restrictions, disclosure rules and synthetic-content inventory.",
+    "deliverable": "appeal-review.md for the charity lead with claim-by-claim evidence, disclosure questions and a held draft.",
+    "blocked_if": "a fictional testimonial is presented as real or a suggested donation amount implies an unsupported guaranteed result."
+  },
+  "completion_nodes": [
+    "review-appeal"
+  ],
+  "nodes": {
+    "inventory-promises": {
+      "role": "newsroom-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract statements about urgency, beneficiaries, matching, allocation and results. Identify first-person or illustrative material and label its provenance."
+    },
+    "reconcile-cost-example": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Rebuild each suggested contribution example from approved aggregate costs, dates and assumptions. Flag ranges, overhead and constraints on attribution."
+    },
+    "check-synthetic-content": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "inventory-promises"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match generated depictions and text to disclosure rules and approvals. Flag deceptive framing and any use of personal targeting data."
+    },
+    "bound-claims": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "inventory-promises",
+        "reconcile-cost-example"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare claims with campaign restrictions and source figures. Record conditions on use, matching terms and unresolved representations for human review."
+    },
+    "review-appeal": {
+      "role": "communications-controller",
+      "depends_on": [
+        "check-synthetic-content",
+        "bound-claims"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify that each retained promise has evidence and required disclosure. Separate unresolved copy from the candidate draft. Do not contact donors or collect funds."
+    }
+  }
+}

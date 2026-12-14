@@ -1,0 +1,51 @@
+{
+  "name": "correction-impact-map",
+  "brief": {
+    "inputs": "Published version snapshots, an authenticated correction record, distribution inventory and correction policy.",
+    "deliverable": "correction-map.csv for the standards editor with a disposition for every version and channel.",
+    "blocked_if": "the disputed wording cannot be tied to a version or an affected channel lacks an owner."
+  },
+  "completion_nodes": [
+    "reconcile-channels"
+  ],
+  "nodes": {
+    "freeze-versions": {
+      "role": "newsroom-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List canonical, syndicated, translated and cached versions by channel, timestamp, language and content digest."
+    },
+    "establish-change": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Compare the original public record with the dated correction. Identify the superseded assertion and distinguish a factual error from new information."
+    },
+    "trace-derivatives": {
+      "role": "localization-editor",
+      "depends_on": [
+        "freeze-versions",
+        "establish-change"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Find meaning-equivalent claims in translations, captions and summaries. Map affected fragments to original claim IDs even if the wording changed."
+    },
+    "draft-amendments": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "trace-derivatives"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Propose old and new wording, reason, version reference and correction notice for each affected format. Preserve original snapshots."
+    },
+    "reconcile-channels": {
+      "role": "communications-controller",
+      "depends_on": [
+        "freeze-versions",
+        "draft-amendments"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check that affected, unaffected and unresolved counts cover the inventory. Identify channel owners and hold every amendment for separate approval."
+    }
+  }
+}

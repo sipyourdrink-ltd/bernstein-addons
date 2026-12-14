@@ -1,0 +1,60 @@
+{
+  "name": "assessment-process-redesign",
+  "brief": {
+    "inputs": "Existing assignment, outcomes, permitted-assistance rules, accessibility requirements, workload ceiling and synthetic submissions.",
+    "deliverable": "assessment-design.md for the course committee with a rubric tied to observable work and a comparable tool-free route.",
+    "blocked_if": "a criterion depends on detecting AI authorship or withholding the tool changes the skill being assessed."
+  },
+  "completion_nodes": [
+    "review-design"
+  ],
+  "nodes": {
+    "map-assessed-work": {
+      "role": "learning-designer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Link outcomes to observable evidence in the existing task. Identify where a polished answer can mask missing reasoning."
+    },
+    "separate-assistance": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "map-assessed-work"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Extract allowed, disallowed and disclosure-required forms of assistance. Mark ambiguous instructions for the instructor without judging any learner."
+    },
+    "draft-milestones": {
+      "role": "learning-designer",
+      "depends_on": [
+        "separate-assistance"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Define checkpoints such as source notes, a revision explanation and a short defense. Give concrete rubric anchors and an equivalent tool-free path."
+    },
+    "review-access": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "draft-milestones"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare steps, timing and input modes for both paths. Identify barriers and equivalent alternatives that preserve the target skill."
+    },
+    "challenge-rubric": {
+      "role": "rnd",
+      "depends_on": [
+        "draft-milestones"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Test synthetic examples with equal reasoning but different polish, and a fluent unsupported answer. Record any criterion that rewards surface form alone."
+    },
+    "review-design": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "review-access",
+        "challenge-rubric"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check outcome coverage, accessibility exceptions and estimated workload against the brief. Reserve disputed criteria for faculty review and exclude individual grades."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "payout-batch-bridge",
+  "brief": {
+    "inputs": "Masked processor balance activity, payout manifest, bank receipts, settlement calendar, fee table and reserve movements.",
+    "deliverable": "payout-bridge.csv for treasury linking gross orders, deductions, reserve movements and net deposits by payout ID.",
+    "blocked_if": "a payout has unknown settlement status, a balance event is reused or the net cash difference lacks a dated explanation."
+  },
+  "completion_nodes": [
+    "verify-settlement"
+  ],
+  "nodes": {
+    "group-balance-events": {
+      "role": "bi-automations",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Group captures, refunds, disputes, fees and reserve activity by payout ID and currency. Reconcile unassigned events separately."
+    },
+    "rebuild-net-payout": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "group-balance-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Calculate signed net transfers with reserve releases and withholdings. Compare processor fees with the dated schedule."
+    },
+    "align-receipts": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "group-balance-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match bank deposits to payouts by settlement reference and value date. Preserve split deposits and transfers still in transit."
+    },
+    "verify-settlement": {
+      "role": "cfo-finance",
+      "depends_on": [
+        "rebuild-net-payout",
+        "align-receipts"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace gross to net and net to bank by currency. Recheck a reserve release and carry unsettled IDs forward without retrying transfers."
+    }
+  }
+}

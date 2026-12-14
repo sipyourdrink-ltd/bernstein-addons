@@ -1,0 +1,53 @@
+{
+  "name": "media-provenance-brief",
+  "brief": {
+    "inputs": "Approved media copy, proposed caption, public source references, supplied provenance reports and use policy.",
+    "deliverable": "media-context.md for the picture desk distinguishing documented edits, corroborated context and unknowns.",
+    "blocked_if": "the proposed time or place conflicts with reliable evidence or the intended use lacks documented permission."
+  },
+  "completion_nodes": [
+    "weigh-caption"
+  ],
+  "nodes": {
+    "bind-asset": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Identify the exact rendition by digest, dimensions or duration and list the caption's testable claims. Preserve all source files."
+    },
+    "read-history": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "bind-asset"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map supplied provenance assertions and declared edits to this rendition. Mark gaps as unknown and avoid inferring authenticity from absent metadata."
+    },
+    "corroborate-context": {
+      "role": "deep-research",
+      "depends_on": [
+        "bind-asset"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare the claimed event, date and place against independently originated public records. Cite the strongest conflict and note recycled copies."
+    },
+    "scope-use": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "bind-asset"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare documented reuse limits, credits and required disclosures with the proposed context. Leave uncertain rights for counsel."
+    },
+    "weigh-caption": {
+      "role": "communications-controller",
+      "depends_on": [
+        "read-history",
+        "corroborate-context",
+        "scope-use"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Review every caption claim against the history, external context and permitted scope. Separate supported wording from withheld material for the picture editor."
+    }
+  }
+}

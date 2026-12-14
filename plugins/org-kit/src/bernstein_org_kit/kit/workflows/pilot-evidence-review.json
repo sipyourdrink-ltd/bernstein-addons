@@ -1,0 +1,52 @@
+{
+  "name": "pilot-evidence-review",
+  "brief": {
+    "inputs": "Signed-off pilot scope, frozen criteria, benchmark baseline, masked trial results, exclusions, itemized trial costs, cost cap and observed incidents.",
+    "deliverable": "pilot-scorecard.md for the internal account lead with one reproducible result and limitation per original criterion.",
+    "blocked_if": "a success threshold was changed after measurement, baseline conditions differ or excluded trials cannot be accounted for."
+  },
+  "completion_nodes": [
+    "test-pilot-claims"
+  ],
+  "nodes": {
+    "pin-pilot-scope": {
+      "role": "solutions-architect",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record agreed workloads, versions, sample size, acceptance thresholds, costs and explicit non-goals before inspecting outcomes."
+    },
+    "recompute-trials": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "pin-pilot-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Calculate each metric on comparable baseline and pilot trials. Preserve failures, denominators, excluded runs and uncertainty."
+    },
+    "check-pilot-cost": {
+      "role": "accounting-analyst",
+      "depends_on": [
+        "pin-pilot-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reconcile trial costs against the cap and separate one-time setup from recurring costs. Identify unmeasured cost drivers."
+    },
+    "assemble-scorecard": {
+      "role": "solutions-architect",
+      "depends_on": [
+        "recompute-trials",
+        "check-pilot-cost"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Map each original criterion to its measured result, evidence pointer and caveat. Label untested capabilities and unresolved incidents."
+    },
+    "test-pilot-claims": {
+      "role": "vp-sales",
+      "depends_on": [
+        "assemble-scorecard"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify claims against the frozen scope and remove unsupported production extrapolations. List internal next steps without offering rollout dates."
+    }
+  }
+}

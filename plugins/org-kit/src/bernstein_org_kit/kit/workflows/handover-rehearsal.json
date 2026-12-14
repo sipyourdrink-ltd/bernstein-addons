@@ -1,0 +1,52 @@
+{
+  "name": "handover-rehearsal",
+  "brief": {
+    "inputs": "Role-level responsibility register, sanitized open-work list, recurring calendar, existing runbooks, escalation paths and synthetic cases.",
+    "deliverable": "handover-gaps.md for the team lead with reproducible walkthrough failures and recovery owners by role.",
+    "blocked_if": "a critical duty depends on a named individual, shared credentials or undocumented authority."
+  },
+  "completion_nodes": [
+    "check-continuity"
+  ],
+  "nodes": {
+    "inventory-recurring-duties": {
+      "role": "hr-director",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map role responsibilities to triggers, dependencies, handoff points and backup roles. Exclude identities, account details and actual access changes."
+    },
+    "build-rehearsal": {
+      "role": "learning-designer",
+      "depends_on": [
+        "inventory-recurring-duties"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Create fictional normal, overdue and exception cases. Include expected artifacts and permitted escalation routes in a separate answer key."
+    },
+    "walk-runbooks": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "build-rehearsal"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Follow the documented steps on paper using only the sanitized materials. Log the first missing prerequisite, contradictory instruction or ambiguous owner per case."
+    },
+    "draft-gap-fixes": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "walk-runbooks"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Propose precise runbook edits with document locations and example outcomes. Preserve original authority limits and mark unresolved exceptions."
+    },
+    "check-continuity": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "inventory-recurring-duties",
+        "draft-gap-fixes"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Review each critical duty against the rehearsal and proposed fix. Assign a retest role and record the remaining interruption risk for the team lead."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "agent-result-arbitration",
+  "brief": {
+    "inputs": "Two candidate reports using public sources, original records and calculation inputs, a frozen decision rubric and an abstention rule.",
+    "deliverable": "disagreement-table.md for the decision owner, preserving both claims, common origins and the evidence needed to resolve each dispute.",
+    "blocked_if": "a decisive claim lacks a source or the evidence tie cannot be resolved under the supplied rubric."
+  },
+  "completion_nodes": [
+    "verify-independent-support"
+  ],
+  "nodes": {
+    "isolate-conflict-pairs": {
+      "role": "swarm-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Normalize units, timestamps and entity versions. Record incompatible claims as explicit pairs without selecting a winner."
+    },
+    "deduplicate-source-origins": {
+      "role": "deep-research",
+      "depends_on": [
+        "isolate-conflict-pairs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Group citations by originating dataset or announcement and flag reprints that look independent."
+    },
+    "replicate-disputed-arithmetic": {
+      "role": "bi-automations",
+      "depends_on": [
+        "isolate-conflict-pairs"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Rebuild each contested calculation from supplied inputs and explain any change caused by rounding or time windows."
+    },
+    "apply-abstention-rule": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "deduplicate-source-origins",
+        "replicate-disputed-arithmetic"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Score the competing evidence against the frozen rubric. Preserve minority evidence and state which missing fact could reverse the call."
+    },
+    "verify-independent-support": {
+      "role": "advisor",
+      "depends_on": [
+        "apply-abstention-rule"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check the highest-impact conclusion against its original source and verify that duplicate votes never resolve a tie."
+    }
+  }
+}

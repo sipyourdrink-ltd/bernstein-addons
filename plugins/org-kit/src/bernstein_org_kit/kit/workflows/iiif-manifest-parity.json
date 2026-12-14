@@ -1,0 +1,51 @@
+{
+  "name": "iiif-manifest-parity",
+  "brief": {
+    "inputs": "Approved IIIF manifest snapshot, its local viewer preview, ordered scan inventory, expected foliation, intentional gaps and language labels.",
+    "deliverable": "canvas-diff.csv for the digital librarian with every expected folio mapped or explicitly excepted.",
+    "blocked_if": "a missing recto or verso is hidden by matching totals or a canvas points to the wrong surrogate."
+  },
+  "completion_nodes": [
+    "review-volume"
+  ],
+  "nodes": {
+    "enumerate-folios": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record expected recto and verso order, covers, inserts, blanks and approved missing leaves. Preserve printed labels separately from scan positions."
+    },
+    "extract-canvases": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract canvas IDs in presentation order, image references, dimensions, labels and range membership from the supplied manifest. Flag duplicate IDs."
+    },
+    "compare-sequence": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "enumerate-folios",
+        "extract-canvases"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join by surrogate ID and compare sequence, orientation and labels. Report unmatched sets in both directions and same-count swaps."
+    },
+    "test-navigation": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "extract-canvases"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check whether section ranges, next-page order and alternate labels let a reader locate a named page in the supplied viewer preview."
+    },
+    "review-volume": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "compare-sequence",
+        "test-navigation"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check disputed folios against the source inventory and reconcile every missing, duplicate or reordered page with an exception or a proposed correction."
+    }
+  }
+}

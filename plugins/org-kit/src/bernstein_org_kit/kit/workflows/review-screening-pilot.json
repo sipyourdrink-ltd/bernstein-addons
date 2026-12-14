@@ -1,0 +1,52 @@
+{
+  "name": "review-screening-pilot",
+  "brief": {
+    "inputs": "Frozen review protocol, public abstract set, inclusion and exclusion rules, blinded pilot IDs, separate reviewers in isolated workspaces and target agreement rule.",
+    "deliverable": "screening-pilot.csv for the review lead with independent labels, disagreements and a list of criteria to clarify.",
+    "blocked_if": "the pilot changed after seeing labels, the second pass saw first-pass decisions or exclusions lack reasons."
+  },
+  "completion_nodes": [
+    "review-protocol-gaps"
+  ],
+  "nodes": {
+    "freeze-pilot": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Deduplicate records while retaining linked reports of one study. Fix pilot IDs, protocol revision and a stable order before any screen."
+    },
+    "screen-methods": {
+      "role": "rnd",
+      "depends_on": [
+        "freeze-pilot"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Independently label each abstract include, exclude or uncertain using the protocol. Cite the exact criterion and mark missing full text."
+    },
+    "screen-evidence": {
+      "role": "deep-research",
+      "depends_on": [
+        "freeze-pilot"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "In a separate context with only the frozen public abstracts and protocol, label each record and cite the supporting phrase. Do not view the other labels."
+    },
+    "measure-disagreement": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "screen-methods",
+        "screen-evidence"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join blinded results by ID. Produce a confusion table with uncertain as its own class, compute raw agreement and test the predeclared rule."
+    },
+    "review-protocol-gaps": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "measure-disagreement"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check denominators and group contested criteria for investigator adjudication. Propose a new pilot if the rule failed and prohibit automatic exclusions."
+    }
+  }
+}

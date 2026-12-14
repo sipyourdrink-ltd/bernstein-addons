@@ -1,0 +1,51 @@
+{
+  "name": "oral-history-access-map",
+  "brief": {
+    "inputs": "Anonymized time index, redacted transcript segments, abstracted consent conditions by use, embargo calendar and intended audiences.",
+    "deliverable": "access-map.csv for the human archivist with complete interval coverage and separate listening, quotation and translation decisions to review.",
+    "blocked_if": "an interval has no matching permission, overlapping restrictions conflict or a segment could identify a protected person."
+  },
+  "completion_nodes": [
+    "review-access-plan"
+  ],
+  "nodes": {
+    "segment-index": {
+      "role": "heritage-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map anonymized segment IDs to continuous start and end times and transcript versions. Do not import raw recordings or speaker identities."
+    },
+    "read-conditions": {
+      "role": "legal-compliance",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Extract supplied consent scope by use, expiry and audience. Mark silence, changed conditions and conflicting terms for human interpretation."
+    },
+    "intersect-scopes": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "segment-index",
+        "read-conditions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Split intervals at restriction boundaries. Join each resulting span to permission references for each requested use and check for gaps and overlap."
+    },
+    "check-disclosure": {
+      "role": "newsroom-editor",
+      "depends_on": [
+        "intersect-scopes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check redacted text and adjacent fragments for contextual identification. Flag only segment IDs and the class of concern without reproducing sensitive details."
+    },
+    "review-access-plan": {
+      "role": "communications-controller",
+      "depends_on": [
+        "intersect-scopes",
+        "check-disclosure"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify no permitted use has been inferred from another and no proposed excerpt crosses a hold. Keep all access settings unchanged."
+    }
+  }
+}

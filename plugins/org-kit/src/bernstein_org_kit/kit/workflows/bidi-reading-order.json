@@ -1,0 +1,42 @@
+{
+  "name": "bidi-reading-order",
+  "brief": {
+    "inputs": "Screen captures, corresponding markup snapshots, offline browser and assistive technology fixtures, target scripts, expected reading sequences and fictional references containing punctuation and digits.",
+    "deliverable": "bidi-cases.md for the interface team with reproducible failures and reading order by component.",
+    "blocked_if": "the visible transaction reference differs from copied text or the navigation order reverses an intended action."
+  },
+  "completion_nodes": [
+    "review-component-fixes"
+  ],
+  "nodes": {
+    "mark-direction-runs": {
+      "role": "localization-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Label base direction, embedded runs, punctuation and numbers in each fixture. Record the intended logical order independently of screen position."
+    },
+    "trace-focus-order": {
+      "role": "ux-design-reviewer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map focus, reading sequence, labels and directional icons for each layout. Distinguish mirrored navigation from fixed symbols and values."
+    },
+    "compare-round-trip": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "mark-direction-runs",
+        "trace-focus-order"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare rendered, copied and assistive output on the provided fixtures. Test parenthesized values, adjacent dates and trailing punctuation for reordering."
+    },
+    "review-component-fixes": {
+      "role": "product-manager",
+      "depends_on": [
+        "compare-round-trip"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile failures with user tasks. Require a component, expected behavior and repeatable case for each proposed fix before design review."
+    }
+  }
+}

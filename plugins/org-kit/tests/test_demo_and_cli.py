@@ -101,7 +101,7 @@ class DemoAndCliTests(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 rc = cli.main(["scenarios", "--json"])
             self.assertEqual(rc, 0)
-            self.assertEqual(len(json.loads(buf.getvalue())), 32)
+            self.assertEqual(len(json.loads(buf.getvalue())), 137)
 
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
