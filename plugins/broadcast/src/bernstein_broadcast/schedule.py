@@ -307,7 +307,7 @@ def load_inputs(station_path: Path, *, rights_scope: str = "all") -> Inputs:
             dur = entry.get("duration_s", entry.get("dur"))
             if not isinstance(dur, (int, float)) or isinstance(dur, bool) or dur <= 0:
                 raise ScheduleError(f"time_marks mark {entry['id']!r}: duration_s/dur must be positive")
-            origin = entry.get("origin", "synthetic")
+            origin = entry.get("origin")
             if origin not in ORIGINS:
                 raise ScheduleError(f"time_marks mark {entry['id']!r}: invalid origin {origin!r}")
             if origin == "ai_generated" and (
