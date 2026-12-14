@@ -1,0 +1,51 @@
+{
+  "name": "astronomy-result-lineage",
+  "brief": {
+    "inputs": "Simulation-only astronomy study using offline synthetic observations. No live feeds, instrument control, vehicle work or operational advice. Two fictional archive snapshots, a claim table, source-product IDs, transformation records, calibration versions, selection predicates, exclusion log and expected counts.",
+    "deliverable": "survey-lineage.json for the research archivist tracing each published-style count to its mock inputs, transformations and reproducible exclusions.",
+    "blocked_if": "a derived row has no origin, a calibration version is unresolved or the reported count cannot be reconstructed from the recorded selection."
+  },
+  "completion_nodes": [
+    "test-lineage-gaps"
+  ],
+  "nodes": {
+    "pin-survey-claims": {
+      "role": "astronomy-data-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Identify each reported quantity, sample definition, release, unit, selection boundary and stated denominator. Give each claim an immutable fixture ID."
+    },
+    "trace-product-history": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Build the input-to-output graph from synthetic product identifiers and versioned operations. Flag dangling parents, cycles, overwritten IDs and missing calibration links."
+    },
+    "reconstruct-sample": {
+      "role": "rnd",
+      "depends_on": [
+        "pin-survey-claims",
+        "trace-product-history"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reapply each frozen selection to the corresponding offline snapshot. Tally duplicate, excluded and retained objects by rule in original order."
+    },
+    "isolate-release-delta": {
+      "role": "astronomy-data-curator",
+      "depends_on": [
+        "reconstruct-sample"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare retained IDs across versions. Separate changes in source membership from selection or calibration effects and identify changes with no attributable cause."
+    },
+    "test-lineage-gaps": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "trace-product-history",
+        "isolate-release-delta"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Remove one calibration link from a disposable copy. Confirm the affected claim becomes unresolved even when the count is unchanged. Verify restoration against the original digest."
+    }
+  }
+}

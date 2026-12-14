@@ -1,0 +1,50 @@
+{
+  "name": "stellar-time-reference",
+  "brief": {
+    "inputs": "Simulation-only astronomy study using offline synthetic observations. No live feeds, instrument control, vehicle work or operational advice. Fictional FITS-style time columns, declared zero points, units, scales, time reference positions, exposure conventions, approved conversion table and test epochs.",
+    "deliverable": "time-alignment.csv for the time-series lead with raw values, reference terms and residuals for each matched exposure.",
+    "blocked_if": "time scales or reference positions lack a documented conversion, a zero point is applied twice or a test epoch fails its tolerance."
+  },
+  "completion_nodes": [
+    "review-time-evidence"
+  ],
+  "nodes": {
+    "extract-time-metadata": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index time value, unit, reference epoch, scale, exposure ID, reference position and processing version. Mark absent metadata explicitly."
+    },
+    "fix-test-epochs": {
+      "role": "qa-eval-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record the known synthetic instants and their tolerances before conversion. Identify mid-exposure versus start-time conventions and unsupported comparisons."
+    },
+    "align-time-columns": {
+      "role": "rnd",
+      "depends_on": [
+        "extract-time-metadata",
+        "fix-test-epochs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Use only the declared mapping to align comparable timestamps. Preserve fractional precision and each applied offset. Leave unsupported pairs unresolved."
+    },
+    "probe-round-trip": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "align-time-columns"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Reverse each conversion on a local copy. Compare against independent test epochs as well as the original values to expose symmetric offset errors."
+    },
+    "review-time-evidence": {
+      "role": "astronomy-data-curator",
+      "depends_on": [
+        "probe-round-trip"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Classify remaining residuals by unit, offset, scale or exposure convention. Explain which time comparisons the synthetic records support."
+    }
+  }
+}

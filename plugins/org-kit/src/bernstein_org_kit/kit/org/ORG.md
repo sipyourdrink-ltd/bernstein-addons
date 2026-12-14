@@ -27,6 +27,7 @@ owner
 │   │   ├── localization-editor
 │   │   └── newsroom-editor
 │   ├── deep-research
+│   │   ├── astronomy-data-curator
 │   │   ├── bci-research-coordinator
 │   │   └── heritage-curator
 │   ├── vp-product
@@ -110,6 +111,7 @@ The owner is the human operator. The owner is the root of the tree and the final
 | legal-assistant | Legal Assistant | legal | legal-director |
 | solutions-architect | Solutions Architect and Customer Escalations | sales | vp-sales |
 | accounting-analyst | Accounting and Reconciliation Analyst | finance | cfo-finance |
+| astronomy-data-curator | Observational Astronomy Data Curator | astronomy | deep-research |
 | bci-research-coordinator | Brain-Computer Interface Research Documentation Coordinator | bci-research | deep-research |
 | data-steward | Data Steward | data | ai-governance-officer |
 | heritage-curator | Heritage Collections Curator | heritage | deep-research |

@@ -4,7 +4,7 @@
 
 Role charters, standard operating procedures, domain-scoped organisation presets, a deterministic workflow DAG compiler, and a fail-closed stage runner built on [Bernstein](https://pypi.org/project/bernstein/) and [`bernstein-role-pack`](https://github.com/sipyourdrink-ltd/bernstein-addons/blob/main/plugins/role-pack/README.md).
 
-`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 47 roles, 16 SOPs, 143 workflows, 155 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
+`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 48 roles, 16 SOPs, 149 workflows, 161 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
 
 ## Start with an outcome
 
@@ -41,6 +41,7 @@ First write down what the evidence supports, the missing check and the human own
 - [Brain-computer interface research administration](guides/bci.md)
 - [Medical technology documentation review](guides/medical-technology.md)
 - [Civilian automated passenger service studies](guides/mobility.md)
+- [Observational astronomy with synthetic data](guides/astronomy.md)
 
 ## Proof in one command
 
@@ -92,7 +93,7 @@ Choose a preset sized to your team so you do not load unused departments into `r
 | `secops` | 12 | 3 | 5 | Vulnerability/CVE hotfixes, MCP & plugin supply-chain vetting, OWASP Agentic & ISO 42001 review |
 | `product` | 14 | 2 | 6 | Spec-to-release PRD/UX/a11y gates, deprecations, incident follow-through |
 | `compliance` | 19 | 5 | 6 | AI governance, SOC2 audit packs, FinOps cloud + token spend, 3-way P2P, legal review, enterprise RFPs |
-| `full` | 47 | 16 | 143 | Complete multi-department organisation (+ 155 scenarios, 9 authoring templates, 6 starter tasks) |
+| `full` | 48 | 16 | 149 | Complete multi-department organisation (+ 161 scenarios, 9 authoring templates, 6 starter tasks) |
 
 ```sh
 # Minimal developer workspace (default)
@@ -180,9 +181,9 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 ## Starter kit catalog
 
 <details>
-<summary>Full catalog: 47 roles, 16 SOPs, 143 workflows, and 155 scenarios (<code>--preset full</code>)</summary>
+<summary>Full catalog: 48 roles, 16 SOPs, 149 workflows, and 161 scenarios (<code>--preset full</code>)</summary>
 
-### All 47 roles (`--preset full`, every manager ≤ 7 direct reports)
+### All 48 roles (`--preset full`, every manager ≤ 7 direct reports)
 
 | Role | Reports to | Tier | Human approval gates |
 |---|---|---|---|
@@ -190,6 +191,7 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 | `advisor` | `owner` | `tier-1-reasoning` | `money`, `external-send`, `public-post`, `deletion`, `credentials`, `legal-commitment`, `production-change`, `personal-data` |
 | `ai-governance-officer` | `ceo` | `tier-1-reasoning` | `legal-commitment`, `personal-data`, `production-change`, `public-post` |
 | `ai-red-teamer` | `security-review` | `tier-1-reasoning` | `credentials`, `production-change`, `personal-data` |
+| `astronomy-data-curator` | `deep-research` | `tier-1-reasoning` | `production-change`, `deletion`, `public-post`, `external-send` |
 | `bci-research-coordinator` | `deep-research` | `tier-1-reasoning` | `personal-data`, `legal-commitment`, `external-send`, `public-post`, `production-change`, `deletion` |
 | `bi-automations` | `cfo-finance` | `tier-3-extraction` | `personal-data`, `external-send`, `deletion` |
 | `ceo` | `owner` | `tier-1-reasoning` | `money`, `external-send`, `public-post`, `deletion`, `credentials`, `legal-commitment`, `production-change`, `personal-data` |

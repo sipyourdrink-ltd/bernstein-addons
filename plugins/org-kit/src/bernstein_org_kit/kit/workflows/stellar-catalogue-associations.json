@@ -1,0 +1,50 @@
+{
+  "name": "stellar-catalogue-associations",
+  "brief": {
+    "inputs": "Simulation-only astronomy study using offline synthetic observations. No live feeds, instrument control, vehicle work or operational advice. Two fictional stellar catalogues, source IDs, coordinate frames and epochs, proper motions, uncertainties, supplied epoch transformation and match policy.",
+    "deliverable": "candidate-links.csv for the catalogue scientist with all plausible pairs, ambiguous matches and unmatched stars on both sides.",
+    "blocked_if": "the supplied transformation is inapplicable, an uncertainty is missing or an ambiguous association is reported as unique."
+  },
+  "completion_nodes": [
+    "test-order-invariance"
+  ],
+  "nodes": {
+    "normalize-catalogue-fields": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Identify release-specific IDs, reference frames, angular units, epochs and motion conventions for both tables. Check duplicate IDs within each release."
+    },
+    "set-association-rule": {
+      "role": "astronomy-data-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Freeze the supplied uncertainty and ambiguity criteria. Record how missing motions and competing candidates should be represented."
+    },
+    "compare-at-common-epoch": {
+      "role": "rnd",
+      "depends_on": [
+        "normalize-catalogue-fields",
+        "set-association-rule"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the approved stellar transformation only to supported rows. Compare separations before and after alignment and retain every candidate meeting the declared rule."
+    },
+    "inspect-candidate-graph": {
+      "role": "astronomy-data-curator",
+      "depends_on": [
+        "compare-at-common-epoch"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Group pairs by each catalogue ID in both directions. Distinguish isolated pairs, blends, possible splits and unknown associations without merging records."
+    },
+    "test-order-invariance": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "inspect-candidate-graph"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reverse catalogue row order and recheck ambiguous groups. Confirm the association set and unmatched counts are unchanged and no nearest-only tie break was introduced."
+    }
+  }
+}

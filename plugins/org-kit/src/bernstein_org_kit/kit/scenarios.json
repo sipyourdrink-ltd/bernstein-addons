@@ -1084,6 +1084,48 @@
       "title": "A summary turns a synthetic passenger study into an unsupported deployment claim",
       "workflow": "mobility-claim-boundary",
       "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "156-stellar-time-reference",
+      "department": "astronomy",
+      "title": "Two synthetic light curves disagree after a data-format round trip",
+      "workflow": "stellar-time-reference",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "157-stellar-catalogue-associations",
+      "department": "astronomy",
+      "title": "A simulated star has two plausible counterparts in a catalogue from another epoch",
+      "workflow": "stellar-catalogue-associations",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "158-stellar-flux-mask-review",
+      "department": "astronomy",
+      "title": "An apparent dip in a fictional stellar light curve changes after data cleaning",
+      "workflow": "stellar-flux-mask-review",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "159-galaxy-image-registration",
+      "department": "astronomy",
+      "title": "A mock image overlay looks aligned at the center but shifted near the corners",
+      "workflow": "galaxy-image-registration",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "160-galaxy-spectrum-unit-parity",
+      "department": "astronomy",
+      "title": "An exported galaxy spectrum changes shape when plotted on another spectral axis",
+      "workflow": "galaxy-spectrum-unit-parity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "161-astronomy-result-lineage",
+      "department": "astronomy",
+      "title": "A mock survey release changes a reported galaxy count without a clear explanation",
+      "workflow": "astronomy-result-lineage",
+      "sop": "SOP-OPS-02"
     }
   ]
 }

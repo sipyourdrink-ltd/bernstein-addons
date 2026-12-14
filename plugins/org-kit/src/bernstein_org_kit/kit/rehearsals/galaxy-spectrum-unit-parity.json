@@ -1,0 +1,5 @@
+{
+  "case": "One fictional bin has density 4 per wavelength unit and width 3. Its transformed frequency bin has width 6 in the designated units.",
+  "gap": "Copying density 4 doubles the integrated value from 12 to 24. A bin-average of 2 preserves the specified integral.",
+  "check": "Ask the spectroscopy reviewer to check the transformed widths and uncertainty scaling on an unequal adjacent bin."
+}

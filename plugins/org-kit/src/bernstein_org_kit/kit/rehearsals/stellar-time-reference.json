@@ -1,0 +1,5 @@
+{
+  "case": "A mock table stores 0.25 days after a reference of 50000 days. A second table gives day 50000.25 on the same scale and at the same reference position. Exporting the first row gives day 100000.25. The inverse conversion recovers 0.25 days.",
+  "gap": "Both inputs agree on day 50000.25. The export is 50000 days late despite the successful round trip. Adding the reference twice would explain the offset.",
+  "check": "Ask the time-series reviewer to check the independent epoch and confirm the offset is applied exactly once."
+}

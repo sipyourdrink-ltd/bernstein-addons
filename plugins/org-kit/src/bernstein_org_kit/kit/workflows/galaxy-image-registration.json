@@ -1,0 +1,52 @@
+{
+  "name": "galaxy-image-registration",
+  "brief": {
+    "inputs": "Simulation-only astronomy study using offline synthetic observations. No live feeds, instrument control, vehicle work or operational advice. Fictional galaxy image grid, synthetic world-coordinate transform, pixel-origin convention, distributed reference anchors and angular and pixel tolerances.",
+    "deliverable": "registration-residuals.csv for the imaging researcher with separate forward, inverse and independent anchor errors across the field.",
+    "blocked_if": "axis semantics are unknown, reference anchors do not cover the agreed field or any required residual exceeds its tolerance."
+  },
+  "completion_nodes": [
+    "verify-residual-coverage"
+  ],
+  "nodes": {
+    "identify-pixel-basis": {
+      "role": "astronomy-data-curator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Pin coordinate frame, axis order, origin, angular units, image extent and independent reference anchors. Check that anchors include the center and edges."
+    },
+    "compute-anchor-residuals": {
+      "role": "rnd",
+      "depends_on": [
+        "identify-pixel-basis"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Apply the supplied offline transform to each anchor. Compare predicted positions with reference positions in the stated metric and preserve signed component errors."
+    },
+    "check-inverse-grid": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "identify-pixel-basis"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Run forward and inverse transformations on corners and interior points. Include a deliberate origin shift as a negative control and record out-of-bounds results."
+    },
+    "contrast-error-patterns": {
+      "role": "astronomy-data-curator",
+      "depends_on": [
+        "compute-anchor-residuals",
+        "check-inverse-grid"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Separate internal reversibility from agreement with external anchors. Summarize offsets by region and identify failures concealed by the field average."
+    },
+    "verify-residual-coverage": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "contrast-error-patterns"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Match every row back to its anchor and transformation version. Reconcile omitted or duplicate anchors and verify that the largest residual remains visible."
+    }
+  }
+}
