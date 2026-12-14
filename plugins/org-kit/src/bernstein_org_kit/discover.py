@@ -111,7 +111,8 @@ def _find(args: argparse.Namespace) -> int:
                 continue
             command = ["bernstein-org-kit", "workflows", "show"]
             if workspace is None:
-                command.append(doc.name)
+                # 'workflows show' checks explicit filenames before packaged slugs.
+                command.append(str(path) if Path(doc.name).is_file() else doc.name)
             else:
                 command.extend([str(path), "--workspace", str(root)])
             row = {

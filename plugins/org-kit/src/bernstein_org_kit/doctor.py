@@ -152,6 +152,9 @@ def diagnose(workspace: Path) -> dict[str, Any]:
     workflows: set[str] = set()
     briefs: set[str] = set()
 
+    if not (root / "org" / "ORG.md").is_file():
+        errors.append("org/ORG.md: missing workspace marker")
+
     for path in sorted((root / "roles").glob("*.md")):
         try:
             meta, _ = parse_frontmatter(path.read_text(encoding="utf-8"))

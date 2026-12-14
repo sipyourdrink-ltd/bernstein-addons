@@ -208,7 +208,8 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         metavar="STAGE=SHA256",
-        help="Accepted predecessor stage digest in STAGE=SHA256 form (repeatable).",
+        help="Declare a predecessor digest. Executing a workflow with a brief requires one per "
+             "direct dependency. Verify acceptance separately with role-pack receipts.",
     )
     s_run.add_argument(
         "--approve-gate",

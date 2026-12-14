@@ -220,6 +220,15 @@ class PatefonaParityTests(unittest.TestCase):
         self.assertEqual(code, 0, err)
         self.assertIn("audit patefona-radio", out_txt)
 
+    def test_time_mark_requires_explicit_origin(self) -> None:
+        manifest = self.st_dir / "time.json"
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        del data["marks"][0]["origin"]
+        manifest.write_text(json.dumps(data), encoding="utf-8")
+
+        with self.assertRaisesRegex(ScheduleError, "time:hour.*origin"):
+            load_inputs(self.station_path)
+
     def test_path_traversal_in_station_manifest_is_refused(self) -> None:
         bad = json.loads(self.station_path.read_text(encoding="utf-8"))
         bad["catalog"] = "../outside.json"
