@@ -45,6 +45,10 @@ First write down what the evidence supports, the missing check and the human own
 - [Formal mathematics and computational evidence](guides/formal-math.md)
 - [Quantum simulation reproducibility](guides/quantum.md)
 
+### Local command guides
+
+- [next · preview dependency readiness from declared digests](guides/next.md)
+
 ## Proof in one command
 
 `bernstein-org-kit demo` runs in a temporary directory in ~2 seconds with no model, no API keys, and no network access. It boots Bernstein's real FastAPI server with `RolePackPlugin` and `RolePackAcceptanceGate`, proves self-acceptance and wrong-SHA-256 acceptance are refused, then proves independent acceptance with the exact SHA-256 passes the gate and unblocks Stage 2 in the compiled DAG:
