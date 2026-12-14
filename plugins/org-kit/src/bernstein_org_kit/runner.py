@@ -14,8 +14,8 @@ from bernstein.adapters import registry as adapter_registry
 from bernstein.core.models import ModelConfig
 
 from bernstein_org_kit import OrgKitError
-from bernstein_org_kit.compiler import checked_plan, compile_workflow
-from bernstein_org_kit.kit import RoleDoc, show_role
+from bernstein_org_kit.compiler import checked_plan, checked_stage_role, compile_workflow
+from bernstein_org_kit.kit import RoleDoc
 
 KNOWN_BINARIES: dict[str, str] = {
     "agy": "agy",
@@ -153,22 +153,22 @@ def list_adapters(*, include_mock: bool = False) -> list[AdapterInfo]:
     return rows
 
 
-def _find_stage(plan: Mapping[str, Any], stage_id: str) -> Mapping[str, Any]:
+def _resolve_stage(
+    workflow: str | Path | Mapping[str, Any], stage_id: str, workspace: Path | None
+) -> tuple[dict[str, Any], Mapping[str, Any], RoleDoc]:
+    plan = (
+        checked_plan(workflow)
+        if isinstance(workflow, Mapping)
+        else compile_workflow(workflow, workspace=workspace)
+    )
     for stage in plan.get("stages", ()):
         if stage.get("id") == stage_id:
-            return stage
+            return plan, stage, checked_stage_role(stage, workspace=workspace)
     valid = [str(s.get("id")) for s in plan.get("stages", ())]
     raise OrgKitError(
         f"unknown stage {stage_id!r} in workflow {plan.get('workflow')!r}; "
         f"available stages: {', '.join(valid)}"
     )
-
-
-def _load_role_optional(role_slug: str, workspace: Path | None) -> RoleDoc | None:
-    try:
-        return show_role(role_slug, workspace=workspace)
-    except OrgKitError:
-        return None
 
 
 def build_stage_prompt(
@@ -180,16 +180,20 @@ def build_stage_prompt(
     workspace: Path | None = None,
 ) -> str:
     """Build a grounded execution prompt for one workflow stage."""
-    plan = (
-        checked_plan(workflow)
-        if isinstance(workflow, Mapping)
-        else compile_workflow(workflow, workspace=workspace)
-    )
-    stage = _find_stage(plan, stage_id)
-    role_slug = str(stage["role"])
-    role_doc = _load_role_optional(role_slug, workspace)
+    plan, stage, role_doc = _resolve_stage(workflow, stage_id, workspace)
+    return _render_prompt(plan, stage, role_doc, objective, predecessor_hashes)
 
-    gates = list(stage.get("approval_gates") or ())
+
+def _render_prompt(
+    plan: Mapping[str, Any],
+    stage: Mapping[str, Any],
+    role_doc: RoleDoc,
+    objective: str,
+    predecessor_hashes: Mapping[str, str] | None,
+) -> str:
+    stage_id = stage["id"]
+    role_slug = role_doc.role
+    gates = role_doc.approval_gates
     deps = list(stage.get("depends_on") or ())
     preds = dict(predecessor_hashes or {})
 
@@ -207,8 +211,7 @@ def build_stage_prompt(
         "## Objective",
         objective.strip(),
         "",
-        ("## Declared Predecessor Artifacts (SHA-256, verify receipts separately)"
-         if "brief" in plan else "## Accepted Predecessor Artifacts (SHA-256)"),
+        "## Declared Predecessor Artifacts (SHA-256, verify receipts separately)",
     ]
 
     if preds:
@@ -242,7 +245,7 @@ def build_stage_prompt(
         ]
     )
 
-    if role_doc is not None and role_doc.body.strip():
+    if role_doc.body.strip():
         lines.extend(["", "## Role Charter", role_doc.body.strip()])
 
     return "\n".join(lines) + "\n"
@@ -278,16 +281,10 @@ def run_stage(
     wait: bool = True,
 ) -> StageRunResult:
     """Validate human gates, resolve a real Bernstein adapter, and preview or spawn a stage."""
-    plan = (
-        checked_plan(workflow)
-        if isinstance(workflow, Mapping)
-        else compile_workflow(workflow, workspace=workspace)
-    )
-    stage = _find_stage(plan, stage_id)
+    plan, stage, role_doc = _resolve_stage(workflow, stage_id, workspace)
 
-    required_gates = [str(g) for g in stage.get("approval_gates") or ()]
     approved = {str(g).strip() for g in (approved_gates or ()) if str(g).strip()}
-    missing = [g for g in required_gates if g not in approved]
+    missing = [g for g in role_doc.approval_gates if g not in approved]
     if missing:
         raise GateBlockedError(stage_id, str(stage["role"]), missing)
 
@@ -306,14 +303,8 @@ def run_stage(
                 f"per direct dependency, got keys {sorted(map(str, supplied))!r}, expected {stage['depends_on']!r}"
             )
 
+    prompt = _render_prompt(plan, stage, role_doc, objective, predecessor_hashes)
     adapter_obj = _resolve_adapter(adapter)
-    prompt = build_stage_prompt(
-        plan,
-        stage_id,
-        objective=objective,
-        predecessor_hashes=predecessor_hashes,
-        workspace=workspace,
-    )
 
     default_model = getattr(adapter_obj, "default_model", None)
     resolved_model = model or (default_model if isinstance(default_model, str) and default_model else "default")

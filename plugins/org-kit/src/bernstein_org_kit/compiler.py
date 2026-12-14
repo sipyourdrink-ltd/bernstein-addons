@@ -54,6 +54,39 @@ def checked_plan(plan: Mapping[str, Any]) -> dict[str, Any]:
     return {**copied, "plan_hash": digest}
 
 
+def _workflow_roles(workspace: Path | None) -> dict[str, RoleDoc]:
+    """Use packaged roles as the baseline and apply workspace overrides."""
+    roles = {r.role: r for r in role_rows(None)}
+    if workspace is not None:
+        roles.update((r.role, r) for r in role_rows(workspace))
+    return roles
+
+
+def _role_fields(role: RoleDoc | None) -> dict[str, Any]:
+    return {
+        "reports_to": role.reports_to if role is not None else None,
+        "department": role.department if role is not None else None,
+        "model_tier": role.model_tier if role is not None else None,
+        "approval_gates": list(role.approval_gates) if role is not None else [],
+    }
+
+
+def checked_stage_role(stage: Mapping[str, Any], *, workspace: Path | None = None) -> RoleDoc:
+    """Resolve the selected stage against the same roles used for compilation."""
+    slug = stage.get("role")
+    role = _workflow_roles(workspace).get(slug) if isinstance(slug, str) else None
+    if (
+        stage.get("role_known") is not True
+        or role is None
+        or any(stage.get(key) != value for key, value in _role_fields(role).items())
+    ):
+        raise CompileError(
+            f"stage {stage.get('id')!r} has unresolved or outdated role metadata, "
+            "recompile the workflow with the current workspace roles"
+        )
+    return role
+
+
 def _validate_workflow(
     data: Any,
 ) -> tuple[str, dict[str, dict[str, Any]], list[str], dict[str, str] | None]:
@@ -220,10 +253,7 @@ def compile_workflow_data(
             "timeout_seconds": spec["timeout_seconds"],
             "is_completion_node": nid in completion_set,
             "role_known": role_doc is not None,
-            "reports_to": role_doc.reports_to if role_doc is not None else None,
-            "department": role_doc.department if role_doc is not None else None,
-            "model_tier": role_doc.model_tier if role_doc is not None else None,
-            "approval_gates": list(role_doc.approval_gates) if role_doc is not None else [],
+            **_role_fields(role_doc),
         }
         if brief is not None:
             stage_core["instruction"] = spec["instruction"]
@@ -253,14 +283,9 @@ def compile_workflow(
 ) -> dict[str, Any]:
     """Resolve and compile a workflow name or JSON file path into a deterministic plan."""
     wf_doc = show_workflow(str(workflow), workspace=workspace)
-    # Build role metadata map: packaged kit as baseline, workspace roles override.
-    roles_map: dict[str, RoleDoc] = {r.role: r for r in role_rows(None)}
-    if workspace is not None:
-        for r in role_rows(workspace):
-            roles_map[r.role] = r
     return compile_workflow_data(
         wf_doc.data,
-        roles_by_name=roles_map,
+        roles_by_name=_workflow_roles(workspace),
         require_known_roles=True,
     )
 
