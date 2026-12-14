@@ -43,10 +43,26 @@ or professional authority.
 ## Upgrade and rollback
 
 Use the same two pinned requirements to upgrade an existing environment. Keep
-your workspace and receipts. To restore the earlier package, replace the org-kit
-tag in the install command with `org-kit-v0.2.0`; its older catalog and commands
-will be available again. Package installation does not migrate workspace data.
-Do not regenerate or replace an existing workspace as part of a package rollback.
+your workspace and receipts. Installation leaves existing workspace files intact.
+
+From the workspace root, run [`bernstein-org-kit doctor .`](../../plugins/org-kit/guides/doctor.md).
+In a 0.2.0 `minimal` or `full` workspace, `workflows/document-review.json`
+can still reference two missing roles.
+
+| Stage | 0.2.0 role | Fresh 0.3.0 role |
+|---|---|---|
+| `collect-input` | `deterministic-extractor` | `tech-automations` |
+| `review-packet` | `review-coordinator` | `technical-supervisor` |
+
+If `doctor` flags the old roles, initialize the same preset in a separate empty
+directory. Compare both copies of `document-review.json` and merge only the
+role assignments your local policy allows. Do not run `init --force` on the
+existing workspace. Rerun `bernstein-org-kit doctor .` there before using the
+workflow.
+
+To restore the earlier catalog and commands, replace the org-kit tag in the
+install command with `org-kit-v0.2.0`. Do not regenerate or replace an existing
+workspace as part of a package rollback.
 
 Distribution remains the per-package annotated Git tag. There is no new PyPI
 distribution channel, and earlier tags remain immutable.
