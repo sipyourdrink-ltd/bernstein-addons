@@ -62,6 +62,21 @@ class DoctorTests(unittest.TestCase):
         self.assertEqual(sum(report["counts"].values()), 0)
         self.assertIn("missing local policy", " ".join(report["errors"]))
 
+    def test_missing_workspace_marker_fails_both_formats_without_repair(self):
+        init = init_workspace(self.ws, preset="minimal")
+        marker = self.ws / "org" / "ORG.md"
+        marker.rename(marker.with_suffix(".old"))
+        before = _snapshot(self.ws)
+        report = self.invoke()
+        self.assertEqual(report["counts"]["workflows"], init.workflow_count)
+        self.assertIn("org/ORG.md", " ".join(report["errors"]))
+
+        args = self.parser.parse_args(["doctor", str(self.ws)])
+        with contextlib.redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(args.handler(args), 1)
+        self.assertIn("org/ORG.md", stdout.getvalue())
+        self.assertEqual(_snapshot(self.ws), before)
+
     def test_skipped_policy_schema_and_scenario_index_surface_together(self):
         init_workspace(self.ws)
         # A legacy catalog without briefs can use its original authoring schema.
