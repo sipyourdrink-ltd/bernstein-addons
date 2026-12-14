@@ -1,0 +1,50 @@
+{
+  "name": "quantum-basis-order",
+  "brief": {
+    "inputs": "Local classical simulation only. Use synthetic or published records within the supplied compute budget. No equipment, remote jobs or operational recommendations. A small state vector, two basis-label conventions, logical register map, asymmetric control states, target observables and probability tolerance.",
+    "deliverable": "basis-order-map.csv for the simulation author, reconciling every basis index to a logical state and matched marginal probabilities.",
+    "blocked_if": "the index permutation is ambiguous, a control is symmetric under the disputed swap or a marginal mismatch exceeds tolerance."
+  },
+  "completion_nodes": [
+    "verify-basis-correspondence"
+  ],
+  "nodes": {
+    "inventory-register-conventions": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record each array index convention, displayed label order, tensor-factor order and register-to-logical-bit map. Preserve both source labels."
+    },
+    "predict-asymmetric-controls": {
+      "role": "quantum-simulation-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Derive single-qubit marginal probabilities for the supplied basis controls by hand. Require a control that distinguishes each disputed swap."
+    },
+    "permute-vector-indices": {
+      "role": "tech-automations",
+      "depends_on": [
+        "inventory-register-conventions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Construct a one-to-one index permutation for equal register sizes. Reorder a copy of each vector and test the inverse on every index."
+    },
+    "compare-logical-marginals": {
+      "role": "rnd",
+      "depends_on": [
+        "predict-asymmetric-controls",
+        "permute-vector-indices"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Sum squared amplitudes by logical bit and evaluate the supplied observables in the same convention. Record each residual and normalization error."
+    },
+    "verify-basis-correspondence": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "compare-logical-marginals"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reverse one known permutation and recalculate an asymmetric control from the original labels. Keep any claim limited to the checked observables."
+    }
+  }
+}

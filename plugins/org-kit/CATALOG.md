@@ -219,6 +219,17 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | Design a first-week practice assignment with no live access | [`onboarding-sandbox-brief`](src/bernstein_org_kit/kit/workflows/onboarding-sandbox-brief.json) | `first-week-lab.md` |
 | Test whether a workshop changed a work process | [`training-transfer-evaluation`](src/bernstein_org_kit/kit/workflows/training-transfer-evaluation.json) | `training-evaluation.md` |
 
+## Physics
+
+| Situation | Workflow | Draft file |
+|---|---|---|
+| Two simulator outputs disagree on which logical qubit carries an excitation | [`quantum-basis-order`](src/bernstein_org_kit/kit/workflows/quantum-basis-order.json) | `basis-order-map.csv` |
+| A simulation report confuses whole-system purity with the entropy of one subsystem | [`reduced-state-entropy`](src/bernstein_org_kit/kit/workflows/reduced-state-entropy.json) | `subsystem-entropy.json` |
+| A simulated time evolution appears more accurate only because the comparison time changed | [`product-formula-convergence`](src/bernstein_org_kit/kit/workflows/product-formula-convergence.json) | `evolution-convergence.csv` |
+| Energy looks stable across tensor-network runs while the target correlation still changes | [`tensor-network-convergence`](src/bernstein_org_kit/kit/workflows/tensor-network-convergence.json) | `sweep-stability.md` |
+| A classical-shadow estimate changes after measurement records are reshuffled | [`classical-shadow-reanalysis`](src/bernstein_org_kit/kit/workflows/classical-shadow-reanalysis.json) | `shadow-estimates.csv` |
+| A variational calculation claims an energy below the exact finite-model minimum | [`variational-energy-baseline`](src/bernstein_org_kit/kit/workflows/variational-energy-baseline.json) | `variational-gap.csv` |
+
 ## Privacy
 
 | Situation | Workflow | Draft file |

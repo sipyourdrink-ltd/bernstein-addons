@@ -1,0 +1,52 @@
+{
+  "name": "classical-shadow-reanalysis",
+  "brief": {
+    "inputs": "Local classical simulation only. Use synthetic or published records within the supplied compute budget. No equipment, remote jobs or operational recommendations. Synthetic outcome bits and uniformly sampled local Pauli bases joined by shot ID, bit convention, target Pauli strings, fixed batches, minimum basis coverage and exact small-state controls.",
+    "deliverable": "shadow-estimates.csv for the statistics reviewer, with pair counts, matching basis counts, per-batch estimates and sensitivity to a joint row permutation.",
+    "blocked_if": "shot IDs are missing or duplicated, a target lacks the specified basis coverage or a joint permutation preserving batch membership changes its estimate."
+  },
+  "completion_nodes": [
+    "review-shadow-uncertainty"
+  ],
+  "nodes": {
+    "bind-outcomes-to-recipes": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Join outcomes and measurement recipes by unique shot ID and wire order. Preserve batch IDs and list unmatched rows before estimation."
+    },
+    "derive-pauli-contributions": {
+      "role": "quantum-simulation-researcher",
+      "depends_on": [
+        "bind-outcomes-to-recipes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "For each target with weight w, assign zero on a basis mismatch. Otherwise multiply the measured signs on its support by the factor 3 to the power w."
+    },
+    "inspect-basis-support": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "bind-outcomes-to-recipes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Count matching shots for each observable and batch against the frozen minimum. Keep unsupported targets separate from genuine zero estimates."
+    },
+    "recompute-frozen-batches": {
+      "role": "tech-automations",
+      "depends_on": [
+        "derive-pauli-contributions",
+        "inspect-basis-support"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Average contributions over all shots in each batch, including mismatches. Reorder joined rows within batches and compare estimates with the originals."
+    },
+    "review-shadow-uncertainty": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "recompute-frozen-batches"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Recalculate a signed contribution and one batch mean by hand. Compare with the exact toy control and distinguish finite-sample fluctuation from row misalignment."
+    }
+  }
+}

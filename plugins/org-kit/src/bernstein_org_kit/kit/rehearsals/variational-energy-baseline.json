@@ -1,0 +1,5 @@
+{
+  "case": "The full two-state matrix is diagonal with energies -1 and 2. A normalized trial in the first basis state is reported at -1.2 with tolerance 0.001.",
+  "gap": "The deterministic expectation should be -1. No reference shift is documented for the reported -1.2.",
+  "check": "Recompute the inner product, check the additive energy convention and hold the below-minimum claim until the discrepancy is explained."
+}

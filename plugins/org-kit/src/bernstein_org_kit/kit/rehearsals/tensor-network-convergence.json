@@ -1,0 +1,5 @@
+{
+  "case": "At bond limits 32 and 64, energy changes by 0.00001 and the correlation shifts from 0.41 to 0.46. The limits are 0.0001 and 0.01 respectively.",
+  "gap": "The energy meets its tolerance. The correlation shift of 0.05 exceeds its own limit.",
+  "check": "Recheck the matched sector and independent starts, then restrict any stability claim to the energy until the correlation is resolved."
+}

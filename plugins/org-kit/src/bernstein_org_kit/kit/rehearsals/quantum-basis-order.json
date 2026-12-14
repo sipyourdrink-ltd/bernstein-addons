@@ -1,0 +1,5 @@
+{
+  "case": "A two-qubit vector has its only nonzero amplitude at index 1. One table displays q1 q0 and another assumes q0 q1 while reading the same label 01.",
+  "gap": "The label assigns the excitation to opposite logical qubits under the two readings. Total probability is one in both.",
+  "check": "Write the mapping for all four indices, then verify the marginal for q0 on the asymmetric control."
+}

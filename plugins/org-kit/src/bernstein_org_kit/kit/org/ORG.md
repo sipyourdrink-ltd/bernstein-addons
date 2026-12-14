@@ -30,7 +30,8 @@ owner
 │   │   ├── astronomy-data-curator
 │   │   ├── bci-research-coordinator
 │   │   ├── formal-methods-researcher
-│   │   └── heritage-curator
+│   │   ├── heritage-curator
+│   │   └── quantum-simulation-researcher
 │   ├── vp-product
 │   │   ├── medtech-evidence-editor
 │   │   ├── mobility-evidence-reviewer
@@ -124,6 +125,7 @@ The owner is the human operator. The owner is the root of the tree and the final
 | model-evaluation-scientist | Model Evaluation Scientist | research | ai-governance-officer |
 | newsroom-editor | Newsroom Editor | editorial | communications-controller |
 | procurement-analyst | Procurement and Supply Chain Analyst | procurement | cfo-finance |
+| quantum-simulation-researcher | Quantum Simulation Researcher | physics | deep-research |
 
 The catalog test checks that no manager exceeds seven direct reports.
 
