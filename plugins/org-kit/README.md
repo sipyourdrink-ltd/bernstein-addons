@@ -49,6 +49,7 @@ First write down what the evidence supports, the missing check and the human own
 
 - [next · preview dependency readiness from declared digests](guides/next.md)
 - [find · shortlist workflows by outcome in English, Russian and Hebrew](guides/find.md)
+- [doctor · diagnose stale workspaces without modifying local policy](guides/doctor.md)
 
 ## Proof in one command
 
