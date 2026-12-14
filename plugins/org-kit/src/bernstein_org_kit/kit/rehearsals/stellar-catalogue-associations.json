@@ -1,5 +1,5 @@
 {
   "case": "Two mock counterparts lie 0.12 and 0.14 arcseconds from the same fictional star at the comparison epoch. Both satisfy the supplied 0.20 arcsecond cutoff.",
-  "gap": "The draft keeps only the nearest row despite an explicit policy to retain all candidates and mark multiple matches ambiguous.",
+  "gap": "Both rows qualify. The cutoff alone leaves the association ambiguous even though one candidate is closer.",
   "check": "Ask the catalogue scientist to review both links and confirm that row permutation preserves the ambiguous group."
 }

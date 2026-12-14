@@ -1,5 +1,5 @@
 {
-  "case": "A single batch for target Z uses three shots. IDs 1, 2 and 3 have bases X, Z and Y and bits 0, 1 and 0 respectively, with bit 1 mapped to minus one. The outcome file was reordered independently.",
-  "gap": "A positional join puts the wrong sign on the only matching shot. The estimate depends on how rows were arranged.",
+  "case": "One batch of three shots targets Z on a single qubit using uniformly sampled Pauli bases. The basis file lists (shot ID, basis) rows (1, X), (2, Z), (3, Y). The outcome file lists (shot ID, bit) rows (1, 0), (3, 0), (2, 1). Bits 0 and 1 map to +1 and -1 respectively.",
+  "gap": "Matching by position pairs shot 2's Z basis with shot 3's bit 0, giving a batch estimate of +1. With outcome IDs in order 3, 2, 1, shot 2 would line up by chance.",
   "check": "Join by shot ID and confirm the three contributions are 0, -3 and 0. Divide their sum by all three shots to recover -1."
 }

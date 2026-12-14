@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import re
 import unittest
 from unittest.mock import patch
 
@@ -41,3 +42,23 @@ class RehearsalTests(unittest.TestCase):
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(cli.main(["rehearse", *flags]), 1)
         resolve.assert_not_called()
+
+    def test_shadow_estimate_depends_on_shot_ids_not_file_order(self):
+        card = exercise("classical-shadow-reanalysis", reveal=True)
+        self.assertIn("uniformly sampled Pauli bases", card["case"])
+        bases = re.findall(r"\((\d+), ([XYZ])\)", card["case"])
+        outcomes = re.findall(r"\((\d+), ([01])\)", card["case"])
+        self.assertEqual([shot for shot, _ in outcomes], ["1", "3", "2"])
+
+        def estimate(bits):
+            return sum(
+                3 * (1 - 2 * int(bit)) if basis == "Z" else 0
+                for (_, basis), bit in zip(bases, bits, strict=True)
+            ) / len(bases)
+
+        for rows, expected in [(outcomes, 1), (sorted(outcomes, reverse=True), -1)]:
+            by_id = dict(rows)
+            self.assertEqual(estimate([bit for _, bit in rows]), expected)
+            self.assertEqual(estimate([by_id[shot] for shot, _ in bases]), -1)
+        self.assertIn("+1", card["gap"])
+        self.assertIn("-1", card["check"])
