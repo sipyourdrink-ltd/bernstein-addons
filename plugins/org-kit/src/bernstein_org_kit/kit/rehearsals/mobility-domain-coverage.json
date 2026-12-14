@@ -1,0 +1,5 @@
+{
+  "case": "Four fictional combinations are required. The valid run labels are day-dry, day-dry, day-wet and night-dry.",
+  "gap": "A duplicate hides the absent night-wet combination. Only three of four combinations have evidence.",
+  "check": "Ask the study lead to verify the frozen matrix and request one synthetic night-wet fixture before reevaluating coverage."
+}

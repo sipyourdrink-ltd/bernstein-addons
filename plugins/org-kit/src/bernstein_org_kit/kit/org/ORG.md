@@ -31,6 +31,7 @@ owner
 │   │   └── heritage-curator
 │   ├── vp-product
 │   │   ├── medtech-evidence-editor
+│   │   ├── mobility-evidence-reviewer
 │   │   ├── product-manager
 │   │   └── ux-design-reviewer
 │   └── writer-prompter
@@ -115,6 +116,7 @@ The owner is the human operator. The owner is the root of the tree and the final
 | learning-designer | Learning Designer | education | hr-director |
 | localization-editor | Localization Editor | localization | communications-controller |
 | medtech-evidence-editor | Medical Technology Evidence Editor | medtech | vp-product |
+| mobility-evidence-reviewer | Civilian Mobility Simulation Evidence Reviewer | mobility | vp-product |
 | model-evaluation-scientist | Model Evaluation Scientist | research | ai-governance-officer |
 | newsroom-editor | Newsroom Editor | editorial | communications-controller |
 | procurement-analyst | Procurement and Supply Chain Analyst | procurement | cfo-finance |

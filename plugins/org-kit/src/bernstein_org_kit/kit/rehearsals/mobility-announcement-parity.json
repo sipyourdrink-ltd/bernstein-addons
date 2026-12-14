@@ -1,0 +1,5 @@
+{
+  "case": "The synthetic stop label changes from Amber to Birch at 30 seconds. Text updates at 31 seconds and audio at 36 seconds under a three-second budget.",
+  "gap": "The correct audio cue is six seconds late and exceeds the supplied budget by three seconds.",
+  "check": "Have the information lead verify the common clock and replay the corrected mock track against the event ID."
+}

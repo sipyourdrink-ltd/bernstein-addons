@@ -1,0 +1,60 @@
+{
+  "name": "mobility-simulator-comparison",
+  "brief": {
+    "inputs": "Offline civilian passenger simulation only. No live data, vehicle control, road testing or operational recommendations. Synthetic paired exports, fixed scenario and seed IDs, release manifests, metric definitions, missingness policy and predeclared tolerances.",
+    "deliverable": "release-pairs.json for the simulation maintainer with paired deltas, unmatched cases and a reproducible explanation of comparability.",
+    "blocked_if": "pairing is ambiguous, a metric definition changed without a crosswalk or an unexplained difference exceeds the frozen tolerance."
+  },
+  "completion_nodes": [
+    "review-study-limits"
+  ],
+  "nodes": {
+    "bind-versions": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record both export hashes, simulator versions, fixture revisions and units. Identify metadata differences separately from numerical differences."
+    },
+    "freeze-pairs": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [
+        "bind-versions"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Define a comparison key using scenario, seed and iteration. Map metric semantics and acceptable unit conversions before examining values."
+    },
+    "measure-deltas": {
+      "role": "rnd",
+      "depends_on": [
+        "freeze-pairs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compute signed candidate minus reference differences on one-to-one pairs. Report unmatched records on both sides and identify which pair drives the largest difference."
+    },
+    "check-sensitivity": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "freeze-pairs"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Construct a miniature control containing a reordered row, a missing pair and duplicate seeds. Record the expected exclusions and test tolerance equality separately."
+    },
+    "reconcile-releases": {
+      "role": "mobility-evidence-reviewer",
+      "depends_on": [
+        "measure-deltas",
+        "check-sensitivity"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Join paired differences with the control findings. Distinguish changes in composition, semantics and measured values. Draft a retest request for each unexplained effect."
+    },
+    "review-study-limits": {
+      "role": "vp-product",
+      "depends_on": [
+        "reconcile-releases"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify the paired denominator against both inventories and trace the largest difference. Restrict conclusions to reproducibility of the synthetic study."
+    }
+  }
+}

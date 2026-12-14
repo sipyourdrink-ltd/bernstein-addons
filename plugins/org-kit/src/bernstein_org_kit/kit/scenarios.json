@@ -1042,6 +1042,48 @@
       "title": "A revised evidence note has stale copies in a documentation library",
       "workflow": "medtech-revision-propagation",
       "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "150-mobility-domain-coverage",
+      "department": "mobility",
+      "title": "A synthetic shuttle study reports complete coverage after repeated runs",
+      "workflow": "mobility-domain-coverage",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "151-mobility-simulator-comparison",
+      "department": "mobility",
+      "title": "Two simulator releases produce different summaries for the same invented journeys",
+      "workflow": "mobility-simulator-comparison",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "152-mobility-booking-access",
+      "department": "mobility",
+      "title": "A mock autonomous shuttle booking loses an accessibility option after editing a trip",
+      "workflow": "mobility-booking-access",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "153-mobility-announcement-parity",
+      "department": "mobility",
+      "title": "A simulated shuttle announces a changed stop differently across passenger channels",
+      "workflow": "mobility-announcement-parity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "154-mobility-help-continuity",
+      "department": "mobility",
+      "title": "A simulated passenger support conversation loses context when switching to text",
+      "workflow": "mobility-help-continuity",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "155-mobility-claim-boundary",
+      "department": "mobility",
+      "title": "A summary turns a synthetic passenger study into an unsupported deployment claim",
+      "workflow": "mobility-claim-boundary",
+      "sop": "SOP-OPS-02"
     }
   ]
 }

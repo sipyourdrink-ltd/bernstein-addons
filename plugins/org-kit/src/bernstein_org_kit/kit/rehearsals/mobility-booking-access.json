@@ -1,0 +1,5 @@
+{
+  "case": "The fictional passenger selects a step-free pickup. A time edit changes availability to unknown, yet the summary reports it as confirmed.",
+  "gap": "The displayed confirmation lacks current availability evidence after the edit.",
+  "check": "Ask the accessibility reviewer to replay the edit with keyboard input and verify an explicit pending state on both channels."
+}
