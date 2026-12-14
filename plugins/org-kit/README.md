@@ -48,6 +48,7 @@ First write down what the evidence supports, the missing check and the human own
 ### Local command guides
 
 - [next · preview dependency readiness from declared digests](guides/next.md)
+- [find · shortlist workflows by outcome in English, Russian and Hebrew](guides/find.md)
 
 ## Proof in one command
 
