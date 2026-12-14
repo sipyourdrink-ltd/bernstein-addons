@@ -1,0 +1,37 @@
+{
+  "protocol_sha256": "d1454341e9608ed4900562a73187b43b80897ea43c260185f9f2897647d7c4bf",
+  "rows": [
+    {
+      "plan": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "case": "short",
+      "passed": true,
+      "elapsed_ms": 100,
+      "review_ms": 20,
+      "cost_microusd": 80
+    },
+    {
+      "plan": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "case": "disputed",
+      "passed": true,
+      "elapsed_ms": 100,
+      "review_ms": 20,
+      "cost_microusd": 80
+    },
+    {
+      "plan": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "case": "short",
+      "passed": true,
+      "elapsed_ms": 80,
+      "review_ms": 25,
+      "cost_microusd": 80
+    },
+    {
+      "plan": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "case": "disputed",
+      "passed": true,
+      "elapsed_ms": 80,
+      "review_ms": 26,
+      "cost_microusd": 80
+    }
+  ]
+}

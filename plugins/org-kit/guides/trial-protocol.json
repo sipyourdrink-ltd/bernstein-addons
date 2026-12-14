@@ -1,0 +1,14 @@
+{
+  "baseline": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "candidate": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "cases": [
+    "short",
+    "disputed"
+  ],
+  "priority": "elapsed_ms",
+  "ceilings": {
+    "elapsed_ms": 200,
+    "review_ms": 50,
+    "cost_microusd": 200
+  }
+}
