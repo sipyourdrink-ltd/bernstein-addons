@@ -3,7 +3,7 @@
   "brief": {
     "inputs": "Simulation-only offline exercise. Use synthetic documents and invented metadata only. Exclude people, signals and device access. Mock invitation, plain-text and large-print copies, fictional contact options, communication preferences by scenario and response-time policy.",
     "deliverable": "access-routes.csv for a human clinical investigator and accessibility lead covering every question, pause and decline route.",
-    "blocked_if": "any contact path presumes speech, requires the research interface or omits a way to pause or decline."
+    "blocked_if": "any choice, including asking a question, pausing or declining, lacks an independent route requiring neither speech nor the research interface."
   },
   "completion_nodes": [
     "review-access-gaps"
@@ -21,7 +21,7 @@
         "inventory-choices"
       ],
       "timeout_seconds": 900,
-      "instruction": "Use only static examples. Trace a speech-free reply and a route without the interface for every choice. Record missing alternatives by page."
+      "instruction": "Use only static examples. For every choice, trace a speech-free reply that works without the research interface. Record missing alternatives by page."
     },
     "check-parallel-copy": {
       "role": "writer-prompter",

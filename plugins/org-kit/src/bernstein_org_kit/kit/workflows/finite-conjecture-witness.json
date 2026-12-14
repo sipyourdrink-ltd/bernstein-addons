@@ -46,7 +46,7 @@
         "validate-smallest-witness"
       ],
       "timeout_seconds": 600,
-      "instruction": "Confirm the report names the strict finite bound and any witness. Reject a universal conclusion based only on successful finite enumeration."
+      "instruction": "Confirm the report names the exact finite domain and any witness. An exact, exhaustive check can establish a universal claim on that domain. Reject extensions beyond it based on enumeration alone."
     }
   }
 }
