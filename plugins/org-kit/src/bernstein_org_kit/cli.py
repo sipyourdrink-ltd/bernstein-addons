@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from bernstein_org_kit import OrgKitError, __version__
+from bernstein_org_kit import catalog
 from bernstein_org_kit import rehearse
 from bernstein_org_kit import trial
 from bernstein_org_kit import doctor
@@ -59,6 +60,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     sub = p.add_subparsers(dest="cmd", required=True, metavar="COMMAND", help="Subcommand to run.")
 
+    catalog.register(sub)
     rehearse.register(sub)
     trial.register(sub)
     doctor.register(sub)
