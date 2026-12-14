@@ -1,0 +1,51 @@
+{
+  "name": "bci-secondary-use-inventory",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic documents and invented metadata only. Exclude people, signals and device access. Invented category IDs, fictional purpose register, dated sharing terms, proposed recipient list, derivative descriptions and a draft public summary.",
+    "deliverable": "reuse-questions.md for human clinical, ethics and privacy reviewers with one documented scope comparison per purpose and recipient.",
+    "blocked_if": "a proposed derivative lacks lineage, a new purpose is inferred from general wording or public copy claims unrestricted reuse."
+  },
+  "completion_nodes": [
+    "review-reuse-questions"
+  ],
+  "nodes": {
+    "bind-purpose-register": {
+      "role": "bci-research-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Assign stable IDs to the original purposes, proposed additions, dates and stated exclusions. Keep model training separate from publication of aggregate results."
+    },
+    "trace-category-lineage": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Map fictional categories to derivative descriptions and recipient IDs using the supplied inventory only. Flag unknown origins and destinations."
+    },
+    "compare-permission-scope": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "bind-purpose-register",
+        "trace-category-lineage"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match purpose, recipient, category and period to the supplied terms. Record ambiguous language for counsel without deciding entitlement."
+    },
+    "check-summary-against-scope": {
+      "role": "communications-controller",
+      "depends_on": [
+        "compare-permission-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Trace each reuse statement in the summary to a documented purpose and recipient. Flag claims that omit restrictions or imply blanket authorization."
+    },
+    "review-reuse-questions": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "compare-permission-scope",
+        "check-summary-against-scope"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile every proposed use to a question or cited boundary. Reserve any decision for the human clinical lead and ethics board. Do not release data."
+    }
+  }
+}

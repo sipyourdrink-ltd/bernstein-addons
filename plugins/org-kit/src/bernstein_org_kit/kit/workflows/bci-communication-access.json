@@ -1,0 +1,52 @@
+{
+  "name": "bci-communication-access",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic documents and invented metadata only. Exclude people, signals and device access. Mock invitation, plain-text and large-print copies, fictional contact options, communication preferences by scenario and response-time policy.",
+    "deliverable": "access-routes.csv for a human clinical investigator and accessibility lead covering every question, pause and decline route.",
+    "blocked_if": "any choice, including asking a question, pausing or declining, lacks an independent route requiring neither speech nor the research interface."
+  },
+  "completion_nodes": [
+    "review-access-gaps"
+  ],
+  "nodes": {
+    "inventory-choices": {
+      "role": "bci-research-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List the fictional packet's choices, questions, deadlines and means of replying. Identify which routes depend on the research interface."
+    },
+    "walk-alternate-channels": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "inventory-choices"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Use only static examples. For every choice, trace a speech-free reply that works without the research interface. Record missing alternatives by page."
+    },
+    "check-parallel-copy": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "inventory-choices"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Align deadlines, response options and pause language in each supplied format. Record omitted qualifications and wording that pressures participation."
+    },
+    "test-route-coverage": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "walk-alternate-channels",
+        "check-parallel-copy"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Cross-check the choice-by-channel matrix. Remove the default channel on paper and identify any choice that becomes unavailable or changes meaning."
+    },
+    "review-access-gaps": {
+      "role": "communications-controller",
+      "depends_on": [
+        "test-route-coverage"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Require an independent human review of each missing option. Prepare questions for the clinical investigator without contacting anyone or inferring consent."
+    }
+  }
+}

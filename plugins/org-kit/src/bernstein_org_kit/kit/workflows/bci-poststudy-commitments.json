@@ -1,0 +1,52 @@
+{
+  "name": "bci-poststudy-commitments",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic documents and invented metadata only. Exclude people, signals and device access. Mock study-end calendar, participant information sheet, sponsor transition memo, role directory, accessibility commitments and promised follow-up dates.",
+    "deliverable": "support-continuity.md for the human clinical investigator and ethics board with each commitment mapped to dates, ownership and a documented fallback.",
+    "blocked_if": "a promised interval is uncovered, a named role lacks an accepted handoff or participant-facing language exceeds the written commitment."
+  },
+  "completion_nodes": [
+    "review-continuity"
+  ],
+  "nodes": {
+    "extract-promises": {
+      "role": "bci-research-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List promises for notices, questions, accessible materials and continuing support. Preserve the exact duration and conditional wording from each mock document."
+    },
+    "map-role-changes": {
+      "role": "chief-of-staff",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record fictional role coverage intervals, transfer dates, documented acceptance and backup ownership. Keep pending arrangements distinct from confirmed assignments."
+    },
+    "find-uncovered-days": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "extract-promises",
+        "map-role-changes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Intersect commitments with coverage by date. Test the last day of old ownership, the transition date and the first day of successor coverage."
+    },
+    "compare-public-wording": {
+      "role": "communications-controller",
+      "depends_on": [
+        "extract-promises",
+        "map-role-changes"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare promised response routes with the approved fictional handoff. Flag unsupported guarantees or channels that end before the promised interval."
+    },
+    "review-continuity": {
+      "role": "legal-compliance",
+      "depends_on": [
+        "find-uncovered-days",
+        "compare-public-wording"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify each gap has dates and a cited document. Reserve support obligations and any clinical follow-up decisions for the human study team and ethics board."
+    }
+  }
+}

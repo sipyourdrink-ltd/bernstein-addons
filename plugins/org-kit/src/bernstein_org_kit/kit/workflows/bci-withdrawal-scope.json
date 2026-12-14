@@ -1,0 +1,50 @@
+{
+  "name": "bci-withdrawal-scope",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic documents and invented metadata only. Exclude people, signals and device access. Invented request text and cutoff, clause versions, abstract data-category inventory, reuse destinations, retention notes and policy references.",
+    "deliverable": "withdrawal-scope.csv for the human clinical investigator, ethics board and privacy counsel with distinct questions for each category and time period.",
+    "blocked_if": "a future-use request is treated as automatic deletion, retained records are silently cleared for reuse or a destination lacks a governing reference."
+  },
+  "completion_nodes": [
+    "challenge-dispositions"
+  ],
+  "nodes": {
+    "separate-request-events": {
+      "role": "bci-research-coordinator",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Distinguish withdrawal from activities, future collection, secondary use and recontact. Mark unmentioned choices as unknown and record the fictional cutoff."
+    },
+    "index-constraints": {
+      "role": "legal-compliance",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List each mock clause's scope and effective dates. Preserve conflicting retention and reuse statements as questions for qualified counsel."
+    },
+    "map-destinations": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "separate-request-events"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Trace invented category IDs to copies, derived summaries and planned recipients. Divide the paper inventory into existing and prospective items."
+    },
+    "join-purpose-windows": {
+      "role": "bci-research-coordinator",
+      "depends_on": [
+        "index-constraints",
+        "map-destinations"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "For each destination and purpose, align request scope with dated references. Separate record retention from permission to perform further analysis."
+    },
+    "challenge-dispositions": {
+      "role": "ai-governance-officer",
+      "depends_on": [
+        "join-purpose-windows"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check one prior copy and one proposed reuse at the cutoff. Record unresolved scopes for human ethics and clinical review without changing any record or permission."
+    }
+  }
+}

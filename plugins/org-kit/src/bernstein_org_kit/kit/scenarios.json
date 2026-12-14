@@ -958,6 +958,48 @@
       "title": "Test whether a workshop changed a work process",
       "workflow": "training-transfer-evaluation",
       "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "138-bci-communication-access",
+      "department": "bci-research",
+      "title": "A BCI study information packet offers only one way to ask a question",
+      "workflow": "bci-communication-access",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "139-bci-withdrawal-scope",
+      "department": "bci-research",
+      "title": "A fictional request stops future data use while earlier records have separate terms",
+      "workflow": "bci-withdrawal-scope",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "140-bci-diary-completeness",
+      "department": "bci-research",
+      "title": "A mock BCI outcome diary counts duplicate submissions as separate days",
+      "workflow": "bci-diary-completeness",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "141-bci-poststudy-commitments",
+      "department": "bci-research",
+      "title": "A fictional sponsor handoff leaves a gap in promised support",
+      "workflow": "bci-poststudy-commitments",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "142-bci-authorship-provenance",
+      "department": "bci-research",
+      "title": "An assisted communication demo confuses suggested text with confirmed words",
+      "workflow": "bci-authorship-provenance",
+      "sop": "SOP-OPS-02"
+    },
+    {
+      "id": "143-bci-secondary-use-inventory",
+      "department": "bci-research",
+      "title": "A new BCI research summary lists a reuse purpose absent from the original brief",
+      "workflow": "bci-secondary-use-inventory",
+      "sop": "SOP-OPS-02"
     }
   ]
 }
