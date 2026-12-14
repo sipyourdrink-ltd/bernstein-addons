@@ -2,7 +2,8 @@
 
 This release packages the expanded workflow catalog and its local discovery,
 practice, validation and next-stage commands. Install it together with the
-unchanged role-pack dependency:
+unchanged role-pack dependency. Run these examples outside an initialized
+workspace so that `find` searches the packaged catalog.
 
 ```sh
 pip install \
@@ -16,15 +17,18 @@ bernstein-org-kit rehearse bank-reconciliation
 ## Changes since 0.2.0
 
 - The full preset contains 50 roles, 16 SOPs, 161 workflows, 173 scenarios,
-  161 fictional practice cases, 9 authoring templates and 6 starter tasks.
+  9 authoring templates and 6 starter tasks.
+- `rehearse` reads 161 fictional practice cases directly from the installed
+  package, one per workflow. Workspace initialization does not copy them.
 - Local `find`, `rehearse`, `next`, `doctor`, `trial` and catalog export paths
   make those workflows discoverable and inspectable without a model call.
 - Workflow parsing, approval requirements, predecessor declarations and
   organization presets have additional validation. Invalid input is rejected
   before starting a stage.
-- Discovery handles an invalid candidate without hiding valid matches.
-  Doctor reports configuration problems with a failing exit status, and local
-  trial fixtures remain separate from real project evidence.
+- When a workflow contains malformed JSON, `find` names the file and exits
+  without returning partial results. `doctor` reports configuration problems
+  with a failing exit status. Local trial fixtures remain separate from real
+  project evidence.
 
 The package still supports Python 3.12 or newer and Bernstein `>=3.24,<5`.
 `bernstein-role-pack` is unchanged at 0.1.0. Existing workspaces are not
