@@ -29,6 +29,7 @@ owner
 │   ├── deep-research
 │   │   ├── astronomy-data-curator
 │   │   ├── bci-research-coordinator
+│   │   ├── formal-methods-researcher
 │   │   └── heritage-curator
 │   ├── vp-product
 │   │   ├── medtech-evidence-editor
@@ -114,6 +115,7 @@ The owner is the human operator. The owner is the root of the tree and the final
 | astronomy-data-curator | Observational Astronomy Data Curator | astronomy | deep-research |
 | bci-research-coordinator | Brain-Computer Interface Research Documentation Coordinator | bci-research | deep-research |
 | data-steward | Data Steward | data | ai-governance-officer |
+| formal-methods-researcher | Formal Methods Researcher | mathematics | deep-research |
 | heritage-curator | Heritage Collections Curator | heritage | deep-research |
 | learning-designer | Learning Designer | education | hr-director |
 | localization-editor | Localization Editor | localization | communications-controller |

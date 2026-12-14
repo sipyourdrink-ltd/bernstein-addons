@@ -1,0 +1,5 @@
+{
+  "case": "Synthetic theorem T imports lemma L. The permitted axiom list for this exercise is empty. The local build succeeded but the axiom report for T includes sorryAx through L.",
+  "gap": "The permitted assumption list excludes sorryAx. A passing build does not resolve the missing proof of L.",
+  "check": "Inspect L, request a complete proof and repeat the axiom report on T under the same toolchain."
+}

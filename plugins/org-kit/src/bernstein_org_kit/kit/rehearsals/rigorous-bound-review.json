@@ -1,0 +1,5 @@
+{
+  "case": "A strict upper bound of 1 is claimed. The finite enclosure is [0.96, 0.98] and the missing tail lies in [0, 0.02].",
+  "gap": "The combined upper endpoint equals 1. The supplied evidence allows equality.",
+  "check": "Check the exact rational sum and request a tighter tail or finite enclosure before retaining the strict claim."
+}

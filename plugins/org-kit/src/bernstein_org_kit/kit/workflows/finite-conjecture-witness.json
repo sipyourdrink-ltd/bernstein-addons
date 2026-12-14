@@ -1,0 +1,52 @@
+{
+  "name": "finite-conjecture-witness",
+  "brief": {
+    "inputs": "Offline mathematical exercise only. Use supplied public or synthetic material within the local computation budget. No network, dependency downloads or external submissions. An exact predicate over a synthetic finite domain, admissibility rules, ordered enumeration bounds, independent reference predicate and local step budget.",
+    "deliverable": "witness-record.json for the conjecture owner, with a verified counterexample or an exact statement of the finite coverage reached.",
+    "blocked_if": "the two predicates disagree on the proposed witness, the search skipped an admissible case or the claim exceeds the tested domain."
+  },
+  "completion_nodes": [
+    "limit-conjecture-language"
+  ],
+  "nodes": {
+    "freeze-enumeration-order": {
+      "role": "formal-methods-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Specify admissibility, exact arithmetic, first and last candidate, ordering and the expected finite count. Preserve the original quantifiers."
+    },
+    "enumerate-bounded-cases": {
+      "role": "rnd",
+      "depends_on": [
+        "freeze-enumeration-order"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Evaluate candidates locally in the fixed order. Stop at the first failure or the declared bound and record examined and excluded counts."
+    },
+    "recompute-finite-coverage": {
+      "role": "data-steward",
+      "depends_on": [
+        "freeze-enumeration-order"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Independently count valid candidates by partition, including endpoints and exclusions. Record how a partial prefix should be counted."
+    },
+    "validate-smallest-witness": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "enumerate-bounded-cases",
+        "recompute-finite-coverage"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check a reported witness and its earlier prefix with the independent predicate. If no witness exists in scope, compare all coverage counts."
+    },
+    "limit-conjecture-language": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "validate-smallest-witness"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Confirm the report names the exact finite domain and any witness. An exact, exhaustive check can establish a universal claim on that domain. Reject extensions beyond it based on enumeration alone."
+    }
+  }
+}

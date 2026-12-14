@@ -4,7 +4,7 @@
 
 Role charters, standard operating procedures, domain-scoped organisation presets, a deterministic workflow DAG compiler, and a fail-closed stage runner built on [Bernstein](https://pypi.org/project/bernstein/) and [`bernstein-role-pack`](https://github.com/sipyourdrink-ltd/bernstein-addons/blob/main/plugins/role-pack/README.md).
 
-`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 48 roles, 16 SOPs, 149 workflows, 161 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
+`bernstein-org-kit` initializes a governed team workspace across **6 presets** (`minimal` by default: 6 developer roles, 3 workflows, and a validated `.sdd/role-pack/roles.toml`; domain presets `engineering`, `secops`, `product`, `compliance`; or `full`: 49 roles, 16 SOPs, 155 workflows, 167 scenarios, 9 authoring templates, and 6 starter tasks), compiles workflow JSON into SHA-256-hashed execution plans, invokes Bernstein's native CLI adapters (`claude`, `codex`, `gemini`, and the other registered adapters) with human approval-gate checks, and contributes an `AGENTS.md` governance section via Bernstein's plugin hook.
 
 ## Start with an outcome
 
@@ -42,6 +42,7 @@ First write down what the evidence supports, the missing check and the human own
 - [Medical technology documentation review](guides/medical-technology.md)
 - [Civilian automated passenger service studies](guides/mobility.md)
 - [Observational astronomy with synthetic data](guides/astronomy.md)
+- [Formal mathematics and computational evidence](guides/formal-math.md)
 
 ## Proof in one command
 
@@ -93,7 +94,7 @@ Choose a preset sized to your team so you do not load unused departments into `r
 | `secops` | 12 | 3 | 5 | Vulnerability/CVE hotfixes, MCP & plugin supply-chain vetting, OWASP Agentic & ISO 42001 review |
 | `product` | 14 | 2 | 6 | Spec-to-release PRD/UX/a11y gates, deprecations, incident follow-through |
 | `compliance` | 19 | 5 | 6 | AI governance, SOC2 audit packs, FinOps cloud + token spend, 3-way P2P, legal review, enterprise RFPs |
-| `full` | 48 | 16 | 149 | Complete multi-department organisation (+ 161 scenarios, 9 authoring templates, 6 starter tasks) |
+| `full` | 49 | 16 | 155 | Complete multi-department organisation (+ 167 scenarios, 9 authoring templates, 6 starter tasks) |
 
 ```sh
 # Minimal developer workspace (default)
@@ -181,9 +182,9 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 ## Starter kit catalog
 
 <details>
-<summary>Full catalog: 48 roles, 16 SOPs, 149 workflows, and 161 scenarios (<code>--preset full</code>)</summary>
+<summary>Full catalog: 49 roles, 16 SOPs, 155 workflows, and 167 scenarios (<code>--preset full</code>)</summary>
 
-### All 48 roles (`--preset full`, every manager ≤ 7 direct reports)
+### All 49 roles (`--preset full`, every manager ≤ 7 direct reports)
 
 | Role | Reports to | Tier | Human approval gates |
 |---|---|---|---|
@@ -204,6 +205,7 @@ bernstein-org-kit run WORKFLOW --stage STAGE --objective TEXT [--adapter NAME] [
 | `data-steward` | `ai-governance-officer` | `tier-1-reasoning` | `personal-data`, `deletion`, `production-change`, `external-send` |
 | `deep-research` | `ceo` | `tier-1-reasoning` | `external-send`, `personal-data`, `money` |
 | `finops-controller` | `cfo-finance` | `tier-2-coding` | `money`, `production-change` |
+| `formal-methods-researcher` | `deep-research` | `tier-1-reasoning` | `external-send`, `money`, `public-post`, `production-change` |
 | `heritage-curator` | `deep-research` | `tier-1-reasoning` | `personal-data`, `legal-commitment`, `public-post`, `deletion` |
 | `hr-director` | `owner` | `tier-1-reasoning` | `personal-data`, `credentials`, `deletion`, `legal-commitment`, `external-send` |
 | `learning-designer` | `hr-director` | `tier-1-reasoning` | `personal-data`, `external-send`, `public-post` |

@@ -1,0 +1,5 @@
+{
+  "case": "The exercise negates the tautology p or not p. Its manifest binds the certificate to clauses [p] and [not p], while the submitted instance contains two copies of [p].",
+  "gap": "The submitted instance is satisfiable at p = true. It cannot inherit a contradiction from a different instance.",
+  "check": "Compare clause digests, verify both truth-table rows and request the certificate paired to the intended instance."
+}

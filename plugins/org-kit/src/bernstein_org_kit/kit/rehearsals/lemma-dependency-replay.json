@@ -1,0 +1,5 @@
+{
+  "case": "The target C needs both A and B. The supplied proof of A calls B and the proof of B calls A, with no separate base case.",
+  "gap": "The two fragments give no independent starting lemma for a topological replay.",
+  "check": "Draw the two dependency edges, identify a missing foundational result and request a noncircular argument."
+}

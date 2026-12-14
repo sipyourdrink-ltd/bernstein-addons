@@ -1,0 +1,51 @@
+{
+  "name": "finite-proof-certificate-replay",
+  "brief": {
+    "inputs": "Offline mathematical exercise only. Use supplied public or synthetic material within the local computation budget. No network, dependency downloads or external submissions. A synthetic Boolean claim, explicit negation, variable mapping, ordered clause file, matching LRAT certificate, trusted offline checker and tiny truth-table control.",
+    "deliverable": "certificate-replay.json for the verification lead, binding the proposition, encoded clauses and checked certificate by exact digests.",
+    "blocked_if": "the encoding fails the control, the certificate references a different clause set or the checker does not confirm the recorded contradiction."
+  },
+  "completion_nodes": [
+    "verify-proof-direction"
+  ],
+  "nodes": {
+    "bind-proposition-to-clauses": {
+      "role": "formal-methods-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "State the claim being refuted, preserve polarity and verify each variable index and clause against the supplied negation."
+    },
+    "index-certificate-pair": {
+      "role": "data-steward",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Record exact clause order, file digests, proof format and checker version. Match the certificate manifest to the instance."
+    },
+    "evaluate-small-truth-table": {
+      "role": "rnd",
+      "depends_on": [
+        "bind-proposition-to-clauses"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Enumerate the synthetic control assignments independently. Compare satisfaction of the negated formula with the encoded clauses for each row."
+    },
+    "recheck-stored-certificate": {
+      "role": "tech-automations",
+      "depends_on": [
+        "bind-proposition-to-clauses",
+        "index-certificate-pair"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Replay the supplied certificate with the pinned local checker. Keep success, contradiction not established, parse failure and timeout distinct."
+    },
+    "verify-proof-direction": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "evaluate-small-truth-table",
+        "recheck-stored-certificate"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Check that the solver result concerns the negated claim, inspect a control row and confirm the accepted instance digest matches the recorded clause order."
+    }
+  }
+}

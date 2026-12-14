@@ -1,0 +1,51 @@
+{
+  "name": "theorem-statement-correspondence",
+  "brief": {
+    "inputs": "Offline mathematical exercise only. Use supplied public or synthetic material within the local computation budget. No network, dependency downloads or external submissions. A public theorem excerpt, definitions, proposed formal declaration, expanded type and finite synthetic test domains for local review.",
+    "deliverable": "statement-correspondence.md for the mathematician, aligning each quantifier, side condition and conclusion with a precise source span.",
+    "blocked_if": "the formal domain changes, a condition has no counterpart, or only one implication has been justified for an equivalence claim."
+  },
+  "completion_nodes": [
+    "review-equivalence-evidence"
+  ],
+  "nodes": {
+    "extract-source-obligations": {
+      "role": "deep-research",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index the original variables, quantifier dependencies, exceptional cases and both directions of any equivalence by source span."
+    },
+    "decode-formal-signature": {
+      "role": "formal-methods-researcher",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Translate the expanded type back into ordinary mathematics without consulting the proposed interpretation. Expose implicit coercions and hypotheses."
+    },
+    "align-logical-clauses": {
+      "role": "rnd",
+      "depends_on": [
+        "extract-source-obligations",
+        "decode-formal-signature"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Pair clauses by meaning. List added premises, weakened goals and changed quantifier order. Identify which implication each mismatch threatens."
+    },
+    "exercise-separating-examples": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "align-logical-clauses"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Check finite boundary examples in both readings, including the empty domain when allowed. Record any separating witness and limit a clean result to tested cases."
+    },
+    "review-equivalence-evidence": {
+      "role": "model-evaluation-scientist",
+      "depends_on": [
+        "align-logical-clauses",
+        "exercise-separating-examples"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Inspect the two implication arguments and any witness independently. Refer unresolved semantic equivalence to a mathematician even if the declaration type-checks."
+    }
+  }
+}

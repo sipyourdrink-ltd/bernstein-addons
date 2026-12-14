@@ -157,6 +157,17 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | A revised inbound arrival date threatens committed delivery windows | [`inbound-delay-impact`](src/bernstein_org_kit/kit/workflows/inbound-delay-impact.json) | `shortfall-windows.csv` |
 | Returned merchandise changes carriers and arrives in several parcels | [`returns-custody-reconciliation`](src/bernstein_org_kit/kit/workflows/returns-custody-reconciliation.json) | `returns-custody.csv` |
 
+## Mathematics
+
+| Situation | Workflow | Draft file |
+|---|---|---|
+| An automated formalization compiles but may have changed the original theorem | [`theorem-statement-correspondence`](src/bernstein_org_kit/kit/workflows/theorem-statement-correspondence.json) | `statement-correspondence.md` |
+| A theorem appears finished while one imported lemma remains provisional | [`proof-assumption-closure`](src/bernstein_org_kit/kit/workflows/proof-assumption-closure.json) | `axiom-closure.csv` |
+| A conjecture survives random examples but a small boundary case may contradict it | [`finite-conjecture-witness`](src/bernstein_org_kit/kit/workflows/finite-conjecture-witness.json) | `witness-record.json` |
+| A solver reports an impossible Boolean assignment and supplies a proof certificate | [`finite-proof-certificate-replay`](src/bernstein_org_kit/kit/workflows/finite-proof-certificate-replay.json) | `certificate-replay.json` |
+| A numerical estimate is being used to support a strict inequality | [`rigorous-bound-review`](src/bernstein_org_kit/kit/workflows/rigorous-bound-review.json) | `bound-ledger.md` |
+| Several proof fragments pass separately but fail when assembled into one argument | [`lemma-dependency-replay`](src/bernstein_org_kit/kit/workflows/lemma-dependency-replay.json) | `lemma-build-map.csv` |
+
 ## Medtech
 
 | Situation | Workflow | Draft file |
