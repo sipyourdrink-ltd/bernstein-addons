@@ -1,0 +1,5 @@
+{
+  "case": "Mock policy G4 assigns final review to a named human role. A public FAQ omits the role and describes an automatic final decision.",
+  "gap": "The audience-facing statement conflicts with the documented review boundary.",
+  "check": "Human clinical and governance leads reconcile responsibility across the policy and the FAQ before any external use."
+}

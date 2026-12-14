@@ -1,0 +1,50 @@
+{
+  "name": "medtech-revision-propagation",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic nonpatient documents only. No clinical records, device access or operational instructions. Approved fictional change notice, old and new evidence notes, document dependency manifest, revision log, mock channel inventory and reviewer assignments.",
+    "deliverable": "revision-impact.csv for the human clinical editor and document controller with a disposition and source reference for every dependent copy.",
+    "blocked_if": "an obsolete statement remains in a current copy, a dependency has no owner or a review references different bytes."
+  },
+  "completion_nodes": [
+    "review-propagation"
+  ],
+  "nodes": {
+    "isolate-revision": {
+      "role": "medtech-evidence-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Compare the mock evidence notes by clause ID. Mark retired wording, updated limitations, unchanged references and the stated effective revision."
+    },
+    "enumerate-copies": {
+      "role": "data-platform-engineer",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Trace document IDs through the supplied manifest to channel and format copies. Keep archival versions separate and report any unlinked derivative."
+    },
+    "trace-affected-copies": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "isolate-revision",
+        "enumerate-copies"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match changed concepts to dependent passages, including paraphrases. Label each as affected, unchanged with reason or unresolved without editing any file in place."
+    },
+    "test-review-links": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "trace-affected-copies"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare review references with current document digests. Test a revised copy retaining an old review and a historical copy deliberately kept unchanged."
+    },
+    "review-propagation": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "test-review-links"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Reconcile all derivatives to the manifest, identify the responsible human reviewer for each gap and hold publication for the clinical editor and document controller."
+    }
+  }
+}

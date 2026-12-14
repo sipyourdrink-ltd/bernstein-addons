@@ -146,6 +146,17 @@ Choose a scenario, open its graph and inspect the brief before commissioning wor
 | A revised inbound arrival date threatens committed delivery windows | [`inbound-delay-impact`](src/bernstein_org_kit/kit/workflows/inbound-delay-impact.json) | `shortfall-windows.csv` |
 | Returned merchandise changes carriers and arrives in several parcels | [`returns-custody-reconciliation`](src/bernstein_org_kit/kit/workflows/returns-custody-reconciliation.json) | `returns-custody.csv` |
 
+## Medtech
+
+| Situation | Workflow | Draft file |
+|---|---|---|
+| A medical technology brief applies a result to a different product version | [`medtech-claim-trace`](src/bernstein_org_kit/kit/workflows/medtech-claim-trace.json) | `claim-scope.csv` |
+| A mock human factors dossier cites the same appendix for several audiences | [`medtech-human-factors-index`](src/bernstein_org_kit/kit/workflows/medtech-human-factors-index.json) | `human-factors-index.csv` |
+| A plain-language information sheet drops a qualification from the source | [`medtech-lay-copy-parity`](src/bernstein_org_kit/kit/workflows/medtech-lay-copy-parity.json) | `lay-copy-diff.md` |
+| An alternative format loses a limitation carried only by a chart | [`medtech-document-access`](src/bernstein_org_kit/kit/workflows/medtech-document-access.json) | `format-gaps.csv` |
+| A mock AI disclosure tells different audiences different things about review | [`medtech-ai-disclosure-map`](src/bernstein_org_kit/kit/workflows/medtech-ai-disclosure-map.json) | `disclosure-map.md` |
+| A revised evidence note has stale copies in a documentation library | [`medtech-revision-propagation`](src/bernstein_org_kit/kit/workflows/medtech-revision-propagation.json) | `revision-impact.csv` |
+
 ## Model evaluation
 
 | Situation | Workflow | Draft file |

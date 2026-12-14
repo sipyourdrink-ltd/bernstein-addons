@@ -1,0 +1,5 @@
+{
+  "case": "A synthetic chart includes note Q2 in its visual legend. The text-only table omits Q2 and the enlarged preview crops it.",
+  "gap": "Two reading routes lack the same qualifying note.",
+  "check": "A human accessibility specialist and clinical reviewer check Q2 in both alternative versions and record what remains untested."
+}

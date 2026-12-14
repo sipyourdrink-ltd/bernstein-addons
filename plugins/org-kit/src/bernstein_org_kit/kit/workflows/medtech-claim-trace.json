@@ -1,0 +1,50 @@
+{
+  "name": "medtech-claim-trace",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic nonpatient documents only. No clinical records, device access or operational instructions. Mock public copy, version index, fictional evidence summaries, aggregate document counts, scope labels, exclusions and a review cutoff.",
+    "deliverable": "claim-scope.csv for human clinical and evidence reviewers linking every claim to a matching document, revision and limitation.",
+    "blocked_if": "a headline extends beyond the documented scope, an excluded group is silently included or a newer version inherits an earlier result."
+  },
+  "completion_nodes": [
+    "review-claim-index"
+  ],
+  "nodes": {
+    "extract-claim-units": {
+      "role": "medtech-evidence-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Assign an ID to each mock headline, caption and body claim. Record version, stated scope, measure and qualifiers without inferring clinical meaning."
+    },
+    "index-evidence-summaries": {
+      "role": "rnd",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "List each fictional summary's date, revision, stated exclusions, definitions and unresolved uncertainty. Distinguish reported findings from promotional assertions."
+    },
+    "join-scope-keys": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "extract-claim-units",
+        "index-evidence-summaries"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match claims to evidence by revision and stated scope. Preserve unmatched and one-to-many links rather than assuming equivalent versions."
+    },
+    "compare-qualifiers": {
+      "role": "medtech-evidence-editor",
+      "depends_on": [
+        "join-scope-keys"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare each linked source with the exact draft wording. Flag dropped caveats and unsupported extrapolations without creating replacement medical claims."
+    },
+    "review-claim-index": {
+      "role": "communications-controller",
+      "depends_on": [
+        "compare-qualifiers"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify claim counts and independently trace the headline and every unmatched row. Hold outward copy for the human clinical lead and evidence owner."
+    }
+  }
+}

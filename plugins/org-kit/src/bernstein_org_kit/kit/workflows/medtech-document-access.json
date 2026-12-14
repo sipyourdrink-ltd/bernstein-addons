@@ -1,0 +1,52 @@
+{
+  "name": "medtech-document-access",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic nonpatient documents only. No clinical records, device access or operational instructions. Static mock web and document copies, heading outlines, alternative descriptions, reading-order exports, zoom previews and the editorial accessibility checklist.",
+    "deliverable": "format-gaps.csv for a human accessibility specialist and clinical reviewer with equivalent-information checks for each format.",
+    "blocked_if": "a material qualification is absent from an alternate route, a table loses its headers or a zoomed view hides required text."
+  },
+  "completion_nodes": [
+    "review-access-evidence"
+  ],
+  "nodes": {
+    "identify-information-units": {
+      "role": "medtech-evidence-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Inventory fictional document sections, non-text labels, table headers, notes and conceptual references. Identify qualifiers that must travel with each unit."
+    },
+    "trace-reading-sequence": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "identify-information-units"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Walk supplied reading-order exports from each heading to its related note. Mark unlabeled figures, displaced qualifications and ambiguous table relationships."
+    },
+    "compare-alternate-views": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "identify-information-units"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Match unit IDs in full, zoomed and text-only snapshots. Distinguish genuinely absent information from untested views and capture locations."
+    },
+    "describe-equivalence-gaps": {
+      "role": "writer-prompter",
+      "depends_on": [
+        "trace-reading-sequence",
+        "compare-alternate-views"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Create a gap log showing the affected reading task, missing information and an editorial question for each mismatch. Leave clinical wording untouched."
+    },
+    "review-access-evidence": {
+      "role": "communications-controller",
+      "depends_on": [
+        "describe-equivalence-gaps"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Verify coverage of each supplied format and request human accessibility and clinical confirmation of equivalence. Make no conformance or release claim."
+    }
+  }
+}

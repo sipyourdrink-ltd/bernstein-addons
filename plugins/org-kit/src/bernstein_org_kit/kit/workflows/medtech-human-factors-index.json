@@ -1,0 +1,52 @@
+{
+  "name": "medtech-human-factors-index",
+  "brief": {
+    "inputs": "Simulation-only offline exercise. Use synthetic nonpatient documents only. No clinical records, device access or operational instructions. Fictional dossier index, intended audience and environment labels, evidence IDs, revision table, supplied documentation checklist and exception references.",
+    "deliverable": "human-factors-index.csv for a human clinician and human factors lead showing checklist coverage and unresolved cross-references.",
+    "blocked_if": "a required evidence link resolves to the wrong revision, an audience lacks a matching document or an exception has no named reviewer."
+  },
+  "completion_nodes": [
+    "review-evidence-gaps"
+  ],
+  "nodes": {
+    "freeze-document-scope": {
+      "role": "medtech-evidence-editor",
+      "depends_on": [],
+      "timeout_seconds": 300,
+      "instruction": "Index mock checklist items by audience, context and document revision. Keep each requested evidence type separate and exclude any operational content."
+    },
+    "resolve-appendices": {
+      "role": "data-platform-engineer",
+      "depends_on": [
+        "freeze-document-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Resolve dossier references against the supplied appendix catalogue. Flag orphan IDs, superseded revisions and links reused across unlike contexts."
+    },
+    "review-context-labels": {
+      "role": "ux-design-reviewer",
+      "depends_on": [
+        "freeze-document-scope"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Compare audience and environment labels in the checklist and summaries. Mark contexts mentioned only in headings or excluded from the cited summary."
+    },
+    "reconcile-dossier": {
+      "role": "qa-eval-engineer",
+      "depends_on": [
+        "resolve-appendices",
+        "review-context-labels"
+      ],
+      "timeout_seconds": 900,
+      "instruction": "Build a coverage table with distinct states for supported reference, disputed scope, missing item and documented exception. Recount each state."
+    },
+    "review-evidence-gaps": {
+      "role": "chief-of-staff",
+      "depends_on": [
+        "reconcile-dossier"
+      ],
+      "timeout_seconds": 600,
+      "instruction": "Trace one reused reference across contexts and verify exception owners. Leave clinical interpretation and adequacy decisions to the human reviewers without preparing a filing."
+    }
+  }
+}
