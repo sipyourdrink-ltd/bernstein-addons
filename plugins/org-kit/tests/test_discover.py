@@ -9,8 +9,9 @@ import unittest
 from contextlib import chdir, redirect_stdout
 from pathlib import Path
 
-from bernstein_org_kit import OrgKitError
+from bernstein_org_kit import OrgKitError, cli
 from bernstein_org_kit.discover import register
+from bernstein_org_kit.kit import show_workflow
 
 
 class DiscoverTests(unittest.TestCase):
@@ -148,6 +149,20 @@ class DiscoverTests(unittest.TestCase):
         self.assertEqual(
             result[0]["next"], "bernstein-org-kit workflows show code-review-merge"
         )
+
+    def test_packaged_inspection_with_same_named_local_file(self):
+        with chdir(self.root):
+            slug = "bank-reconciliation"
+            Path(slug).write_text(
+                show_workflow("document-review").raw_text, encoding="utf-8"
+            )
+            hit = json.loads(self.call(slug, "--limit", "1", "--json"))[0]
+            self.assertEqual(hit["name"], slug)
+            command = shlex.split(hit["next"])
+            self.assertEqual(command[0], "bernstein-org-kit")
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(cli.main([*command[1:], "--json"]), 0)
+            self.assertEqual(json.loads(output.getvalue())["name"], slug)
 
     def test_invalid_requests_and_bad_local_file(self):
         for options in [
