@@ -60,6 +60,16 @@ class DemoAndCliTests(unittest.TestCase):
         missing = _collect_missing_help(cli._parser())
         self.assertEqual(missing, [], f"Missing CLI help strings: {missing}")
 
+    def test_run_help_recommends_claude_code_and_lists_alternatives(self) -> None:
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output), self.assertRaises(SystemExit) as result:
+            cli.main(["run", "--help"])
+        self.assertEqual(result.exception.code, 0)
+        help_text = " ".join(output.getvalue().split())
+        self.assertIn("We recommend Claude Code (default: claude).", help_text)
+        self.assertIn("another registered adapter", help_text)
+        self.assertIn("use mock for offline testing", help_text)
+
     def test_cli_init_catalog_compile_adapters_and_run(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             ws = Path(td) / "team"
