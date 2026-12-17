@@ -151,7 +151,9 @@ bernstein-org-kit adapters
 bernstein-org-kit adapters --available-only
 ```
 
-Preview a stage prompt (safe dry-run default - spawns no subprocess) or execute a stage through a Bernstein CLI adapter:
+Preview a stage prompt (safe dry-run default - spawns no subprocess) or execute a stage through a Bernstein CLI adapter.
+For an assistant-led stage or when pasting a previewed prompt, we recommend Claude Code.
+You can also use another supported coding assistant.
 
 ```sh
 # Stages whose role lists human approval gates fail closed unless explicitly approved:

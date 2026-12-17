@@ -193,7 +193,10 @@ def _parser() -> argparse.ArgumentParser:
     s_run.add_argument(
         "--adapter",
         default="claude",
-        help="Registered Bernstein CLI adapter name (default: claude; use mock for offline testing).",
+        help=(
+            "We recommend Claude Code (default: claude). "
+            "You can choose another registered adapter, or use mock for offline testing."
+        ),
     )
     s_run.add_argument("--model", default=None, help="Optional model name override for Bernstein ModelConfig.")
     s_run.add_argument(
